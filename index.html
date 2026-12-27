@@ -379,14 +379,14 @@
     <p>At UFLA, I work on a system that combines large and small language models to advise coffee growers. When we switch models, does the system still consult the right data? To find out, we need to check the calls between services as well as the recommendation itself.</p>
     </div>
     <div>
-    <h3>Test oracles in competitive programming</h3>
-    <p>A programming contest might ask for any shortest path between two cities. If two routes are equally short, a judge that compares every answer with one reference route can reject a correct solution.</p>
+    <h3>Checking solutions in competitive programming</h3>
+    <p>A contest problem can have several correct outputs. A test oracle is the rule the automated judge uses to decide whether to accept an answer.</p>
     <p>I design <em>test oracles</em> to check properties of a solution, such as whether a route is valid and has the minimum length. I also study how to find defects in programs that already pass a judge’s tests.</p>
     </div>
     </div>
     <div id="oracle" hidden>
-      <h3>Would the judge accept this route?</h3>
-      <p>The shortest routes from A to D cost 4, one via B and one via C. Going directly costs 6. The judge’s reference is <span style="white-space:nowrap">A → B → D</span>.</p>
+      <h3>Test oracle example in competitive programming</h3>
+      <p>A contest problem asks for a lowest-cost route from A to D. Going via B or C costs 4. Going directly costs 6. The reference answer is <span style="white-space:nowrap">A → B → D</span>. Choose a route to see how two test oracles judge it.</p>
       <svg class="routes" viewBox="0 0 300 178" aria-hidden="true" focusable="false">
         <g class="via-b">
           <path d="M25 89 90 24H210L275 89"/>

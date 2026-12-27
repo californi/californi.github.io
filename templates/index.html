@@ -6,26 +6,21 @@
   <title>Bento Rafael Siqueira · Software Testing &amp; Automation · UFLA</title>
   <meta name="description" content="Bento Rafael Siqueira, professor at the Federal University of Lavras in Brazil. Research on test automation, regression testing, and test oracles.">
   <link rel="canonical" href="https://californi.github.io/">
-  <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Bento Rafael Siqueira — Software Testing &amp; Automation">
   <meta property="og:description" content="Software testing and automation at the Federal University of Lavras, Brazil.">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://californi.github.io/">
-  <link rel="icon" href="data:,">
-  <link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=4">
-  <link rel="stylesheet" href="assets/academic.css?v=4">
-  <link rel="stylesheet" href="assets/explore.css?v=4">
-  <link rel="stylesheet" href="assets/graph.css?v=7">
-  <script defer src="assets/graph.js?v=12"></script>
-  <script defer src="assets/site.js?v=6"></script>
+  <meta property="og:image" content="https://californi.github.io/assets/bento-siqueira.png">
+  <meta property="og:image:alt" content="Illustration of Bento Rafael Siqueira holding a laptop by a chalkboard.">
+  {{head_assets}}
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
     "@type":"Person",
     "name":"Bento Rafael Siqueira",
     "alternateName":"Bento R. Siqueira",
+    "image":"https://californi.github.io/assets/bento-siqueira.png",
     "url":"https://californi.github.io/",
     "jobTitle":"Professor",
     "worksFor":{"@type":"CollegeOrUniversity","name":"Federal University of Lavras","url":"https://ufla.br/"},
@@ -35,42 +30,49 @@
   }
   </script>
 </head>
-<body id="top">
-<a class="skip" href="#main">Skip to content</a>
-<header class="masthead">
-  <div class="title-row">
-    <h1>Bento Rafael Siqueira</h1>
-    <nav aria-label="Main">
-      <a href="publications.html">Publications</a>
-      <a href="projects.html">Projects</a>
-      <a href="#research">Research</a>
-      <a href="#teaching">Teaching</a>
-      <a href="cv.html">CV</a>
-    </nav>
-  </div>
-  <div class="affiliation">
-    <p>Professor, Department of Applied Computing<br>
-    <a href="https://ufla.br/">Federal University of Lavras</a> (UFLA), Brazil</p>
-    <div class="links">
-      <a href="mailto:bento.siqueira@ufla.br">bento.siqueira@ufla.br</a>
-      <div><a href="https://orcid.org/0000-0001-8168-0551" rel="me">ORCID</a>
-        <a href="https://github.com/californi" rel="me">GitHub</a>
-        <a href="https://www.linkedin.com/in/bento-rafael-siqueira-b33aa732/" rel="me">LinkedIn</a>
-        <a href="https://lattes.cnpq.br/3238780932820205" hreflang="pt-BR" title="Full academic CV in Portuguese">Lattes</a>
+<body id="top" class="home">
+{{header}}
+<main id="main">
+  <section class="profile" aria-labelledby="name">
+    <div class="wrap introduction">
+      <div class="identity">
+        <p class="field">Software Testing &amp; Automation</p>
+        <h1 id="name">Bento Rafael Siqueira</h1>
+      </div>
+      <p class="affiliation">Professor, Department of Applied Computing<br>
+        <a href="https://ufla.br/">Federal University of Lavras (UFLA)</a>, Brazil</p>
+      <div class="biography">
+        <p>I build tools and frameworks for <strong>software testing</strong>. I study how architecture affects testability, which regression tests to run when a system adapts, and how to design test oracles that recognize different correct answers.</p>
+        <p>I’m a permanent faculty member in UFLA’s <a href="https://sigaa.ufla.br/sigaa/public/programa/apresentacao.jsf?id=1836&amp;lc=en_US">Graduate Program in Computer Science (PPGCC)</a>. I earned my master’s degree and PhD in Computer Science at the Federal University of São Carlos (UFSCar).</p>
+      </div>
+      <div class="contacts">
+        <a href="mailto:bento.siqueira@ufla.br">{{icon_mail}}bento.siqueira@ufla.br</a>
+        <a href="https://orcid.org/0000-0001-8168-0551" rel="me">{{icon_orcid}}ORCID</a>
+        <a href="https://github.com/californi" rel="me">{{icon_github}}GitHub</a>
+        <a href="https://www.linkedin.com/in/bento-rafael-siqueira-b33aa732/" rel="me">{{icon_linkedin}}LinkedIn</a>
+        <a href="https://lattes.cnpq.br/3238780932820205" hreflang="pt-BR" title="Full academic CV in Portuguese">{{icon_cap}}Lattes</a>
+      </div>
+      <div class="portrait">
+        <a href="assets/bento-siqueira.png" aria-label="Enlarge the illustration of Bento Rafael Siqueira">
+          <picture>
+            <source srcset="assets/bento-siqueira.avif" type="image/avif">
+            <img src="assets/bento-siqueira.png" width="960" height="1288" fetchpriority="high"
+              alt="Bento Rafael Siqueira with a laptop in front of a chalkboard, in an illustrated classroom scene.">
+          </picture>
+          {{icon_expand}}
+        </a>
       </div>
     </div>
-  </div>
-</header>
-<main id="main">
-  <div class="intro">
-    <p>I build tools and frameworks for <strong>software testing</strong>. I study how software architecture affects testability, how to select regression tests when a system adapts, and how to design test oracles that recognize different correct answers.</p>
-    <p>I’m a permanent faculty member in UFLA’s <a href="https://sigaa.ufla.br/sigaa/public/programa/apresentacao.jsf?id=1836&amp;lc=en_US">Graduate Program in Computer Science (PPGCC)</a>. I earned my master’s degree and PhD in Computer Science at the Federal University of São Carlos (UFSCar).</p>
-  </div>
+    <dialog class="enlarged" aria-label="Illustration of Bento Rafael Siqueira">
+      <form method="dialog"><button aria-label="Close illustration" autofocus>{{icon_cross}}</button></form>
+      <img width="960" height="1288" alt="Full illustration of Bento Rafael Siqueira carrying a laptop and papers.">
+    </dialog>
+  </section>
 
-  <section id="publications">
+  <section id="publications" class="wrap">
     <div class="heading-row">
       <h2>Publications</h2>
-      <a href="publications.html">All {{total}} publications</a>
+      <a href="publications.html">All {{total}} publications {{icon_arrow}}</a>
     </div>
     {{graph}}
     <div id="collections" class="switches" role="group" aria-label="Publications to display" hidden>
@@ -87,45 +89,62 @@
     <p class="more"><a href="publications.html">Explore all publications by topic and year</a> <a href="publications.bib" download>BibTeX</a></p>
   </section>
 
-  <section id="projects" class="prose">
-    <div class="heading-row"><h2>Current projects</h2><a href="projects.html">All {{projects}} projects</a></div>
+  <section id="projects" class="wrap prose">
+    <div class="heading-row"><h2>Current projects</h2><a href="projects.html">All {{projects}} projects {{icon_arrow}}</a></div>
     <ul class="current-projects">
 {{current}}
     </ul>
   </section>
 
-  <section id="research" class="prose">
+  <section id="research" class="wrap prose">
     <h2>Research</h2>
+    <div class="questions">
+    <div>
     <h3>Regression testing for adaptive systems</h3>
     <p>My doctoral research focused on the architecture of controllers built from small services. Each service can be replaced independently. I now study how to use the dependencies between services to select regression tests when a replacement happens at runtime.</p>
     <p>At UFLA, I work on a system that combines large and small language models to advise coffee growers. When we switch models, does the system still consult the right data? To find out, we need to check the calls between services as well as the recommendation itself.</p>
+    </div>
+    <div>
     <h3>Test oracles in competitive programming</h3>
     <p>A programming contest might ask for any shortest path between two cities. If two routes are equally short, a judge that compares every answer with one reference route can reject a correct solution.</p>
+    <p>I design <em>test oracles</em> to check properties of a solution, such as whether a route is valid and has the minimum length. I also study how to find defects in programs that already pass a judge’s tests.</p>
+    </div>
+    </div>
     <div id="oracle" hidden>
-      <h4>Would the judge accept this route?</h4>
+      <h3>Would the judge accept this route?</h3>
       <p>The shortest routes from A to D cost 4, one via B and one via C. Going directly costs 6. The judge’s reference is <span style="white-space:nowrap">A → B → D</span>.</p>
+      <svg class="routes" viewBox="0 0 300 178" aria-hidden="true" focusable="false">
+        <g class="via-b">
+          <path d="M25 89 90 24H210L275 89"/>
+          <circle cx="150" cy="24" r="18"/><text x="150" y="24">B</text>
+        </g>
+        <g class="via-c">
+          <path d="M25 89 90 154H210L275 89"/>
+          <circle cx="150" cy="154" r="18"/><text x="150" y="154">C</text>
+        </g>
+        <path class="direct" d="M25 89H275"/>
+        <g class="ends">
+          <circle cx="25" cy="89" r="20"/><text x="25" y="89">A</text>
+          <circle cx="275" cy="89" r="20"/><text x="275" y="89">D</text>
+        </g>
+      </svg>
       <div class="switches" role="group" aria-label="Candidate route">
-        <button type="button" aria-pressed="false" data-cost="4" data-match="true">A → B → D</button>
-        <button type="button" aria-pressed="true" data-cost="4">A → C → D</button>
-        <button type="button" aria-pressed="false" data-cost="6">A → D</button>
+        <button type="button" aria-pressed="false" data-route="via-b" data-cost="4" data-match="true">A → B → D</button>
+        <button type="button" aria-pressed="true" data-route="via-c" data-cost="4">A → C → D</button>
+        <button type="button" aria-pressed="false" data-route="direct" data-cost="6">A → D</button>
       </div>
       <p id="verdict" aria-live="polite"></p>
     </div>
-    <p>I design <em>test oracles</em> to check properties of a solution, such as whether a route is valid and has the minimum length. I also study how to find defects in programs that already pass a judge’s tests.</p>
   </section>
 
-  <section id="teaching" class="prose">
+  <section id="teaching" class="wrap prose">
     <h2>Teaching and supervision</h2>
     <p>At UFLA, I teach software engineering and computing. My courses have covered software quality, design, architecture, maintenance, programming and embedded systems prototyping. I supervise student research on software testing, from authorization checks in financial systems to test generation with language models.</p>
-    <p><a href="cv.html#teaching">Courses</a> · <a href="cv.html#supervision">Student supervision</a> · <a href="cv.html#experience">Academic and professional appointments</a></p>
+    <p class="more"><a href="cv.html#teaching">Courses {{icon_arrow}}</a> <a href="cv.html#supervision">Student supervision {{icon_arrow}}</a> <a href="cv.html#experience">Academic and professional appointments {{icon_arrow}}</a></p>
     <p>If you’re interested in working with me on software testing, <a href="mailto:bento.siqueira@ufla.br">email me</a> with a short description of the problem you’d like to study.</p>
   </section>
 </main>
-<footer>
-  <a href="cv.html">Academic CV in English</a>
-  <a href="https://lattes.cnpq.br/3238780932820205" hreflang="pt-BR">Lattes CV in Portuguese</a>
-  <a href="#top">Back to top</a>
-</footer>
+{{footer}}
 <template id="map-references"><ul>
 {{records}}
 </ul></template>

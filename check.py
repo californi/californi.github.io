@@ -27,8 +27,15 @@ class Page(HTMLParser):
         if 'id' in attr:
             self.ids.append(attr['id'])
         self.links.extend(attr[k] for k in ('src','href') if k in attr)
+        if 'srcset' in attr:
+            self.links.extend(item.strip().split()[0] for item in attr['srcset'].split(','))
+        for attribute in ('aria-controls', 'aria-describedby', 'aria-labelledby'):
+            self.links.extend('#'+ref for ref in attr.get(attribute, '').split())
+        if tag == 'img':
+            assert {'width', 'height', 'alt'} <= attr.keys(), attr
 pages = {n:Page(root/n) for n in ('index.html','cv.html','publications.html','projects.html')}
 for filename,page in pages.items():
+    assert 'main-nav' in page.ids and page.src.count('aria-current="page"') == 1, filename
     for link in page.links:
         u = urlparse(link)
         if u.scheme in ('https','mailto','data'):
@@ -39,6 +46,15 @@ for filename,page in pages.items():
         if u.fragment:
             assert u.fragment in pages[dest].ids,(filename,link)
     print(filename, len(page.links), 'links and references')
+for css in (root/'assets').glob('*.css'):
+    for url in re.findall(r'url\(([^)]+)\)', css.read_text()):
+        path = urlparse(url.strip(' "\'')).path
+        assert (css.parent/path).is_file(), (css, path)
+for svg in [root/'templates/icons.svg', *(root/'assets').glob('*.svg')]:
+    ElementTree.parse(svg)
+home = pages['index.html']
+assert 'assets/bento-siqueira.avif' in home.links and home.links.count('assets/bento-siqueira.png') == 2
+assert home.elements.count('picture') == home.elements.count('dialog') == 1
 pubpage = pages['publications.html']
 projpage = pages['projects.html']
 cv = pages['cv.html']

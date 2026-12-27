@@ -8,15 +8,26 @@
 .viewbar>a,#collections>a {font-size:14px}
 #collections {border-bottom:1px solid var(--line)}
 #collections>a {margin-left:auto}
-#publications .heading-row {border-bottom:0;padding-bottom:6px}
-#oracle {margin:18px 0;padding:12px 0 14px 18px;border-left:3px solid #89b19a;font-size:16px}
-#oracle h4 {font-size:17px;margin:0 0 6px}
+#oracle {display:grid;grid-template-columns:1fr 28%;column-gap:6%;margin:28px 0 0;padding:26px 3%;border-left:3px solid var(--gold);background:var(--paper);font-size:16px}
+#oracle h3 {font-size:23px;margin:0 0 8px}
+#oracle .routes {width:100%;align-self:center;grid-column:2;grid-row:1/5}
+.routes path,.routes circle {stroke:#96afa6;stroke-width:2;stroke-linejoin:round;fill:none}
+.routes circle {fill:var(--paper)}
+.routes text {font:650 18px "DM Sans",Arial,sans-serif;fill:var(--muted);text-anchor:middle;dominant-baseline:central}
+.routes path.selected,.routes .selected path {stroke:var(--green);stroke-width:4}
+.routes :is(.selected,.ends) circle {fill:var(--deep);stroke:var(--deep)}
+.routes :is(.selected,.ends) text {fill:white}
+@media(max-width:720px) {
+  #oracle {display:block;padding:20px 5%}
+  #oracle .routes {display:block;max-width:225px;margin:16px auto 8px}
+}
 #oracle .switches {margin-block:6px 10px;gap:6px 25px}
 #oracle button {font-size:16px}
-#verdict {color:var(--green);min-height:3em}
+#oracle p {max-width:none}
+#verdict {font-weight:500;color:var(--deep);min-height:3em}
 #explore[data-view=list] .viewbar {border-bottom:none}
 #explore[data-view] .plot {display:grid;align-items:start;margin:16px 0 22px;gap:12px 22px}
-#explore[data-view=clusters] .plot {grid-template-columns:minmax(0,1.52fr) minmax(0,1fr)}
+#explore[data-view=clusters] .plot {grid-template-columns:minmax(0,1.28fr) minmax(0,1fr)}
 #explore figcaption {grid-column:1/-1;margin:0;font-size:14px}
 .atlas {position:relative;align-self:center}
 .threads {width:100%;height:100%;position:absolute;inset:0;pointer-events:none;overflow:visible}
@@ -51,7 +62,22 @@
 [data-view=clusters] .dotgroup::after {display:none}
 [data-view=clusters] .mark {width:28px;height:28px}
 [data-view=clusters] .mark::before {width:16px;height:16px}
-.reader {padding:0 0 0 21px;border-left:1px solid var(--line);align-self:stretch}
+.reader {align-self:stretch}
+.pager button,#find-paper {display:inline-flex;align-items:center;gap:6px}
+#prev-paper .arrow {transform:rotate(180deg)}
+#find-paper {text-decoration:none;font-weight:600}
+#find-paper:hover {text-decoration:underline}
+#collections {margin-top:32px}
+#highlights+.more,#recent+.more {margin-top:10px}
+#collections button,.viewbar button {font-size:16px}
+#explore[data-view=clusters] .reader {padding:20px clamp(20px,2.2vw,30px) 23px;background:var(--tint);border-radius:9px;border:1px solid #d7e5de}
+#explore[data-view=clusters] .pager {border-bottom:1px solid var(--line);padding-bottom:10px}
+#explore[data-view=clusters] #paper-info {margin:18px 0 16px}
+#explore[data-view=clusters] .read-year {font-weight:600;color:var(--green);font-size:15px;margin-bottom:6px}
+#explore[data-view=clusters] .paper-title {font:580 clamp(20px,1.95vw,24px)/1.2 var(--serif);letter-spacing:-.022em;color:var(--ink)}
+#explore[data-view=clusters] .authors,#explore[data-view=clusters] .venue {margin-top:10px;font-size:14.5px}
+#explore[data-view=clusters] figcaption {align-items:baseline;justify-content:space-between}
+
 .pager {justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .pager button {padding:5px 0;font-size:14px}
 .pager button:disabled {color:var(--muted);opacity:.5;cursor:default;text-decoration:none}
@@ -67,7 +93,11 @@
 [data-view=timeline] #find-paper {text-align:right}
 @media (max-width:860px) {
   #explore[data-view=clusters] .plot {grid-template-columns:1fr}
-  .reader {border-left:0;border-top:1px solid var(--line);padding:6px 0 0}
+  .reader {border-top:1px solid var(--line);padding:6px 0 0}
+  #explore[data-view=clusters] .reader {margin-block:10px;padding:11px 18px 16px}
+  #explore[data-view=clusters] #paper-info {margin:12px 0 10px}
+  #explore[data-view=clusters] .read-year {float:none}
+  #explore[data-view=clusters] .pager {padding-bottom:5px}
   #paper-info {margin:4px 0}
   #paper-info .read-year {float:left;margin-right:9px}
   #paper-info .paper-title {display:inline}

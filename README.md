@@ -14,4 +14,11 @@ The English site follows the academic records reviewed on 27 December 2026. It i
 - Run `python3 build.py` and `python3 check.py` with Python 3.10 or newer. Both scripts use only the standard library. Commit the regenerated HTML, BibTeX and sitemap alongside the source changes.
 - Preview with `python3 -m http.server 8000 --bind 127.0.0.1` at [localhost](http://127.0.0.1:8000/).
 
-All references and project descriptions remain available without JavaScript. JavaScript adds the interactive topic map, timeline, paper preview and filters, as well as the home page selection, the short test oracle example and the CV print button. DM Sans is self-hosted under the [SIL Open Font License](assets/fonts/dmsans-OFL.txt).
+All references and project descriptions remain available without JavaScript. JavaScript adds a collapsible mobile menu, an image viewer, the interactive topic map, timeline, paper preview and filters, the home page selection, the short test oracle example and the CV print button.
+
+## Visual assets
+
+- The profile uses the author's supplied illustration. Keep the original PNG and a smaller AVIF encoding with the same dimensions in `assets/`. Update the dimensions, descriptions and social preview in `templates/index.html` if the illustration changes.
+- The shared navigation and footer are in `build.py`. The site mark and circuit drawing are in `assets/mark.svg` and `assets/traces.svg`.
+- [DM Sans](assets/fonts/dmsans-OFL.txt) and [Source Serif 4](assets/fonts/source-serif-4-OFL.txt) are self-hosted under the SIL Open Font License.
+- The GitHub, ORCID and LinkedIn symbols in `templates/icons.svg` use [Font Awesome Free 6.7.2](https://fontawesome.com/) by Fonticons, Inc., under [CC BY 4.0](assets/fonts/fontawesome-LICENSE.txt).

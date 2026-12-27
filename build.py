@@ -131,12 +131,12 @@ def topic_plot(home=False):
       </div>
       <div class="reader" hidden>
         <div class="pager">
-          <button type="button" id="prev-paper" aria-label="Previous publication">← Prev</button>
+          <button type="button" id="prev-paper" aria-label="Previous publication">{icon('arrow')}<span>Prev</span></button>
           <span id="paper-index"></span>
-          <button type="button" id="next-paper" aria-label="Next publication">Next →</button>
+          <button type="button" id="next-paper" aria-label="Next publication"><span>Next</span>{icon('arrow')}</button>
         </div>
         <div id="paper-info" aria-live="polite" aria-atomic="true"></div>
-        <a id="find-paper" href="{'publications.html' if home else ''}#catalog">Find in list</a>
+        <a id="find-paper" href="{'publications.html' if home else ''}#catalog">Find in list {icon('arrow')}</a>
         <button type="button" id="reset-topic" hidden>All topics</button>
       </div>
       <figcaption><span id="map-hint">Each dot links to one publication. A work can appear in more than one topic.</span>
@@ -150,12 +150,60 @@ def topic_plot(home=False):
 def options(items):
     return ''.join(f'<option value="{k}">{esc(v)}</option>' for k,v in items.items())
 
-def page(title,description,path,body,js=False,cv=False):
-    head='<link rel="stylesheet" href="assets/cv.css?v=4">' if cv else ''
-    if js and not cv: head+='<script defer src="assets/graph.js?v=12"></script>\n  '
-    if js: head+='<script defer src="assets/site.js?v=6"></script>'
-    nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if path==url else '')+'>'+txt+'</a>' for txt,url in [('Publications','publications.html'),('Projects','projects.html'),('Teaching','cv.html#teaching'),('CV','cv.html')] if not (cv and txt=='Teaching'))
-    if head: head='\n  '+head
+def icon(name):
+    return f'<svg class="icon {name}" aria-hidden="true" focusable="false"><use href="#i-{name}"/></svg>'
+
+def head_assets(graph=False,cv=False):
+    styles=['style','academic']
+    if graph:
+        styles+=['explore','graph']
+    if cv:
+        styles+=['cv']
+    tags=['<meta name="theme-color" content="#faf9f3">',
+          '<link rel="icon" type="image/svg+xml" href="assets/mark.svg">',
+          '<link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>',
+          '<link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>']
+    tags += [f'<link rel="stylesheet" href="assets/{style}.css?v=13">' for style in styles]
+    if graph:
+        tags.append('<script defer src="assets/graph.js?v=12"></script>')
+    tags.append('<script defer src="assets/site.js?v=13"></script>')
+    return '\n  '.join(tags)
+
+def header(path):
+    home=path=='./'
+    items=[('About','./'),('Publications','publications.html'),('Projects','projects.html'),
+           ('Research','#research' if home else './#research'),
+           ('Teaching','#teaching' if home else 'cv.html#teaching'),('CV','cv.html')]
+    links=[]
+    for label,url in items:
+        active=' aria-current="page"' if url==path else ''
+        if label=='CV':
+            label=icon('cv')+'CV'
+            active+=' class="cv-link" aria-label="Curriculum vitae"'
+        links.append(f'<a href="{url}"{active}>{label}</a>')
+    return f'''<a class="skip" href="#main">Skip to content</a>
+{(root/'templates/icons.svg').read_text().strip()}
+<header class="masthead">
+  <div class="wrap">
+    <a class="byline" href="./" aria-label="Bento Rafael Siqueira, home">
+      <img src="assets/mark.svg" width="44" height="37" alt="">
+      <span>Bento <span class="middle">Rafael </span>Siqueira</span>
+    </a>
+    <button type="button" class="menu-toggle" hidden aria-expanded="false" aria-controls="main-nav">{icon('menu')}{icon('cross')} Menu</button>
+    <nav id="main-nav" aria-label="Main">{''.join(links)}</nav>
+  </div>
+</header>'''
+
+def footer(home=False):
+    first='<a href="cv.html">Academic CV in English</a>' if home else '<a href="./">Profile</a>'
+    return f'''<footer><div class="wrap">
+  <a class="signature" href="./"><img src="assets/mark.svg" width="34" height="28" alt="">Bento Rafael Siqueira</a>
+  {first}
+  <a href="https://lattes.cnpq.br/3238780932820205" hreflang="pt-BR">Lattes CV in Portuguese</a>
+  <a href="#top">Back to top {icon('arrow')}</a>
+</div></footer>'''
+
+def page(title,description,path,body,cv=False):
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -164,27 +212,14 @@ def page(title,description,path,body,js=False,cv=False):
   <title>{title} · Bento Rafael Siqueira</title>
   <link rel="canonical" href="https://californi.github.io/{path}">
   <meta name="description" content="{esc(description)}">
-  <link rel="icon" href="data:,">
-  <link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=4">
-  <link rel="stylesheet" href="assets/academic.css?v=4">
-  <link rel="stylesheet" href="assets/explore.css?v=4">
-  <link rel="stylesheet" href="assets/graph.css?v=7">{head}
+  {head_assets(graph=path=='publications.html',cv=cv)}
 </head>
 <body id="top" class="subpage{' resume' if cv else ''}">
-<a class="skip" href="#main">Skip to content</a>
-<header class="subhead">
-  <a class="byline" href="./">Bento Rafael Siqueira</a>
-  <nav aria-label="Main">{nav}</nav>
-</header>
-<main id="main">
+{header(path)}
+<main id="main" class="wrap">
 {body}
 </main>
-<footer>
-  <a href="./">Profile</a>
-  <a href="https://lattes.cnpq.br/3238780932820205" hreflang="pt-BR">Lattes CV in Portuguese</a>
-  <a href="#top">Back to top</a>
-</footer>
+{footer()}
 </body>
 </html>'''
 counts=Counter(p['kind'] for p in pubs)
@@ -203,7 +238,7 @@ catalog=f'''  <div class="page-title"><h1>Publications</h1><a href="publications
   <div id="catalog">
 {years(pubs)}
   </div>'''
-save('publications.html',page('Publications','All publications by Bento Rafael Siqueira, with a topic map, filters, and BibTeX.','publications.html',catalog,True))
+save('publications.html',page('Publications','All publications by Bento Rafael Siqueira, with a topic map, filters, and BibTeX.','publications.html',catalog))
 def project(p):
     extra=''
     if p.get('papers'):
@@ -239,11 +274,13 @@ projectlist='\n'.join(f'      <li><a href="projects.html#{p["id"]}">{esc(p["titl
 latest_year=max(p['year'] for p in pubs)
 latest=sorted((p for p in pubs if p['year']==latest_year),key=lambda p:(p['venue'],p['title']))
 records=''.join(pub(p).replace(' id="',' data-date="'+str(p['year'])+'" id="',1) for p in pubs)
-save('index.html',render('index.html',{'graph':topic_plot(True),'records':records,'latest':years(latest, True),'latest_year':latest_year,
+save('index.html',render('index.html',{'head_assets':head_assets(graph=True),'header':header('./'),'footer':footer(True),
+    **{'icon_'+name:icon(name) for name in ('github','orcid','linkedin','cap','mail','expand','cross','arrow')},
+    'graph':topic_plot(True),'records':records,'latest':years(latest, True),'latest_year':latest_year,
     'selected':years([p for p in pubs if p.get('featured')],True),'current':projectlist,'total':len(pubs),'projects':len(projects)}))
 cvbib='\n'.join(f'      <dt>{p["year"]}</dt><dd><a href="publications.html#{p["id"]}"'+(' lang="pt-BR"' if p.get('lang') else '')+'>'+esc(p['title'])+'</a> · '+venue(p)+'</dd>' for p in pubs)
 cvprojects='\n'.join(f'      <dt>{p["period"]}</dt><dd><a href="projects.html#{p["id"]}">{esc(p["title"])}</a> · {esc(p["role"])}</dd>' for p in projects)
 cv=render('cv.html',{'cvbib':cvbib,'cvprojects':cvprojects,'total':len(pubs),'projects':len(projects)})
-save('cv.html',page('Curriculum vitae','Bento Rafael Siqueira’s academic and professional record, teaching, supervision, projects, software and publications.','cv.html',cv,True,True))
+save('cv.html',page('Curriculum vitae','Bento Rafael Siqueira’s academic and professional record, teaching, supervision, projects, software and publications.','cv.html',cv,cv=True))
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>https://californi.github.io/'+url+'</loc></url>\n' for url in ('','publications.html','projects.html','cv.html'))+'</urlset>')
 print('Publications',len(pubs),dict(counts),'Projects',len(active),'+',len(finished))

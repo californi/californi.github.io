@@ -3,6 +3,36 @@
 const one = (q, parent = document) => parent.querySelector(q);
 const all = (q, parent = document) => Array.from(parent.querySelectorAll(q));
 const press = (button, flag) => button.setAttribute('aria-pressed', String(flag));
+const menu = one('.menu-toggle');
+if (menu) {
+  const toggle = open => menu.setAttribute('aria-expanded',String(open));
+  menu.hidden = false;
+  menu.addEventListener('click', () => toggle(menu.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', event => {
+    if (menu.getAttribute('aria-expanded') === 'true' && !menu.contains(event.target)) toggle(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      toggle(false);
+      menu.focus();
+    }
+  });
+}
+
+const portrait = one('.portrait a');
+const dialog = one('.enlarged');
+if (portrait && dialog?.showModal) {
+  portrait.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    one('img',dialog).src = portrait.href;
+    dialog.showModal();
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
 const printCV = one('#print-cv');
 if (printCV) {
   printCV.hidden = false;
@@ -26,6 +56,9 @@ choices(one('#collections'), button => {
   }
 });
 choices(one('#oracle'), button => {
+  for (const route of all('#oracle .routes > :not(.ends)')) {
+    route.classList.toggle('selected', route.classList.contains(button.dataset.route));
+  }
   const exact = button.dataset.match === 'true';
   const shortest = button.dataset.cost === '4';
   one('#verdict').textContent = exact

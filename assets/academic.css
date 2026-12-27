@@ -1,0 +1,110 @@
+/* Shared navigation and projects */
+[hidden] {display:none !important}
+.subhead,.page-title {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px 16px}
+.subhead {border-top:4px solid var(--green);border-bottom:1px solid var(--line);padding:27px 0 22px}
+.byline {color:var(--ink);font-size:24px;font-weight:600;letter-spacing:-.035em;text-decoration:none}
+nav a[aria-current] {font-weight:600;text-decoration:underline;text-decoration-color:var(--green)}
+.page-title {margin:36px 0 14px}
+.page-title h1 {font-size:clamp(32px,4vw,40px)}
+.page-title>a,.page-title button,.more,.subpage .page-title+p {font-size:15px}
+button {border:0;background:none;padding:0;text-decoration:underline;font:inherit;cursor:pointer}
+.more {margin-top:24px;display:flex;flex-wrap:wrap;gap:9px 20px}
+#projects.prose h2 {margin:0;padding:0;border:none}
+.current-projects {list-style:none;padding:0;margin:8px 0 0}
+.current-projects li {padding-block:10px;display:flex;align-items:baseline;justify-content:space-between;gap:4px 20px}
+.current-projects a {font-weight:550;text-decoration:none}
+.current-projects a:hover {text-decoration:underline}
+.current-projects span,.dates,.funding {font-size:15px;color:var(--muted)}
+.current-projects span {text-align:right;flex-shrink:0}
+.group {margin-top:38px}
+.group h2 {padding-bottom:13px;border-bottom:1px solid var(--line)}
+.project {display:grid;grid-template-columns:136px minmax(0,1fr);padding-block:24px;gap:4px 18px}
+.project+.project {border-top:1px solid #e7ede9}
+.project h3 {font-size:21px;letter-spacing:-.024em;line-height:1.3}
+.project-role {font-size:15px;color:var(--green);font-weight:550;margin:4px 0 10px}
+.dates {font-weight:550;padding-top:2px}
+.funding {margin-top:10px}
+details {font-size:15px;margin-top:12px}
+details p,details ul {margin-top:9px}
+summary {cursor:pointer;color:var(--green);width:fit-content}
+summary:hover {text-decoration:underline}
+.project:target h3 {color:var(--green)}
+.project:target>div:nth-child(2),#catalog li:target {box-shadow:-10px 0 white,-13px 0 var(--green)}
+#catalog li:focus {outline:none}
+#catalog .year li:not([hidden]) {margin-top:0}
+#catalog .year li:not([hidden])~li:not([hidden]) {margin-top:23px}
+.translation {font-size:15px;color:var(--muted);font-style:italic;margin-top:3px}
+span.paper-title:hover {text-decoration:none}
+#catalog .year h2 {font-size:18px;color:var(--muted);letter-spacing:-.01em;font-weight:500;margin:2px 0 10px}
+#catalog .year:not([hidden]) {margin-top:0;border-top:none}
+#catalog .year:not([hidden])~.year:not([hidden]) {margin-top:24px;border-top:1px solid #e7ede9}
+/* A publication can be relevant to more than one subject. Each marker is a link. */
+.plot {margin:30px 0}
+.matrix {display:grid;grid-template-columns:226px var(--years);align-items:stretch;font-size:14px;line-height:1.3}
+.plot-year {text-align:center;font-size:13px;color:var(--muted);padding-bottom:9px}
+.topic-name {display:flex;align-items:center;padding:8px 10px 8px 0;border-top:1px solid #e6ede8;font-weight:500}
+.strip {display:contents}
+.dotgroup {display:flex;align-content:center;align-items:center;flex-wrap:wrap;justify-content:center;border-top:1px solid #e6ede8;padding:4px 0;min-height:38px}
+.dotgroup:nth-child(even) {background:#f6f9f7}
+.mark {height:22px;width:22px;display:grid;place-items:center;color:var(--green);border-radius:50%}
+.mark::before {content:"";background:currentColor;width:12px;height:12px;border-radius:50%}
+.series-1 {color:#33785c}
+.series-2 {color:#597d4f}
+.series-3 {color:#10736e}
+.series-4 {color:#35625d}
+.series-5 {color:#7a7238}
+.mark:is(:hover,:focus-visible) {outline:1px solid var(--green);outline-offset:0;background:#e0f3e6;opacity:1}
+.mark.dim:not(:hover,:focus-visible) {opacity:.18}
+figcaption,#total {font-size:14px;color:var(--muted);margin-top:12px}
+#filters {display:grid;grid-template-columns:1.3fr 1.16fr 1fr auto;gap:14px;align-items:end;padding:15px 0;border-block:1px solid var(--line)}
+#filters label {font-size:14px;font-weight:550;min-width:0}
+#filters input,#filters select {display:block;width:100%;height:39px;padding:6px;border:1px solid #a0b6a9;border-radius:3px;color:var(--text);font:400 15px "DM Sans",Arial,sans-serif;background:white;margin-top:4px}
+#filters button {font-size:14px;min-height:39px}
+@media(max-width:920px) {
+  .title-row {align-items:flex-start;flex-direction:column;gap:10px}
+  .matrix {grid-template-columns:170px var(--years)}
+  .dotgroup .mark {width:20px}
+  #filters {grid-template-columns:1fr 1fr auto}
+  #filters label:first-child {grid-column:1/-1}
+}
+@media(max-width:720px) {
+  .current-projects li {align-items:start;flex-direction:column}
+  .current-projects span {text-align:left}
+  .subhead {padding:18px 0 14px;gap:6px 14px}
+  .byline {font-size:22px}
+  .project {grid-template-columns:minmax(0,1fr);padding-block:18px}
+  .project h3 {font-size:19px}
+  .plot {margin:20px 0 24px}
+  .matrix {display:block}
+  .matrix>span:first-child,.plot-year {display:none}
+  .topic-name {border:0;padding-bottom:1px;gap:4px}
+  .strip {display:flex;flex-wrap:wrap;border-bottom:1px solid #e6ede8;padding-bottom:5px}
+  .dotgroup {min-width:37px;padding:0 1px 17px;position:relative;border:0;min-height:0}
+  .dotgroup:nth-child(even) {background:transparent}
+  .dotgroup:empty {display:none}
+  .dotgroup:not(:empty)::after {content:attr(data-year);font-size:11px;position:absolute;bottom:2px;line-height:1.2;color:var(--muted)}
+  .dotgroup .mark {width:24px;height:26px}
+  .page-title {margin-top:24px;gap:8px}
+  .mark::before {width:13px;height:13px}
+}
+@media(max-width:520px) {
+  .heading-row {flex-wrap:wrap;gap:5px}
+  nav {gap:5px 13px;font-size:14px}
+  .title-row nav {width:100%;justify-content:space-between;gap:4px}
+  #filters {grid-template-columns:1fr auto;gap:10px}
+  #filters label:nth-child(2) {grid-column:1/-1}
+  #filters input,#filters select {font-size:16px}
+  .group {margin-top:25px}
+}
+@media(max-width:360px) {
+  .title-row nav {font-size:12.5px;justify-content:space-between;gap:3px;letter-spacing:-.025em}
+}
+@media print {
+  .plot,#filters,button,.page-title>a,.subhead nav,.skip,.more {display:none}
+  .subhead {padding:0 0 4pt}
+  .page-title {margin:9pt 0}
+  h1,h2,h3,dt {break-after:avoid}
+  .project {break-inside:avoid}
+  .subpage a {text-decoration:none;color:inherit}
+  #total {display:none}
+}

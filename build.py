@@ -1,0 +1,206 @@
+"""Rebuild GitHub Pages from the English profile and curated academic records."""
+from pathlib import Path
+from html import escape as esc
+from collections import Counter
+from itertools import groupby
+import json
+import re
+
+root = Path(__file__).resolve().parent
+def load(name):
+    return json.loads((root / ('data/'+name+'.json')).read_text(encoding='utf-8'))
+def save(name, content):
+    (root/name).write_text(re.sub(r'[ \t]+\n', '\n', content.rstrip())+'\n',encoding='utf-8')
+def escbib(value):
+    return str(value).replace('&', r'\&').replace('%',r'\%').replace('_',r'\_')
+pubs=load('publications')
+projects=load('projects')
+byid={p['id']:p for p in pubs}
+topics={'testing':'Software testing', 'adaptive':'Adaptive systems', 'architecture':'Architecture & development',
+        'quality':'Quality & code analysis', 'ai':'AI & language models','methods':'Education & research methods'}
+kinds={'journal':'Journal articles','paper':'Full conference papers','abstract':'Conference abstracts',
+       'chapter':'Book chapters','magazine':'Magazine articles'}
+bibtypes={'paper':'inproceedings','abstract':'inproceedings','chapter':'incollection','journal':'article','magazine':'article'}
+assert len(pubs)==len(byid) and len({p['id'] for p in projects})==len(projects)
+assert len({p['title'] for p in pubs})==len(pubs)
+assert all(set(p['topics'])<=set(topics) and p['topics'] for p in pubs)
+assert all(key in byid for p in projects for key in p.get('papers',[]))
+pubs.sort(key=lambda p:-p['year'])
+active=[p for p in projects if p['period'].endswith('present')]
+finished=[p for p in projects if p not in active]
+
+def bib(p):
+    kind=bibtypes[p['kind']]
+    fields={'author':' and '.join(p['authors']),'title':'{'+p['title']+'}','year':p['year'],
+            'journal' if kind=='article' else 'booktitle':p.get('bibvenue',p['venue'])}
+    for k in ('publisher','edition','volume','number','articleno','numpages','chapter','pages','doi','url'):
+        if k in p: fields[k]=p[k]
+    if p['kind']=='abstract': fields['note']='Conference abstract'
+    if p.get('lang')=='pt-BR': fields['language']='Portuguese'
+    return '@'+kind+'{'+p['id']+',\n'+',\n'.join('  '+k+' = {'+(str(v) if k in ('url','doi') else escbib(v))+'}' for k,v in fields.items())+'\n}'
+save('publications.bib','\n\n'.join(map(bib,pubs)))
+
+def name(s):
+    family,given=s.split(', ')
+    if family=='Siqueira': return '<strong>Bento R. Siqueira</strong>'
+    return esc(' '.join(w[0]+'.' if not w.islower() else w for w in given.split())+' '+family)
+def names(p):
+    a=[name(s) for s in p['authors']]
+    counts=Counter(a)
+    for i,value in enumerate(a):
+        if counts[value]>1:
+            family,given=p['authors'][i].split(', ')
+            a[i]=esc(given+' '+family)
+    if len(a)==1: return a[0]
+    return ', '.join(a[:-1])+(', ' if len(a)>2 else ' ')+'and '+a[-1]
+def venue(p):
+    v='<cite>'+esc(p['venue'])+'</cite>'
+    if p['kind']=='journal':
+        return v+f', {p["volume"]}({p["number"]}), '+('Article '+p['articleno'] if 'articleno' in p else p['pages'])
+    if p['kind']=='chapter': v+=', '+esc(p['publisher'])
+    if p['kind']=='abstract': v+=' · Abstract'
+    if p['kind']=='magazine': v+=' · Magazine article'
+    if p.get('pages'): v+=' · pp. '+p['pages'].replace('--','–')
+    return v
+def pub(p,home=False):
+    key=p['id']
+    title=esc(p['title'])
+    lang=' lang="pt-BR"' if p.get('lang') else ''
+    url=p.get('url') if not p.get('program') else None
+    head=(f'<a class="paper-title" href="{esc(url)}"{lang}>{title}</a>' if url else
+          f'<span class="paper-title"{lang}>{title}</span>')
+    alt=f'\n          <p class="translation">{esc(p["translation"])}</p>' if p.get('translation') else ''
+    links=[]
+    for k,label in [('open','Open access'),('artifact','Test files'),('program','Program')]:
+        if k in p:
+            u=p['url'] if k=='program' else p[k]
+            links.append(f'<a href="{esc(u)}" aria-label="{label} for {title}">{label}</a>')
+    search_names=esc(' '.join(p['authors']).replace(',',''))
+    attrs='' if home else f' id="{key}" data-authors="{search_names}" data-kind="{p["kind"]}" data-topics="{" ".join(p["topics"])}" tabindex="-1"'
+    return f'''        <li{attrs}>
+          {head}{alt}
+          <p class="authors">{names(p)}</p>
+          <p class="venue">{venue(p)}{" " if links else ""}{" ".join(links)}</p>
+        </li>'''
+def years(records,home=False):
+    h='h3' if home else 'h2'
+    parts=[]
+    for yr,items in groupby(records, key=lambda p:p['year']):
+        articles='\n'.join(pub(p,home) for p in items)
+        parts.append(f'''    <div class="year">
+      <{h}>{yr}</{h}>
+      <ul>
+{articles}
+      </ul>
+    </div>''')
+    return '\n'.join(parts)
+def topic_plot():
+    years_sorted=sorted({p['year'] for p in pubs})
+    layout=' '.join(f'{2 if sum(p["year"]==year for p in pubs)>6 else 1}fr' for year in years_sorted)
+    cells=['<span></span>']+[f'<span class="plot-year">{y}</span>' for y in years_sorted]
+    for i,(key,topic) in enumerate(topics.items()):
+        cells.append(f'<span class="topic-name">{esc(topic)}</span><span class="strip">')
+        for y in years_sorted:
+            dots=[]
+            for p in pubs:
+                if y==p['year'] and key in p['topics']:
+                    label=esc(f'{topic} · {y} · {p["title"]}')
+                    dots.append(f'<a href="#{p["id"]}" class="mark series-{i}" aria-label="{label}" title="{label}"></a>')
+            cells.append(f'<span class="dotgroup" data-year="{y}">' + ''.join(dots) + '</span>')
+        cells.append('</span>')
+    return f'''<figure class="plot">
+      <div class="matrix" style="--years:{layout}">{"".join(cells)}</div>
+      <figcaption>Each dot links to one publication. A work can appear in more than one topic.</figcaption>
+    </figure>'''
+def options(items):
+    return ''.join(f'<option value="{k}">{esc(v)}</option>' for k,v in items.items())
+
+def page(title,description,path,body,js=False,cv=False):
+    head='<link rel="stylesheet" href="assets/cv.css?v=3">' if cv else ''
+    if js: head+='<script defer src="assets/site.js?v=3"></script>'
+    nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if path==url else '')+'>'+txt+'</a>' for txt,url in [('Publications','publications.html'),('Projects','projects.html'),('Teaching','cv.html#teaching'),('CV','cv.html')] if not (cv and txt=='Teaching'))
+    if head: head='\n  '+head
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} · Bento Rafael Siqueira</title>
+  <link rel="canonical" href="https://californi.github.io/{path}">
+  <meta name="description" content="{esc(description)}">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css?v=3">
+  <link rel="stylesheet" href="assets/academic.css?v=3">{head}
+</head>
+<body id="top" class="subpage{' resume' if cv else ''}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="subhead">
+  <a class="byline" href="./">Bento Rafael Siqueira</a>
+  <nav aria-label="Main">{nav}</nav>
+</header>
+<main id="main">
+{body}
+</main>
+<footer>
+  <a href="./">Profile</a>
+  <a href="https://lattes.cnpq.br/3238780932820205" hreflang="pt-BR">Lattes CV in Portuguese</a>
+  <a href="#top">Back to top</a>
+</footer>
+</body>
+</html>'''
+counts=Counter(p['kind'] for p in pubs)
+summary=', '.join([str(counts[k])+' '+v for k,v in [('journal','journal articles'),('paper','full conference papers'),('abstract','conference abstract'),('chapter','book chapter')]])+f' and {counts["magazine"]} magazine articles.'
+catalog=f'''  <div class="page-title"><h1>Publications</h1><a href="publications.bib" download>Download BibTeX</a></div>
+  <p>{summary}</p>
+  {topic_plot()}
+  <form id="filters" role="search" hidden>
+    <label>Search<input type="search" id="query" placeholder="Title, author, venue or year"></label>
+    <label>Topic<select id="topic"><option value="">All topics</option>{options(topics)}</select></label>
+    <label>Type<select id="kind"><option value="">All types</option>{options(kinds)}</select></label>
+    <button type="reset">Clear</button>
+  </form>
+  <p id="total" role="status" hidden></p>
+  <div id="catalog">
+{years(pubs)}
+  </div>'''
+save('publications.html',page('Publications','All publications by Bento Rafael Siqueira, with a topic map, filters, and BibTeX.','publications.html',catalog,True))
+def project(p):
+    extra=''
+    if p.get('papers'):
+        links=''.join(f'<li><a href="publications.html#{k}">{esc(byid[k]["title"])}</a> ({byid[k]["year"]})</li>' for k in p['papers'])
+        extra=f'<p>Related reading</p><ul>{links}</ul>'
+    details=f'<p class="funding">{esc(p["details"])}</p>' if 'details' in p else ''
+    return f'''    <article id="{p["id"]}" class="project">
+      <div class="dates">{p["period"]}</div>
+      <div>
+        <h3>{esc(p["title"])}</h3>
+        <p class="project-role">{esc(p["role"])} · {esc(p["type"])}</p>
+        <p>{esc(p["description"])}</p>
+        {details}
+        <details><summary>Project details</summary>
+          <p lang="pt-BR"><cite>{esc(p["original"])}</cite></p>
+          <p>With {esc(p["team"])}.</p>{extra}
+        </details>
+      </div>
+    </article>'''
+projectBody='''  <div class="page-title"><h1>Projects</h1><a href="#completed">Completed projects</a></div>
+  <p>Research, technology development and community outreach.</p>'''
+for title,group in [('Current',active),('Completed',finished)]:
+    projectBody+=f'\n  <section class="group" id="{title.lower()}"><h2>{title}</h2>\n'+'\n'.join(map(project,group))+'\n  </section>'
+save('projects.html',page('Projects','Ongoing and completed projects in research, technology development and outreach.','projects.html',projectBody))
+
+def render(name,values):
+    template=(root/'templates'/name).read_text(encoding='utf-8')
+    for k,v in values.items():
+        template=template.replace('{{'+k+'}}',str(v))
+    assert '{{' not in template, name
+    return template
+projectlist='\n'.join(f'      <li><a href="projects.html#{p["id"]}">{esc(p["title"])}</a><span>{esc(p["role"])}</span></li>' for p in active)
+save('index.html',render('index.html',{'selected':years([p for p in pubs if p.get('featured')],True),'current':projectlist,'total':len(pubs),'projects':len(projects)}))
+cvbib='\n'.join(f'      <dt>{p["year"]}</dt><dd><a href="publications.html#{p["id"]}"'+(' lang="pt-BR"' if p.get('lang') else '')+'>'+esc(p['title'])+'</a> · '+venue(p)+'</dd>' for p in pubs)
+cvprojects='\n'.join(f'      <dt>{p["period"]}</dt><dd><a href="projects.html#{p["id"]}">{esc(p["title"])}</a> · {esc(p["role"])}</dd>' for p in projects)
+cv=render('cv.html',{'cvbib':cvbib,'cvprojects':cvprojects,'total':len(pubs),'projects':len(projects)})
+save('cv.html',page('Curriculum vitae','Bento Rafael Siqueira’s academic and professional record, teaching, supervision, projects, software and publications.','cv.html',cv,True,True))
+save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>https://californi.github.io/'+url+'</loc></url>\n' for url in ('','publications.html','projects.html','cv.html'))+'</urlset>')
+print('Publications',len(pubs),dict(counts),'Projects',len(active),'+',len(finished))

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bento Rafael Siqueira · Software Testing &amp; Automation · UFLA</title>
+  <meta name="description" content="Bento Rafael Siqueira, professor at the Federal University of Lavras in Brazil. Research on test automation, regression testing, and test oracles.">
+  <link rel="canonical" href="https://californi.github.io/">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Bento Rafael Siqueira — Software Testing &amp; Automation">
+  <meta property="og:description" content="Software testing and automation at the Federal University of Lavras, Brazil.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://californi.github.io/">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css?v=3">
+  <link rel="stylesheet" href="assets/academic.css?v=3">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Bento Rafael Siqueira",
+    "alternateName":"Bento R. Siqueira",
+    "url":"https://californi.github.io/",
+    "jobTitle":"Professor",
+    "worksFor":{"@type":"CollegeOrUniversity","name":"Federal University of Lavras","url":"https://ufla.br/"},
+    "alumniOf":{"@type":"CollegeOrUniversity","name":"Federal University of São Carlos"},
+    "knowsAbout":["Software testing","Regression testing","Test automation","Test oracles","Self-adaptive systems"],
+    "sameAs":["https://orcid.org/0000-0001-8168-0551","https://lattes.cnpq.br/3238780932820205","https://github.com/californi","https://www.linkedin.com/in/bento-rafael-siqueira-b33aa732/"]
+  }
+  </script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="title-row">
+    <h1>Bento Rafael Siqueira</h1>
+    <nav aria-label="Main">
+      <a href="publications.html">Publications</a>
+      <a href="projects.html">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#teaching">Teaching</a>
+      <a href="cv.html">CV</a>
+    </nav>
+  </div>
+  <div class="affiliation">
+    <p>Professor, Department of Applied Computing<br>
+    <a href="https://ufla.br/">Federal University of Lavras</a> (UFLA), Brazil</p>
+    <div class="links">
+      <a href="mailto:bento.siqueira@ufla.br">bento.siqueira@ufla.br</a>
+      <div><a href="https://orcid.org/0000-0001-8168-0551" rel="me">ORCID</a>
+        <a href="https://github.com/californi" rel="me">GitHub</a>
+        <a href="https://www.linkedin.com/in/bento-rafael-siqueira-b33aa732/" rel="me">LinkedIn</a>
+        <a href="https://lattes.cnpq.br/3238780932820205" hreflang="pt-BR" title="Full academic CV in Portuguese">Lattes</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="intro">
+    <p>I build tools and frameworks for <strong>software testing</strong>. I study how software architecture affects testability, how to select regression tests when a system adapts, and how to design test oracles that recognize different correct answers.</p>
+    <p>I’m a permanent faculty member in UFLA’s <a href="https://sigaa.ufla.br/sigaa/public/programa/apresentacao.jsf?id=1836&amp;lc=en_US">Graduate Program in Computer Science (PPGCC)</a>. I earned my master’s degree and PhD in Computer Science at the Federal University of São Carlos (UFSCar).</p>
+  </div>
+
+  <section id="publications">
+    <div class="heading-row">
+      <h2>Selected publications</h2>
+      <a href="publications.html">All {{total}} publications</a>
+    </div>
+{{selected}}
+    <p class="more"><a href="publications.html">Explore all publications by topic and year</a> <a href="publications.bib" download>BibTeX</a></p>
+  </section>
+
+  <section id="projects" class="prose">
+    <div class="heading-row"><h2>Current projects</h2><a href="projects.html">All {{projects}} projects</a></div>
+    <ul class="current-projects">
+{{current}}
+    </ul>
+  </section>
+
+  <section id="research" class="prose">
+    <h2>Research</h2>
+    <h3>Regression testing for adaptive systems</h3>
+    <p>My doctoral research focused on the architecture of controllers built from small services. Each service can be replaced independently. I now study how to use the dependencies between services to select regression tests when a replacement happens at runtime.</p>
+    <p>At UFLA, I work on a system that combines large and small language models to advise coffee growers. When we switch models, does the system still consult the right data? To find out, we need to check the calls between services as well as the recommendation itself.</p>
+    <h3>Test oracles in competitive programming</h3>
+    <p>A programming contest might ask for any shortest path between two cities. If two routes are equally short, a judge that compares every answer with one reference route can reject a correct solution.</p>
+    <p>I design <em>test oracles</em> to check properties of a solution, such as whether a route is valid and has the minimum length. I also study how to find defects in programs that already pass a judge’s tests.</p>
+  </section>
+
+  <section id="teaching" class="prose">
+    <h2>Teaching and supervision</h2>
+    <p>At UFLA, I teach software engineering and computing. My courses have covered software quality, design, architecture, maintenance, programming and embedded systems prototyping. I supervise student research on software testing, from authorization checks in financial systems to test generation with language models.</p>
+    <p><a href="cv.html#teaching">Courses</a> · <a href="cv.html#supervision">Student supervision</a> · <a href="cv.html#experience">Academic and professional appointments</a></p>
+    <p>If you’re interested in working with me on software testing, <a href="mailto:bento.siqueira@ufla.br">email me</a> with a short description of the problem you’d like to study.</p>
+  </section>
+</main>
+<footer>
+  <a href="cv.html">Academic CV in English</a>
+  <a href="https://lattes.cnpq.br/3238780932820205" hreflang="pt-BR">Lattes CV in Portuguese</a>
+  <a href="#top">Back to top</a>
+</footer>
+</body>
+</html>

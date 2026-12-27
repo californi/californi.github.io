@@ -2,61 +2,222 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Curriculum vitae · Bento Rafael Siqueira</title>
-  <meta name="description" content="Short academic CV of Bento Rafael Siqueira, software testing researcher and professor at the Federal University of Lavras.">
   <link rel="canonical" href="https://californi.github.io/cv.html">
+  <meta name="description" content="Bento Rafael Siqueira’s academic and professional record, teaching, supervision, projects, software and publications.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="assets/style.css?v=2">
-  <link rel="stylesheet" href="assets/cv.css?v=2">
-  <script defer src="assets/site.js?v=2"></script>
+  <link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css?v=3">
+  <link rel="stylesheet" href="assets/academic.css?v=3">
+  <link rel="stylesheet" href="assets/cv.css?v=3"><script defer src="assets/site.js?v=3"></script>
 </head>
-<body class="resume">
-  <header class="cv-tools"><a href="./">Back to profile</a><button id="print-cv" class="print-link" hidden>Print or save as PDF</button></header>
-  <main>
-    <div class="cv-intro">
-      <p class="kicker">Curriculum vitae</p>
-      <h1>Bento Rafael Siqueira</h1>
-      <p class="role">Professor · Department of Applied Computing · Federal University of Lavras, Brazil</p>
-      <div class="contact-links">
-        <a href="mailto:bento.siqueira@ufla.br">bento.siqueira@ufla.br</a>
-        <a href="https://californi.github.io/">californi.github.io</a>
-        <a href="https://orcid.org/0000-0001-8168-0551" rel="me">ORCID 0000-0001-8168-0551</a>
-      </div>
-    </div>
-    <section>
-      <h2>Research</h2>
-      <p>I develop tools and frameworks for software testing. My research focuses on selecting regression tests after changes to adaptive systems and designing test oracles that recognize different correct solutions to the same problem.</p>
-    </section>
-    <section>
-      <h2>Education</h2>
-      <dl>
-        <dt>2022</dt><dd><strong>PhD in Computer Science</strong> · Federal University of São Carlos (UFSCar)<br>Research on structurally flexible controllers for self-adaptive systems.</dd>
-        <dt>2016</dt><dd><strong>Master’s in Computer Science</strong> · UFSCar<br>Research on challenges and strategies for testing adaptive systems.</dd>
-        <dt>2011</dt><dd><strong>Bachelor’s in Information Systems</strong> · Centro Universitário Unifafibe</dd>
-      </dl>
-    </section>
-    <section>
-      <h2>Selected experience</h2>
-      <dl>
-        <dt>2023–present</dt><dd><strong>Professor</strong> · Federal University of Lavras (UFLA)<br>Teaching and supervision in software engineering. Coordinator of <em>UFLA em Código</em>, a multicampus initiative in competitive programming.</dd>
-        <dt>2020–2021</dt><dd><strong>DevOps Engineer</strong> · Amdocs</dd>
-        <dt>2009–2014</dt><dd><strong>Software Developer</strong> · DevGroup, Solfarma, and Travel Technology Interactive</dd>
-        <dt>2008–2009</dt><dd><strong>Software Testing Intern</strong> · CSOFTWARE</dd>
-      </dl>
-    </section>
-    <section>
-      <h2>Selected publications</h2>
-      <dl class="citation-list">
-        <dt>2026 · SBQS</dt><dd><a href="https://sol.sbc.org.br/index.php/sbqs/article/view/47810">An Empirical Comparison of Traditional and LLM-Based Automated Test Generation Across Python and Java</a></dd>
-        <dt>2026 · VEM</dt><dd><a href="https://sol.sbc.org.br/index.php/vem/article/view/46412">Large Language Models in Software Testing: A Scoping Review</a></dd>
-        <dt>2025 · TAAS</dt><dd><a href="https://doi.org/10.1145/3715145">An Extended Study of the Performance of Flexible Controllers Composed of Micro-controllers</a></dd>
-        <dt>2023 · SEAMS</dt><dd><a href="https://doi.org/10.1109/SEAMS59076.2023.00013">Design and Evaluation of Controllers based on Microservices</a></dd>
-        <dt>2021 · STVR</dt><dd><a href="https://doi.org/10.1002/stvr.1772">Testing of adaptive and context-aware systems: approaches and challenges</a></dd>
-        <dt>2018 · SBQS</dt><dd><a href="https://doi.org/10.1145/3275245.3275257">Experimenting with a Multi-Approach Testing Strategy for Adaptive Systems</a></dd>
-      </dl>
-    </section>
-    <p class="cv-end">Full academic record in Portuguese · <a href="https://lattes.cnpq.br/3238780932820205" hreflang="pt-BR">lattes.cnpq.br/3238780932820205</a></p>
-  </main>
+<body id="top" class="subpage resume">
+<a class="skip" href="#main">Skip to content</a>
+<header class="subhead">
+  <a class="byline" href="./">Bento Rafael Siqueira</a>
+  <nav aria-label="Main"><a href="publications.html">Publications</a><a href="projects.html">Projects</a><a href="cv.html" aria-current="page">CV</a></nav>
+</header>
+<main id="main">
+  <div class="page-title">
+    <h1>Curriculum vitae</h1>
+    <button id="print-cv" hidden>Print or save as PDF</button>
+  </div>
+  <p>Professor, Department of Applied Computing, Federal University of Lavras (UFLA), Brazil.<br>
+  Permanent faculty member, <a href="https://sigaa.ufla.br/sigaa/public/programa/apresentacao.jsf?id=1836&amp;lc=en_US">Graduate Program in Computer Science (PPGCC)</a>.</p>
+  <p class="contact-links"><a href="mailto:bento.siqueira@ufla.br">bento.siqueira@ufla.br</a> <a href="https://orcid.org/0000-0001-8168-0551">ORCID 0000-0001-8168-0551</a> <a href="https://lattes.cnpq.br/3238780932820205" hreflang="pt-BR">Lattes CV</a></p>
+  <nav class="jump" aria-label="CV sections">
+    <a href="#experience">Appointments</a><a href="#education">Education</a><a href="#teaching">Teaching</a><a href="#supervision">Supervision</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#software">Software</a><a href="#service">Service</a><a href="#training">Training</a>
+  </nav>
+  <section id="research">
+    <h2>Software testing</h2>
+    <p>My research in software engineering focuses on regression testing, test oracles and testability. I develop tools and frameworks to select tests and check their results automatically. In adaptive systems, I study how architecture can guide regression testing at runtime, including when services use large and small language models. In competitive programming, I study how tests can expose defects in accepted programs and recognize alternative correct answers.</p>
+  </section>
+  <section id="experience">
+    <h2>Academic and professional appointments</h2>
+    <h3>Universities and federal institutes</h3>
+    <dl>
+      <dt>2023–present</dt><dd><strong>Federal University of Lavras (UFLA)</strong> · Professor (<span lang="pt-BR">Professor Adjunto</span>), full-time, exclusive appointment. Research in the Department of Applied Computing since July 2026. Coordinator of the <a href="projects.html#neesa">Applied Software Engineering Study Group (NEESA)</a> at the Paraíso campus from 2024 to November 2026.</dd>
+      <dt>2023</dt><dd><strong>Universidade Paulista (UNIP)</strong> · Lecturer at the Araraquara campus.</dd>
+      <dt>2023</dt><dd><strong>Federal University of São Carlos (UFSCar)</strong> · FAPESP technical training fellow in software lifecycle automation, DevOps and mutation testing.</dd>
+      <dt>2022–2023</dt><dd><strong>Federal Institute of Pará (IFPA)</strong> · Faculty member in technical and higher education.</dd>
+      <dt>2017–2019<br>2022</dt><dd><strong>Federal Institute of São Paulo (IFSP)</strong> · Substitute professor in computing.</dd>
+      <dt>2017</dt><dd><strong>Centro Universitário Unifafibe</strong> · Lecturer in software testing.</dd>
+      <dt>2015–2017</dt><dd><strong>Virtual University of the State of São Paulo (UNIVESP)</strong> · TT4A technical training fellow. Teaching assistance, course development, project mentoring and coordination of computing tutors.</dd>
+      <dt>2015–2016</dt><dd><strong>UFSCar</strong> · Tutor in the Open University of Brazil (UAB) program. In 2015, I also developed accessible teaching materials for students with visual impairments.</dd>
+    </dl>
+    <h3>Industry and vocational training</h3>
+    <dl>
+      <dt>2021</dt><dd><strong>Amdocs Brasil</strong> · Systems analyst, São Carlos.</dd>
+      <dt>2012–2014</dt><dd><strong>Travel Technology Interactive do Brasil</strong> · Software developer, software maintenance.</dd>
+      <dt>2011–2012</dt><dd><strong>Solfarma</strong> · Software developer, systems analysis and development.</dd>
+      <dt>2009–2011</dt><dd><strong>DevGroup</strong> · Junior developer, systems analysis and development.</dd>
+      <dt>2007–2009</dt><dd><strong>Usina Pitangueiras</strong> · Systems analysis intern, reporting and data analysis.</dd>
+      <dt>2005–2007</dt><dd><strong>CSoftware</strong> · Software testing apprentice.</dd>
+      <dt>2004–2006</dt><dd><strong>Visual Mídia</strong> · Computer instructor, apprenticeship program.</dd>
+    </dl>
+  </section>
+  <section id="education">
+    <h2>Education</h2>
+    <dl>
+      <dt>2017–2022</dt><dd><strong>PhD in Computer Science</strong> · Federal University of São Carlos (UFSCar).<br>Micro-controllers for self-adaptive systems, with a focus on the design and implementation of structurally flexible controllers. Advised by Fabiano Cutigi Ferrari and co-advised by Rogério de Lemos.<details><summary>Original thesis title</summary><p lang="pt-BR">Microcontroladores: definição e implementação de controladores estruturalmente flexíveis para sistemas adaptativos</p></details></dd>
+      <dt>2014–2016</dt><dd><strong>Master’s in Computer Science</strong> · UFSCar. CNPq scholarship.<br>Characterization of testing challenges and strategies for adaptive systems. Advised by Fabiano Cutigi Ferrari.<details><summary>Original thesis title</summary><p lang="pt-BR">Caracterização de Desafios e Estratégias de Teste para Sistemas Adaptativos</p></details></dd>
+      <dt>2008–2011</dt><dd><strong>Bachelor’s in Information Systems</strong> · Centro Universitário Unifafibe. Escola da Família scholarship.<br>Undergraduate project on service-oriented architecture, advised by Cássio Avelino Adorni.<details><summary>Original project title</summary><p lang="pt-BR">Arquitetura Orientada a Serviços</p></details></dd>
+    </dl>
+  </section>
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <h3>Federal University of Lavras</h3>
+    <dl>
+      <dt>Aug–Dec 2026</dt><dd>Embedded Systems Prototyping · Computer Science.</dd>
+      <dt>Jan–Jul 2026</dt><dd>Software Quality Processes, Software Design, Software Architecture and Software Maintenance · Software Engineering.</dd>
+      <dt>Jul–Dec 2025</dt><dd>Object-Oriented Programming and Software Design · Interdisciplinary Bachelor’s in Innovation, Science and Technology (BICT).</dd>
+      <dt>Feb–Jul 2025</dt><dd>Computer Organization and Computational Thinking · BICT.</dd>
+      <dt>Sep 2024–Feb 2025</dt><dd>Computer Organization, Computer Programming and Problem Solving · BICT.</dd>
+      <dt>Mar–Sep 2024</dt><dd>Computer Organization and Computational Thinking · BICT.</dd>
+      <dt>Nov–Dec 2023</dt><dd>Software Requirements · BICT.</dd>
+    </dl>
+    <h3>Earlier teaching and tutoring</h3>
+    <dl>
+      <dt>UNIP · 2023</dt><dd>Professional Practice in Computing, Web Software Development and Entrepreneurship.</dd>
+      <dt>IFPA · 2022–23</dt><dd>Computer Networks I, Distributed Systems Development and Object-Oriented Programming. Secondary courses in computer architecture, introductory computing and network maintenance.</dd>
+      <dt>IFSP · 2022</dt><dd>Programming Languages I and II, Algorithms and Programming Logic II, Algorithm Analysis, Computer Architecture and Distributed Systems. Web development in secondary education.</dd>
+      <dt>IFSP · 2017–19</dt><dd>Databases II, Web Development I and II, Programming Languages II, Data Structures, Searching and Sorting, and Business Programming.</dd>
+      <dt>Unifafibe · 2017</dt><dd>Software Testing I and II, postgraduate certificate program.</dd>
+      <dt>UNIVESP<br>2015–2017</dt><dd>Programming and numerical methods, interdisciplinary design thinking projects, instructional materials and assessment in Calculus I and III, Statistics, Analytic Geometry and Linear Algebra, and Computer Programming.</dd>
+      <dt>UFSCar<br>2014–2016</dt><dd>Advanced Web Software Development, Data Structures II and Software Engineering I in Information Systems.</dd>
+      <dt>Visual Mídia<br>2004–2006</dt><dd>Windows, Office, hardware and networking, Photoshop, CorelDRAW and Visual Basic.</dd>
+    </dl>
+  </section>
+  <section id="supervision">
+    <h2>Student supervision at UFLA</h2>
+    <h3>Ongoing undergraduate research</h3>
+    <dl><dt>Since 2026</dt><dd><strong>Juka Francis Pereira Gonçalves</strong> · Authorization testing for financial systems driven by security metadata. CNPq.</dd></dl>
+    <h3>Completed undergraduate capstone</h3>
+    <dl><dt>2026</dt><dd><strong>Juka Francis Pereira Gonçalves and Maria Júlia Pedroso Pimenta</strong> · Preparing and running authorization tests in FinSim with Security Context-Cards.</dd></dl>
+    <h3>Completed research projects</h3>
+    <dl>
+      <dt>2026</dt><dd><strong>Vanusa Rodrigues de Oliveira</strong> · AI assistance for technical communication in student software engineering teams. FAPEMIG.</dd>
+      <dt>2026</dt><dd><strong>Maria Júlia Pedroso Pimenta</strong> · Using vulnerability information to generate prompts for language models that produce test cases for financial systems.</dd>
+      <dt>2026</dt><dd><strong>Juka Francis Pereira Gonçalves</strong> · Runtime security testing for self-adaptive systems in critical settings.</dd>
+      <dt>2026</dt><dd><strong>Junior research fellowship</strong> · Virtual assistant for personalized mathematics learning. BIC Jr., FAPEMIG.</dd>
+      <dt>2025</dt><dd><strong>Mylena Cristina Flavio Assis</strong> · Defining containers for web applications. CNPq.</dd>
+    </dl>
+  </section>
+  <section id="projects">
+    <h2>Projects</h2>
+    <p><a href="projects.html">Descriptions, funding and collaborators for all 11 projects</a></p>
+    <dl>
+      <dt>2025–present</dt><dd><a href="projects.html#adaptive-services">Intelligent services for adaptive systems</a> · Coordinator</dd>
+      <dt>2026–present</dt><dd><a href="projects.html#ufla-em-codigo">UFLA em Código · Competitive programming across campuses</a> · Coordinator</dd>
+      <dt>2026–present</dt><dd><a href="projects.html#coffee">A virtual assistant for coffee growers</a> · Deputy coordinator at UFLA</dd>
+      <dt>2025–present</dt><dd><a href="projects.html#animal-welfare">Animal welfare in São Sebastião do Paraíso</a> · Coordinator</dd>
+      <dt>2026</dt><dd><a href="projects.html#team-assistant">An AI assistant for technical communication and learning in software teams</a> · Coordinator</dd>
+      <dt>2025–2026</dt><dd><a href="projects.html#outreach">Software engineering in action</a> · Coordinator</dd>
+      <dt>2024–2026</dt><dd><a href="projects.html#neesa">NEESA · Applied Software Engineering Study Group</a> · Coordinator</dd>
+      <dt>2022–2025</dt><dd><a href="projects.html#mutation">Automating mutation testing to evaluate test suites</a> · Research team member</dd>
+      <dt>2017–2019</dt><dd><a href="projects.html#modernization">Using tests to modernize the architecture of adaptive systems</a> · Research team member</dd>
+      <dt>2016–2017</dt><dd><a href="projects.html#univesp-methods">Teaching and learning methods at UNIVESP</a> · Team member</dd>
+      <dt>2015–2016</dt><dd><a href="projects.html#univesp-support">Support for UNIVESP degree programs</a> · Team member</dd>
+    </dl>
+  </section>
+  <section id="publications">
+    <h2>Publications</h2>
+    <p><a href="publications.html">All 26 references with authors, links and topic map</a> · <a href="publications.bib" download>BibTeX</a></p>
+    <dl class="cv-papers">
+      <dt>2026</dt><dd><a href="publications.html#Valentim2026Generation">An Empirical Comparison of Traditional and LLM-Based Automated Test Generation Across Python and Java</a> · <cite>Brazilian Symposium on Software Quality (SBQS)</cite> · pp. 532–541</dd>
+      <dt>2026</dt><dd><a href="publications.html#Marshall2026Review">Large Language Models in Software Testing: A Scoping Review</a> · <cite>Workshop on Software Visualization, Evolution, and Maintenance (VEM)</cite> · pp. 172–178</dd>
+      <dt>2026</dt><dd><a href="publications.html#Siqueira2026Metadata">Metadata Is Not Enough: Characterizing Pre-Execution Issues in Mixtral-Generated Kubernetes Validation Commands</a> · <cite>Workshop on Software Visualization, Evolution, and Maintenance (VEM)</cite> · pp. 55–61</dd>
+      <dt>2026</dt><dd><a href="publications.html#Assis2026HTTPie">An Empirical Comparison of Python Static Analysis Tools: A Case Study on the HTTPie Repository</a> · <cite>Brazilian Symposium on Software Quality (SBQS)</cite> · pp. 511–520</dd>
+      <dt>2026</dt><dd><a href="publications.html#Silva2026Static">Large Language Models for Static Software Analysis: A Scoping Review</a> · <cite>Brazilian Symposium on Software Quality (SBQS)</cite> · pp. 455–466</dd>
+      <dt>2026</dt><dd><a href="publications.html#Silva2026Complexity">An Exploratory Study on the Relationship Between Code Complexity and Bug-Fixing Activity in Open-Source Projects</a> · <cite>Brazilian Symposium on Software Engineering (SBES)</cite> · pp. 1167–1173</dd>
+      <dt>2026</dt><dd><a href="publications.html#Oliveira2026Bot">ArcAssist-Web Bot: A Prototype Instantiation for Evidence-Grounded Architectural Decision Support</a> · <cite>Workshop on Bots in Software Engineering (WBOTS)</cite> · pp. 12–15</dd>
+      <dt>2026</dt><dd><a href="publications.html#Oliveira2026ArcAssist">ArcAssist-Web: Towards a Logical Reference Architecture for GenAI-Assisted Web Architectural Evolution</a> · <cite>Brazilian Symposium on Multimedia and the Web (WebMedia)</cite> · pp. 541–545</dd>
+      <dt>2026</dt><dd><a href="publications.html#Awawdeh2026WCAG">Toward a WCAG-first Responsibility Framework for Treating Accessibility as a First-Class Quality Attribute in Web Systems</a> · <cite>Brazilian Symposium on Multimedia and the Web (WebMedia)</cite> · pp. 576–580</dd>
+      <dt>2026</dt><dd><a href="publications.html#Oliveira2026DevEvolution">DevEvolution: A Web-Based Gamified Educational Application for Software Measurement and Analysis</a> · <cite>Brazilian Symposium on Software Quality (SBQS)</cite> · pp. 982–992</dd>
+      <dt>2026</dt><dd><a href="publications.html#Goncalves2026SecContext">SecContext-Fin: Structuring LLM-Based Red/Blue Security Tools for the Secure Software Development Lifecycle</a> · <cite>Secure Software Development in the Age of AI (AISecDev)</cite></dd>
+      <dt>2025</dt><dd><a href="publications.html#Siqueira2025Performance">An Extended Study of the Performance of Flexible Controllers Composed of Micro-controllers</a> · <cite>ACM Transactions on Autonomous and Adaptive Systems</cite>, 20(2), Article 10</dd>
+      <dt>2023</dt><dd><a href="publications.html#Siqueira2023Controllers">Design and Evaluation of Controllers based on Microservices</a> · <cite>IEEE/ACM Symposium on Software Engineering for Adaptive and Self-Managing Systems (SEAMS)</cite> · pp. 13–24</dd>
+      <dt>2021</dt><dd><a href="publications.html#Siqueira2021Testing">Testing of adaptive and context-aware systems: approaches and challenges</a> · <cite>Software Testing, Verification and Reliability</cite>, 31(7), e1772</dd>
+      <dt>2020</dt><dd><a href="publications.html#Siqueira2020Fault">Fault Types of Adaptive and Context-Aware Systems and Their Relationship with Fault-based Testing Approaches</a> · <cite>IEEE International Conference on Software Testing, Verification and Validation Workshops (ICSTW)</cite> · pp. 284–293</dd>
+      <dt>2020</dt><dd><a href="publications.html#Siqueira2020Micro">Micro-controllers: Promoting Structurally Flexible Controllers in Self-Aware Computing Systems</a> · <cite>IEEE International Conference on Autonomic Computing and Self-Organizing Systems Companion (ACSOS-C)</cite> · pp. 188–193</dd>
+      <dt>2020</dt><dd><a href="publications.html#SanMartin2020Drifts">Characterizing Architectural Drifts of Adaptive Systems</a> · <cite>IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER)</cite> · pp. 389–399</dd>
+      <dt>2018</dt><dd><a href="publications.html#Siqueira2018Strategy">Experimenting with a Multi-Approach Testing Strategy for Adaptive Systems</a> · <cite>Brazilian Symposium on Software Quality (SBQS)</cite> · pp. 111–120</dd>
+      <dt>2017</dt><dd><a href="publications.html#Ferrari2017Estudos" lang="pt-BR">Capítulo 3: Identificação de Estudos</a> · <cite>Revisão sistemática da literatura em Engenharia de Software: teoria e prática</cite>, Elsevier · pp. 27–44</dd>
+      <dt>2016</dt><dd><a href="publications.html#Siqueira2016Challenges">Characterisation of Challenges for Testing of Adaptive Systems</a> · <cite>Brazilian Symposium on Systematic and Automated Software Testing (SAST)</cite> · pp. 1–10</dd>
+      <dt>2016</dt><dd><a href="publications.html#Serikawa2016Monitor">Towards the Characterization of Monitor Smells in Adaptive Systems</a> · <cite>Brazilian Symposium on Software Components, Architectures and Reuse (SBCARS)</cite> · pp. 51–60</dd>
+      <dt>2016</dt><dd><a href="publications.html#Loureiro2016Design" lang="pt-BR">O Design Thinking como suporte a aprendizagem no curso de Engenharia da UNIVESP</a> · <cite>International Conference on Problem-Based Learning and Active Learning Methodologies (PBL 2016)</cite></dd>
+      <dt>2015</dt><dd><a href="publications.html#Serikawa2015Monitor">Guidelines for Modularizing the Monitor Component when Refactoring Adaptive Systems</a> · <cite>2nd Latin-American School on Software Engineering (ELAS)</cite> · Abstract</dd>
+      <dt>2013</dt><dd><a href="publications.html#Siqueira2013SOA" lang="pt-BR">Introdução a Arquitetura Orientada a Serviços (SOA)</a> · <cite>Engenharia de Software Magazine</cite> · Magazine article</dd>
+      <dt>2013</dt><dd><a href="publications.html#Siqueira2013WCF" lang="pt-BR">SOA na prática, Integrando com WCF</a> · <cite>.NET Magazine</cite> · Magazine article</dd>
+      <dt>2013</dt><dd><a href="publications.html#Siqueira2013CLR" lang="pt-BR">Usando funções CLR.NET no SQL Server 2008</a> · <cite>.NET Magazine</cite> · Magazine article</dd>
+    </dl>
+  </section>
+  <section id="software">
+    <h2>Software and teaching materials</h2>
+    <dl>
+      <dt>2026</dt><dd><strong>Analysis and classification of hand-drawn figures for Parkinson’s disease research.</strong> Software registered with Brazil’s National Institute of Industrial Property (INPI), BR512026009003-2. Filed on 6 September and granted on 20 October 2026. Supported by UFLA.<details><summary>Registered title</summary><p lang="pt-BR">Sistema Computacional para Análise e Classificação de Desenhos Manuscritos Aplicada à Detecção da Doença de Parkinson</p></details></dd>
+      <dt>2013</dt><dd><strong>RFProxy</strong> · RouteFlow/OpenFlow and Trema. A. Wiggert, Bento R. Siqueira and C. A. C. Marcondes. Unregistered software.</dd>
+    </dl>
+    <h3>Instructional materials in Portuguese</h3>
+    <ul>
+      <li>Changing the Bootstrap theme in an ASP.NET MVC project (2023)</li>
+      <li>Introduction to algorithm analysis (2022)</li>
+      <li>Introduction to computer architecture (2022)</li>
+      <li>Introduction to algorithm complexity (2022)</li>
+      <li>Introduction to the memory hierarchy (2022)</li>
+      <li>Introduction to algorithm development (2022)</li>
+      <li>Getting started with Kubernetes and basic commands (2022)</li>
+      <li>Introduction to functions (2022)</li>
+      <li>Introduction to distributed systems (2022)</li>
+      <li>Recursion in algorithm development (2022)</li>
+    </ul>
+  </section>
+  <section id="service">
+    <h2>Academic service</h2>
+    <h3>Faculty selection committees at UFLA</h3>
+    <dl>
+      <dt>2025 · Chair</dt><dd>Software Processes and Management.</dd>
+      <dt>2025 · Member</dt><dd>Software Modeling, Architecture and Design.</dd>
+      <dt>2024 · Member</dt><dd>Databases.</dd>
+      <dt>2024 · Member</dt><dd>Substitute professor selection.</dd>
+    </dl>
+    <h3>Undergraduate examination committees at UFLA, 2026</h3>
+    <ul>
+      <li>RFID and dashboards for creep feeding · Adilson Machado Jr., Guilherme H. S. e Silva and Márcio Aguiar.</li>
+      <li>A GraphRAG system for querying academic work · Nathan Felipe de Assis Pereira.</li>
+      <li>Preparing coffee production processes for MLOps adoption · Ramon Damasceno Nascimento.</li>
+      <li>Identifying developer skills and experience from version histories · Enzo Augusto Valentim.</li>
+      <li>Authorization testing in FinSim with Security Context-Cards · Juka Francis Pereira Gonçalves and Maria Júlia Pedroso Pimenta.</li>
+      <li>Social robots in formal care for people with Parkinson’s disease, a scoping review · Mariana Gabriele Ferreira Sales.</li>
+    </ul>
+    <h3>Reviewing, conferences and organization</h3>
+    <dl>
+      <dt>2014–2022</dt><dd>Reviewer for <cite lang="pt-BR">Revista Tecnologia, Infraestrutura e Software</cite>, UFSCar. Software development, software engineering and information systems.</dd>
+      <dt>2018</dt><dd>CBSoft attendee and SBQS participant with <a href="publications.html#Siqueira2018Strategy">Experimenting with a Multi-Approach Testing Strategy for Adaptive Systems</a>.</dd>
+      <dt>2016</dt><dd>CBSoft oral presentation on <a href="publications.html#Siqueira2016Challenges">testing challenges for adaptive systems</a>. Co-organizer of the third roundtable on software testing in practice and the gap between academia and industry.</dd>
+      <dt>2015</dt><dd>CBSoft oral presentation, <cite>Multi-Level Mutation Testing of Java and AspectJ Programs Supported by the Proteum/AJv2 Tool</cite>.</dd>
+    </dl>
+  </section>
+  <section id="training">
+    <h2>Additional training and qualifications</h2>
+    <dl>
+      <dt>2018</dt><dd>Python for Everybody Specialization · University of Michigan, 120 hours.</dd>
+      <dt>2014</dt><dd>Introduction to Android Programming, 48 hours, and Online Tutoring, 80 hours · UFSCar.</dd>
+      <dt>2014</dt><dd>The House Business Course · The House English School, 24 hours.</dd>
+      <dt>2013</dt><dd>Foundations of Elementary Mathematics · Escola Superior Aberta do Brasil, 40 hours.</dd>
+      <dt>2012–2015</dt><dd>English, Steps 1–5 · The House English School, 600 hours.</dd>
+      <dt>2008</dt><dd>Microsoft Students to Business, Web Development · Senac Ribeirão Preto, 90 hours. Microsoft scholarship.</dd>
+    </dl>
+    <p>I passed Microsoft exams on .NET, SQL Server and web technologies between 2011 and 2014 and earned the Microsoft Certified Solutions Associate (MCSA) in Web Applications in 2016.</p>
+    <p>Portuguese · Strong listening, speaking, reading and writing skills.<br>English · Strong listening, reading and writing skills, with intermediate speaking proficiency.</p>
+  </section>
+
+</main>
+<footer>
+  <a href="./">Profile</a>
+  <a href="https://lattes.cnpq.br/3238780932820205" hreflang="pt-BR">Lattes CV in Portuguese</a>
+  <a href="#top">Back to top</a>
+</footer>
 </body>
 </html>

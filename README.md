@@ -1,11 +1,15 @@
 # Bento Rafael Siqueira
 
-[English academic profile](https://californi.github.io/) · [Short CV](https://californi.github.io/cv.html) · [Lattes](https://lattes.cnpq.br/3238780932820205)
+[Profile](https://californi.github.io/) · [Publications](https://californi.github.io/publications.html) · [Projects](https://californi.github.io/projects.html) · [CV](https://californi.github.io/cv.html) · [Lattes](https://lattes.cnpq.br/3238780932820205)
 
-The site uses static HTML, CSS, and a small script for printing the CV. GitHub Pages serves the root of the main branch. No build or third-party scripts are required.
+The English site follows the academic records reviewed on 27 December 2026. It is maintained manually. GitHub Pages serves the static files in the root of the main branch.
 
-To preview the site locally, run `python3 -m http.server 8000 --bind 127.0.0.1` and open [localhost](http://127.0.0.1:8000/).
+## Editing the site
 
-For publication updates, edit the corresponding list entry in `index.html`, the bibliography in `publications.bib`, and the short selection in `cv.html`. Preserve the published titles and author order.
+- Update publications in `data/publications.json`. Keep the original title, author order, year, type, pages or article number, and persistent identifier where available. Keep citation IDs stable because the CV, projects and topic map link to them. Use `featured` for the home page. Topic tags describe individual works and can overlap.
+- Update projects in `data/projects.json`. The English headings summarize the work. The original Portuguese title is under Project details. The period of a current project ends in `present`. Optional related reading points to publication IDs.
+- Update the introduction, teaching, appointments and academic service in `templates/index.html` and `templates/cv.html`. Use the publication and project lists as the source for repeated content.
+- Run `python3 build.py` and `python3 check.py` with Python 3.10 or newer. Both scripts use only the standard library. Commit the regenerated HTML, BibTeX and sitemap alongside the source changes.
+- Preview with `python3 -m http.server 8000 --bind 127.0.0.1` at [localhost](http://127.0.0.1:8000/).
 
-DM Sans is self-hosted under the [SIL Open Font License](assets/fonts/dmsans-OFL.txt).
+All references and project descriptions remain available without JavaScript. The script handles filtering and the print button. DM Sans is self-hosted under the [SIL Open Font License](assets/fonts/dmsans-OFL.txt).

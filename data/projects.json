@@ -1,0 +1,92 @@
+[
+  {
+    "id":"adaptive-services", "type":"Research", "period":"2025–present", "role":"Coordinator",
+    "title":"Intelligent services for adaptive systems",
+    "original":"Serviços Inteligentes para Sistemas Adaptativos: Arquitetura e Teste em Tempo de Execução",
+    "description":"When a running system replaces a service, which interactions change and which regression tests should run again? Building on my doctoral work on flexible controllers, we use architectural dependencies to select tests at runtime. The 2027 phase at UFLA will compare centralized, decentralized and hybrid approaches to coordinating adaptation.",
+    "details":"UFLA phase PIDAC1-2027 · 9 undergraduates · 4 supervision records",
+    "team":"Fabiano Cutigi Ferrari and Rogério de Lemos",
+    "papers":["Siqueira2025Performance","Siqueira2023Controllers","Siqueira2021Testing","Siqueira2020Micro"]
+  },
+  {
+    "id":"ufla-em-codigo", "type":"Technology development", "period":"2026–present", "role":"Coordinator",
+    "title":"UFLA em Código · Competitive programming across campuses",
+    "original":"UFLA em Código: Rede Multicampi de Formação em Programação Competitiva",
+    "description":"We are developing and evaluating a training program for competitive programming at UFLA’s Lavras and São Sebastião do Paraíso campuses in collaboration with the University of Brasília. Submissions to practice contests will let us compare tests that expose defects in accepted programs and study why some test oracles reject valid alternative answers.",
+    "details":"FAPEMIG · Santos Dumont program · Call 006/2026 · APQ-07143-26 · Awarded in 2026, work plan for 2027–2028",
+    "team":"Maria Lydia Fioravanti (deputy coordinator), Johnatan Alves de Oliveira, Daniel de Paula Porto, Bianca Lara Nunes and Odair Moreira de Souza"
+  },
+  {
+    "id":"coffee","type":"Technology development","period":"2026–present","role":"Deputy coordinator at UFLA",
+    "title":"A virtual assistant for coffee growers",
+    "original":"Assistente Virtual Inteligente para Cafeicultores: Chatterbot com SLMs para Recomendações Personalizadas de Cultivo e Manejo",
+    "description":"The assistant combines services built on small and large language models (SLMs and LLMs) to help growers and cooperatives make cultivation and crop management decisions. I design and evaluate the software architecture and work on component, integration and regression testing. We study how changing one service affects the advice a grower receives.",
+    "details":"Analysis Tecnologia em Dados Ltda. and UFLA · FAPEMIG Compete Minas, Track I · APQ-06513-25 · PIICT271-2026 · BDCTI fellowship, August 2026 to January 2028 · 3 undergraduates",
+    "team":"Stefania Aparecida Belute Queiroz (coordinator), Diego Saqui, Diego Bedin Marin and Alysson Alexander Naves Silva"
+  },
+  {
+    "id":"animal-welfare","type":"Community outreach","period":"2025–present","role":"Coordinator",
+    "title":"Animal welfare in São Sebastião do Paraíso",
+    "original":"Cuidar, Conectar e Conscientizar São Sebastião do Paraíso",
+    "description":"Software engineering students work with local animal welfare organizations to support responsible adoption, schedule spay and neuter procedures and organize donations. The project also plans school campaigns, adoption fairs and a charity run.",
+    "details":"UFLA · São Sebastião do Paraíso · 3 undergraduates",
+    "team":"Raissa Barbara Nunes Moraes Andrade and Yasmin das Neves Silva"
+  },
+  {
+    "id":"team-assistant","type":"Technology development","period":"2026","role":"Coordinator",
+    "title":"An AI assistant for technical communication and learning in software teams",
+    "original":"Assistente Virtual com IA para Comunicação e Aprendizagem Técnica em Equipes de Projetos de Software",
+    "description":"The project explored how a virtual assistant could help software teams communicate and learn technical concepts. The undergraduate research plan covered requirements, implementation, experimentation and documentation.",
+    "details":"FAPEMIG · Call 009/2025 · CEX-BIS-00192-25 · Grant 126925020/2025 · 1 undergraduate",
+    "team":"Vanusa Rodrigues de Oliveira",
+    "papers":["Oliveira2026Bot","Oliveira2026ArcAssist"]
+  },
+  {
+    "id":"outreach","type":"Community outreach","period":"2025–2026","role":"Coordinator",
+    "title":"Software engineering in action",
+    "original":"Engenharia de Software em Ação: Formação e Divulgação Científica em Tecnologia",
+    "description":"This project introduced software engineering to students and residents of São Sebastião do Paraíso. The program included short courses on software testing, web development, DevOps and prompt engineering, along with school workshops and science communication videos.",
+    "details":"UFLA · 1 undergraduate",
+    "team":"Johnatan Alves de Oliveira and Sandra Souza Rodrigues"
+  },
+  {
+    "id":"neesa","type":"Technology development","period":"2024–2026","role":"Coordinator",
+    "title":"NEESA · Applied Software Engineering Study Group",
+    "original":"NEESA Núcleo de Estudos em Engenharia de Software Aplicada",
+    "description":"Students at UFLA’s Paraíso campus used guided readings and seminars to support collaborative work in applied research, software development and testing. The group concluded its activities in November 2026.",
+    "details":"UFLA · 20 undergraduates",
+    "team":"Johnatan Alves de Oliveira, Sandra Rodrigues de Souza and Cristiane Aparecida Lana"
+  },
+  {
+    "id":"mutation","type":"Research","period":"2022–2025","role":"Research team member",
+    "title":"Automating mutation testing to evaluate test suites",
+    "original":"Teste de Software Baseado em Mutação com Alta Eficácia e Baixa Dívida Técnica: Processo Automatizado e Protótipo de Ambiente de Apoio Livres",
+    "description":"We studied how to introduce small code changes, select tests that could detect them and analyze why some mutations survived. This included changes that preserve program behavior. The plan covered industrial and open-source software and reference sets in C, Java and Python.",
+    "team":"Auri M. R. Vincenzi (coordinator), Fabiano Cutigi Ferrari, José Carlos Maldonado, Márcio Eduardo Delamaro, Rodrigo Funabashi Jorge, Delano Medeiros Beder, Anderson Belgamo, Lucas Bueno Ruas de Oliveira, Ana Cristina Ramada Paiva, Rodrigo Elias Bianchi, André Di Thommazo and Fernando Vernal Salina"
+  },
+  {
+    "id":"modernization","type":"Research","period":"2017–2019","role":"Research team member",
+    "title":"Using tests to modernize the architecture of adaptive systems",
+    "original":"Uma Abordagem apoiada por Testes para Modernização Arquitetural de Sistemas Adaptativos",
+    "description":"We studied how to isolate adaptation control loops through refactoring and how to test whether a new architecture preserved software behavior and performance. The Knowledge Discovery Metamodel (KDM) provided a common representation for reusing refactorings across tools.",
+    "team":"Valter Vieira de Camargo (coordinator), Ricardo Menotti, Fabiano Cutigi Ferrari, Guilherme Horta Travassos, Mario Piattini Velthuis and Ignacio García Rodríguez de Guzmán",
+    "papers":["Siqueira2018Strategy","SanMartin2020Drifts"]
+  },
+  {
+    "id":"univesp-methods","type":"Technology development","period":"2016–2017","role":"Team member",
+    "title":"Teaching and learning methods at UNIVESP",
+    "original":"Desenvolvimento de novas metodologias de ensino-aprendizagem para a produção de conhecimento, habilidades e competências no século XXI",
+    "description":"Under faculty supervision, I helped plan and evaluate undergraduate learning activities and supported students working on interdisciplinary projects.",
+    "details":"UNIVESP · 3 postgraduate certificate students, 2 master’s students and 1 doctoral student",
+    "team":"Waldomiro Loyolla (coordinator) and Angelo Luiz Cortelazzo",
+    "papers":["Loureiro2016Design"]
+  },
+  {
+    "id":"univesp-support","type":"Technology development","period":"2015–2016","role":"Team member",
+    "title":"Support for UNIVESP degree programs",
+    "original":"Apoio a projetos da UNIVESP",
+    "description":"I helped prepare teaching materials and supported instruction in natural sciences and mathematics teacher education, production engineering and computer engineering.",
+    "details":"UNIVESP",
+    "team":"Waldomiro Loyolla (coordinator) and Angelo Luiz Cortelazzo"
+  }
+]

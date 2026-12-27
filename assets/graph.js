@@ -212,7 +212,7 @@ function enableGraphDrag(map, reset) {
   // Float only the visible diagram, without running the force solver or
   // changing where the visitor placed a node. Text stays still for reading.
   const motion = document.querySelector('#toggle-motion');
-  let visible = false, paused = reduce.matches, idleFrame = 0, previous = 0, time = 0;
+  let visible = false, paused = false, idleFrame = 0, previous = 0, time = 0;
   function offset(p,x,y) {
     p.fx = x;
     p.fy = y;
@@ -225,7 +225,8 @@ function enableGraphDrag(map, reset) {
     if (now-previous < 32) return;
     time += Math.min(now-previous,80)/1000;
     previous = now;
-    const fade = Math.min(1,time/1.2);
+    // Start automatically in both modes, with a smaller range for reduced motion.
+    const amplitude = Math.min(1,time/1.2) * (reduce.matches ? .65 : 1);
     for (let i=0;i<movable.length;i++) {
       const p = movable[i];
       // A paper shares some of its topic's drift and has its own rhythm.
@@ -233,8 +234,8 @@ function enableGraphDrag(map, reset) {
       const speed = .56+(i%7)*.042;
       const x = Math.sin(time*speed*.83+phase);
       const y = Math.cos(time*speed+phase);
-      offset(p, p.parent.fx*.32+fade*x*(p.label ? 1.15 : 1.5),
-                p.parent.fy*.32+fade*y*(p.label ? 1.7 : 2.15));
+      offset(p, p.parent.fx*.32+amplitude*x*(p.label ? 1.15 : 1.5),
+                p.parent.fy*.32+amplitude*y*(p.label ? 1.7 : 2.15));
     }
     drawEdges();
   }
@@ -248,17 +249,6 @@ function enableGraphDrag(map, reset) {
       idleFrame = 0;
     }
   }
-  function preference() {
-    // Reduced motion starts paused, with an explicit opt-in for this page only.
-    paused = reduce.matches;
-    motion.textContent = paused ? 'Play motion' : 'Pause motion';
-    if (paused && time > 0) {
-      time = 0;
-      for (const p of movable) offset(p,0,0);
-      drawEdges();
-    }
-    syncMotion();
-  }
   motion.hidden = false;
   motion.addEventListener('click', () => {
     paused = !paused;
@@ -266,14 +256,13 @@ function enableGraphDrag(map, reset) {
     syncMotion();
   });
   document.addEventListener('visibilitychange',syncMotion);
-  reduce.addEventListener('change',preference);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting && entry.intersectionRatio >= .01;
       syncMotion();
     },{threshold:.01}).observe(map);
   } else visible = true;
-  preference();
+  syncMotion();
 
   function start(p) {
     measure();

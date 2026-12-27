@@ -11,6 +11,8 @@ root = Path(__file__).resolve().parent
 def load(name):
     return json.loads((root / ('data/'+name+'.json')).read_text(encoding='utf-8'))
 def save(name, content):
+    if name.endswith('.html'):
+        content=content.replace('href="./"', 'href="index.html"').replace('href="./#', 'href="index.html#')
     (root/name).write_text(re.sub(r'[ \t]+\n', '\n', content.rstrip())+'\n',encoding='utf-8')
 def escbib(value):
     return str(value).replace('&', r'\&').replace('%',r'\%').replace('_',r'\_')
@@ -122,6 +124,7 @@ def topic_plot(home=False):
       <svg class="threads" aria-hidden="true" hidden></svg>'''
     if home:
         viewbar=matrix=''
+    more = f'<button type="button" id="more-paper" aria-expanded="false" aria-controls="paper-info">Details</button>' if home else ''
     return f'''<div id="explore"{" hidden" if home else ""}>
     {viewbar}
     <figure class="plot">
@@ -136,6 +139,7 @@ def topic_plot(home=False):
           <button type="button" id="next-paper" aria-label="Next publication"><span>Next</span>{icon('arrow')}</button>
         </div>
         <div id="paper-info" aria-live="polite" aria-atomic="true"></div>
+        {more}
         <a id="find-paper" href="{'publications.html' if home else ''}#catalog">Find in list {icon('arrow')}</a>
         <button type="button" id="reset-topic" hidden>All topics</button>
       </div>
@@ -163,10 +167,10 @@ def head_assets(graph=False,cv=False):
           '<link rel="icon" type="image/svg+xml" href="assets/mark.svg">',
           '<link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>',
           '<link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>']
-    tags += [f'<link rel="stylesheet" href="assets/{style}.css?v=13">' for style in styles]
+    tags += [f'<link rel="stylesheet" href="assets/{style}.css?v=15">' for style in styles]
     if graph:
         tags.append('<script defer src="assets/graph.js?v=12"></script>')
-    tags.append('<script defer src="assets/site.js?v=13"></script>')
+    tags.append('<script defer src="assets/site.js?v=14"></script>')
     return '\n  '.join(tags)
 
 def header(path):
@@ -223,7 +227,7 @@ def page(title,description,path,body,cv=False):
 </body>
 </html>'''
 counts=Counter(p['kind'] for p in pubs)
-summary=', '.join([str(counts[k])+' '+v for k,v in [('journal','journal articles'),('paper','full conference papers'),('abstract','conference abstract'),('chapter','book chapter')]])+f' and {counts["magazine"]} magazine articles.'
+summary=', '.join([str(counts[k])+' '+v for k,v in [('journal','journal articles'),('paper','full conference papers'),('abstract','conference abstract' if counts['abstract']==1 else 'conference abstracts'),('chapter','book chapter')]])+f' and {counts["magazine"]} magazine articles.'
 catalog=f'''  <div class="page-title"><h1>Publications</h1><a href="publications.bib" download>Download BibTeX</a></div>
   <p>{summary}</p>
   {topic_plot()}

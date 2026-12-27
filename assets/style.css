@@ -48,8 +48,8 @@ p {text-wrap:pretty}
 .icon {width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.24em}
 .icon:is(.github,.linkedin,.orcid) {stroke:none}
 .icon.linkedin {width:1.35em;height:1.35em}
-.skip {position:fixed;z-index:10;top:-100px;left:10px;padding:10px;background:white}
-.skip:focus {top:10px}
+.skip {position:fixed;z-index:10;clip-path:inset(50%);top:-100px;left:10px;padding:10px;background:white}
+.skip:focus {clip-path:none;top:10px}
 
 /* Shared masthead */
 .masthead,footer {background:var(--paper)}

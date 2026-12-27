@@ -17,12 +17,12 @@
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=13">
-  <link rel="stylesheet" href="assets/academic.css?v=13">
-  <link rel="stylesheet" href="assets/explore.css?v=13">
-  <link rel="stylesheet" href="assets/graph.css?v=13">
+  <link rel="stylesheet" href="assets/style.css?v=15">
+  <link rel="stylesheet" href="assets/academic.css?v=15">
+  <link rel="stylesheet" href="assets/explore.css?v=15">
+  <link rel="stylesheet" href="assets/graph.css?v=15">
   <script defer src="assets/graph.js?v=12"></script>
-  <script defer src="assets/site.js?v=13"></script>
+  <script defer src="assets/site.js?v=14"></script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -56,17 +56,18 @@
 </svg>
 <header class="masthead">
   <div class="wrap">
-    <a class="byline" href="./" aria-label="Bento Rafael Siqueira, home">
+    <a class="byline" href="index.html" aria-label="Bento Rafael Siqueira, home">
       <img src="assets/mark.svg" width="44" height="37" alt="">
       <span>Bento <span class="middle">Rafael </span>Siqueira</span>
     </a>
     <button type="button" class="menu-toggle" hidden aria-expanded="false" aria-controls="main-nav"><svg class="icon menu" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="icon cross" aria-hidden="true" focusable="false"><use href="#i-cross"/></svg> Menu</button>
-    <nav id="main-nav" aria-label="Main"><a href="./" aria-current="page">About</a><a href="publications.html">Publications</a><a href="projects.html">Projects</a><a href="#research">Research</a><a href="#teaching">Teaching</a><a href="cv.html" class="cv-link" aria-label="Curriculum vitae"><svg class="icon cv" aria-hidden="true" focusable="false"><use href="#i-cv"/></svg>CV</a></nav>
+    <nav id="main-nav" aria-label="Main"><a href="index.html" aria-current="page">About</a><a href="publications.html">Publications</a><a href="projects.html">Projects</a><a href="#research">Research</a><a href="#teaching">Teaching</a><a href="cv.html" class="cv-link" aria-label="Curriculum vitae"><svg class="icon cv" aria-hidden="true" focusable="false"><use href="#i-cv"/></svg>CV</a></nav>
   </div>
 </header>
 <main id="main">
   <section class="profile" aria-labelledby="name">
-    <div class="wrap introduction">
+    <div class="wrap profile-grid">
+    <div class="introduction">
       <div class="identity">
         <p class="field">Software Testing &amp; Automation</p>
         <h1 id="name">Bento Rafael Siqueira</h1>
@@ -84,27 +85,6 @@
         <a href="https://www.linkedin.com/in/bento-rafael-siqueira-b33aa732/" rel="me"><svg class="icon linkedin" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg>LinkedIn</a>
         <a href="https://lattes.cnpq.br/3238780932820205" hreflang="pt-BR" title="Full academic CV in Portuguese"><svg class="icon cap" aria-hidden="true" focusable="false"><use href="#i-cap"/></svg>Lattes</a>
       </div>
-      <div class="portrait">
-        <a href="assets/bento-siqueira.png" aria-label="Enlarge the illustration of Bento Rafael Siqueira">
-          <picture>
-            <source srcset="assets/bento-siqueira.avif" type="image/avif">
-            <img src="assets/bento-siqueira.png" width="960" height="1288" fetchpriority="high"
-              alt="Bento Rafael Siqueira with a laptop in front of a chalkboard, in an illustrated classroom scene.">
-          </picture>
-          <svg class="icon expand" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg>
-        </a>
-      </div>
-    </div>
-    <dialog class="enlarged" aria-label="Illustration of Bento Rafael Siqueira">
-      <form method="dialog"><button aria-label="Close illustration" autofocus><svg class="icon cross" aria-hidden="true" focusable="false"><use href="#i-cross"/></svg></button></form>
-      <img width="960" height="1288" alt="Full illustration of Bento Rafael Siqueira carrying a laptop and papers.">
-    </dialog>
-  </section>
-
-  <section id="publications" class="wrap">
-    <div class="heading-row">
-      <h2>Publications</h2>
-      <a href="publications.html">All 26 publications <svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
     </div>
     <div id="explore" hidden>
 
@@ -126,6 +106,8 @@
 <path class="branch" data-hub="quality" data-ref="Awawdeh2026WCAG" d="M415 333 L484 359" stroke="#336753"/>
 <path class="branch" data-hub="methods" data-ref="Oliveira2026DevEvolution" d="M145 333 L248 351" stroke="#857335"/>
 <path class="branch" data-hub="ai" data-ref="Goncalves2026SecContext" d="M479 150 L518 204" stroke="#167069"/>
+<path class="branch" data-hub="testing" data-ref="Goncalves2026Authorization" d="M280 215 L312 296" stroke="#07583f"/>
+<path class="branch" data-hub="methods" data-ref="Rocha2026Chess" d="M145 333 L49 285" stroke="#857335"/>
 <path class="branch" data-hub="adaptive" data-ref="Siqueira2025Performance" d="M81 150 L126 91" stroke="#337a57"/>
 <path class="branch" data-hub="adaptive" data-ref="Siqueira2023Controllers" d="M81 150 L159 130" stroke="#337a57"/>
 <path class="branch" data-hub="testing" data-ref="Siqueira2021Testing" d="M280 215 L219 145" stroke="#07583f"/>
@@ -149,6 +131,7 @@
 <path class="cross nearby" data-hub="architecture" data-ref="Oliveira2026ArcAssist" d="M280 77 Q357.0 44.0 434 91" stroke="#536f47"/>
 <path class="cross nearby" data-hub="quality" data-ref="Oliveira2026DevEvolution" d="M415 333 Q331.5 384.0 248 351" stroke="#336753"/>
 <path class="cross nearby" data-hub="quality" data-ref="Goncalves2026SecContext" d="M415 333 Q532.5 268.5 518 204" stroke="#336753"/>
+<path class="cross nearby" data-hub="quality" data-ref="Goncalves2026Authorization" d="M415 333 Q363.5 339.5 312 296" stroke="#336753"/>
 <path class="cross nearby" data-hub="architecture" data-ref="Siqueira2025Performance" d="M280 77 Q203.0 44.0 126 91" stroke="#536f47"/>
 <path class="cross nearby" data-hub="architecture" data-ref="Siqueira2023Controllers" d="M280 77 Q219.5 63.5 159 130" stroke="#536f47"/>
 <path class="cross nearby" data-hub="adaptive" data-ref="Siqueira2021Testing" d="M81 150 Q150.0 107.5 219 145" stroke="#337a57"/>
@@ -178,6 +161,8 @@
 <button class="paper-node" type="button" data-ref="Awawdeh2026WCAG" aria-label="2026 · Toward a WCAG-first Responsibility Framework for Treating Accessibility as a First-Class Quality Attribute in Web Systems" aria-controls="paper-info" style="left:86.4286%;top:82.3394%;--tone:#336753"></button>
 <button class="paper-node" type="button" data-ref="Oliveira2026DevEvolution" aria-label="2026 · DevEvolution: A Web-Based Gamified Educational Application for Software Measurement and Analysis" aria-controls="paper-info" style="left:44.2857%;top:80.5046%;--tone:#857335"></button>
 <button class="paper-node" type="button" data-ref="Goncalves2026SecContext" aria-label="2026 · SecContext-Fin: Structuring LLM-Based Red/Blue Security Tools for the Secure Software Development Lifecycle" aria-controls="paper-info" style="left:92.5000%;top:46.7890%;--tone:#167069"></button>
+<button class="paper-node" type="button" data-ref="Goncalves2026Authorization" aria-label="2026 · Definição de um critério de teste para autorização em uma API financeira" aria-controls="paper-info" style="left:55.7143%;top:67.8899%;--tone:#07583f"></button>
+<button class="paper-node" type="button" data-ref="Rocha2026Chess" aria-label="2026 · Xadrez na UFLA Paraíso: estratégia e conexão como ação de extensão universitária" aria-controls="paper-info" style="left:8.7500%;top:65.3670%;--tone:#857335"></button>
 <button class="paper-node" type="button" data-ref="Siqueira2025Performance" aria-label="2025 · An Extended Study of the Performance of Flexible Controllers Composed of Micro-controllers" aria-controls="paper-info" style="left:22.5000%;top:20.8716%;--tone:#337a57"></button>
 <button class="paper-node" type="button" data-ref="Siqueira2023Controllers" aria-label="2023 · Design and Evaluation of Controllers based on Microservices" aria-controls="paper-info" style="left:28.3929%;top:29.8165%;--tone:#337a57"></button>
 <button class="paper-node" type="button" data-ref="Siqueira2021Testing" aria-label="2021 · Testing of adaptive and context-aware systems: approaches and challenges" aria-controls="paper-info" style="left:39.1071%;top:33.2569%;--tone:#07583f"></button>
@@ -202,6 +187,7 @@
           <button type="button" id="next-paper" aria-label="Next publication"><span>Next</span><svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
         </div>
         <div id="paper-info" aria-live="polite" aria-atomic="true"></div>
+        <button type="button" id="more-paper" aria-expanded="false" aria-controls="paper-info">Details</button>
         <a id="find-paper" href="publications.html#catalog">Find in list <svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
         <button type="button" id="reset-topic" hidden>All topics</button>
       </div>
@@ -212,6 +198,28 @@
         </span>
       </figcaption>
     </figure>
+    </div>
+      <div class="portrait">
+        <a href="assets/bento-siqueira.png" aria-label="Enlarge the illustration of Bento Rafael Siqueira">
+          <picture>
+            <source srcset="assets/bento-siqueira.avif" type="image/avif">
+            <img src="assets/bento-siqueira.png" width="960" height="1288" fetchpriority="high"
+              alt="Bento Rafael Siqueira with a laptop in front of a chalkboard, in an illustrated classroom scene.">
+          </picture>
+          <svg class="icon expand" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg>
+        </a>
+      </div>
+    </div>
+    <dialog class="enlarged" aria-label="Illustration of Bento Rafael Siqueira">
+      <form method="dialog"><button aria-label="Close illustration" autofocus><svg class="icon cross" aria-hidden="true" focusable="false"><use href="#i-cross"/></svg></button></form>
+      <img width="960" height="1288" alt="Full illustration of Bento Rafael Siqueira carrying a laptop and papers.">
+    </dialog>
+  </section>
+
+  <section id="publications" class="wrap">
+    <div class="heading-row">
+      <h2>Publications</h2>
+      <a href="publications.html">All 28 publications <svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
     </div>
     <div id="collections" class="switches" role="group" aria-label="Publications to display" hidden>
       <button type="button" aria-pressed="true" aria-controls="highlights">Selected</button>
@@ -315,6 +323,18 @@
           <p class="venue"><cite>Brazilian Symposium on Software Quality (SBQS)</cite> · pp. 455–466</p>
         </li>
         <li>
+          <a class="paper-title" href="https://doi.org/10.5281/zenodo.24613632" lang="pt-BR">Definição de um critério de teste para autorização em uma API financeira</a>
+          <p class="translation">Defining a test criterion for authorization in a financial API</p>
+          <p class="authors">J. F. P. Gonçalves, M. J. P. Pimenta, and <strong>Bento R. Siqueira</strong></p>
+          <p class="venue"><cite>IV Congresso Unificado UFLA Paraíso</cite> · Abstract</p>
+        </li>
+        <li>
+          <a class="paper-title" href="https://doi.org/10.5281/zenodo.24609993" lang="pt-BR">Xadrez na UFLA Paraíso: estratégia e conexão como ação de extensão universitária</a>
+          <p class="translation">Chess at UFLA Paraíso: strategy and connection through university outreach</p>
+          <p class="authors">G. A. Rocha, F. N. Fagundes, and <strong>Bento R. Siqueira</strong></p>
+          <p class="venue"><cite>IV Congresso Unificado UFLA Paraíso</cite> · Abstract</p>
+        </li>
+        <li>
           <span class="paper-title">SecContext-Fin: Structuring LLM-Based Red/Blue Security Tools for the Secure Software Development Lifecycle</span>
           <p class="authors">J. F. P. Gonçalves, M. J. P. Pimenta, <strong>Bento R. Siqueira</strong>, S. S. da Silva, D. Saqui, and A. A. N. Silva</p>
           <p class="venue"><cite>Secure Software Development in the Age of AI (AISecDev)</cite> <a href="https://sites.usp.br/icem/aisecdev-cbsoft-2026/" aria-label="Program for SecContext-Fin: Structuring LLM-Based Red/Blue Security Tools for the Secure Software Development Lifecycle">Program</a></p>
@@ -399,7 +419,7 @@
   </section>
 </main>
 <footer><div class="wrap">
-  <a class="signature" href="./"><img src="assets/mark.svg" width="34" height="28" alt="">Bento Rafael Siqueira</a>
+  <a class="signature" href="index.html"><img src="assets/mark.svg" width="34" height="28" alt="">Bento Rafael Siqueira</a>
   <a href="cv.html">Academic CV in English</a>
   <a href="https://lattes.cnpq.br/3238780932820205" hreflang="pt-BR">Lattes CV in Portuguese</a>
   <a href="#top">Back to top <svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
@@ -449,6 +469,16 @@
           <span class="paper-title">SecContext-Fin: Structuring LLM-Based Red/Blue Security Tools for the Secure Software Development Lifecycle</span>
           <p class="authors">J. F. P. Gonçalves, M. J. P. Pimenta, <strong>Bento R. Siqueira</strong>, S. S. da Silva, D. Saqui, and A. A. N. Silva</p>
           <p class="venue"><cite>Secure Software Development in the Age of AI (AISecDev)</cite> <a href="https://sites.usp.br/icem/aisecdev-cbsoft-2026/" aria-label="Program for SecContext-Fin: Structuring LLM-Based Red/Blue Security Tools for the Secure Software Development Lifecycle">Program</a></p>
+        </li>        <li data-date="2026" id="Goncalves2026Authorization" data-authors="Gonçalves Juka Francis Pereira Pimenta Maria Julia Pedroso Siqueira Bento Rafael" data-kind="abstract" data-topics="testing quality" tabindex="-1">
+          <a class="paper-title" href="https://doi.org/10.5281/zenodo.24613632" lang="pt-BR">Definição de um critério de teste para autorização em uma API financeira</a>
+          <p class="translation">Defining a test criterion for authorization in a financial API</p>
+          <p class="authors">J. F. P. Gonçalves, M. J. P. Pimenta, and <strong>Bento R. Siqueira</strong></p>
+          <p class="venue"><cite>IV Congresso Unificado UFLA Paraíso</cite> · Abstract</p>
+        </li>        <li data-date="2026" id="Rocha2026Chess" data-authors="Rocha Gilvanny Araujo Fagundes Francielly Naves Siqueira Bento Rafael" data-kind="abstract" data-topics="methods" tabindex="-1">
+          <a class="paper-title" href="https://doi.org/10.5281/zenodo.24609993" lang="pt-BR">Xadrez na UFLA Paraíso: estratégia e conexão como ação de extensão universitária</a>
+          <p class="translation">Chess at UFLA Paraíso: strategy and connection through university outreach</p>
+          <p class="authors">G. A. Rocha, F. N. Fagundes, and <strong>Bento R. Siqueira</strong></p>
+          <p class="venue"><cite>IV Congresso Unificado UFLA Paraíso</cite> · Abstract</p>
         </li>        <li data-date="2025" id="Siqueira2025Performance" data-authors="Siqueira Bento Rafael Ferrari Fabiano Cutigi de Lemos Rogério" data-kind="journal" data-topics="adaptive architecture" tabindex="-1">
           <a class="paper-title" href="https://doi.org/10.1145/3715145">An Extended Study of the Performance of Flexible Controllers Composed of Micro-controllers</a>
           <p class="authors"><strong>Bento R. Siqueira</strong>, F. C. Ferrari, and R. de Lemos</p>

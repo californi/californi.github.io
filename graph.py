@@ -23,6 +23,7 @@ PLACEMENT = {
         'Siqueira2020Fault': (194,180),
         'Siqueira2018Strategy': (190,242),
         'Siqueira2016Challenges': (233,278),
+        'Goncalves2026Authorization': (312,296),
     },
     'adaptive': {
         'Siqueira2025Performance': (126,91),
@@ -51,6 +52,7 @@ PLACEMENT = {
     },
     'methods': {
         'Ferrari2017Estudos': (69,353),
+        'Rocha2026Chess': (49,285),
         'Loureiro2016Design': (101,281),
         'Oliveira2026DevEvolution': (248,351),
     },

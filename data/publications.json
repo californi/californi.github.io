@@ -232,6 +232,45 @@
     "program": true
   },
   {
+    "id": "Goncalves2026Authorization",
+    "year": 2026,
+    "kind": "abstract",
+    "authors": [
+      "Gonçalves, Juka Francis Pereira",
+      "Pimenta, Maria Julia Pedroso",
+      "Siqueira, Bento Rafael"
+    ],
+    "title": "Definição de um critério de teste para autorização em uma API financeira",
+    "lang": "pt-BR",
+    "translation": "Defining a test criterion for authorization in a financial API",
+    "venue": "IV Congresso Unificado UFLA Paraíso",
+    "topics": [
+      "testing",
+      "quality"
+    ],
+    "doi": "10.5281/zenodo.24613632",
+    "url": "https://doi.org/10.5281/zenodo.24613632"
+  },
+  {
+    "id": "Rocha2026Chess",
+    "year": 2026,
+    "kind": "abstract",
+    "authors": [
+      "Rocha, Gilvanny Araujo",
+      "Fagundes, Francielly Naves",
+      "Siqueira, Bento Rafael"
+    ],
+    "title": "Xadrez na UFLA Paraíso: estratégia e conexão como ação de extensão universitária",
+    "lang": "pt-BR",
+    "translation": "Chess at UFLA Paraíso: strategy and connection through university outreach",
+    "venue": "IV Congresso Unificado UFLA Paraíso",
+    "topics": [
+      "methods"
+    ],
+    "doi": "10.5281/zenodo.24609993",
+    "url": "https://doi.org/10.5281/zenodo.24609993"
+  },
+  {
     "id": "Siqueira2025Performance",
     "year": 2025,
     "kind": "journal",

@@ -87,6 +87,14 @@ function explore() {
   const reader = one('.reader');
   const info = one('#paper-info');
   const find = one('#find-paper');
+  const more = one('#more-paper');
+  function expandReader(open) {
+    if (!more) return;
+    reader.classList.toggle('expanded',open);
+    more.textContent=open ? 'Less' : 'Details';
+    more.setAttribute('aria-expanded',String(open));
+  }
+  more?.addEventListener('click',()=>expandReader(!reader.classList.contains('expanded')));
   const atlas = one('.atlas');
   const lines = one('.threads');
   const caption = one('#map-hint', plot);
@@ -250,6 +258,10 @@ function explore() {
     }
     for (const path of paths) path.classList.toggle('dim',byId.get(path.dataset.ref).el.hidden);
     clearTopic.hidden = !topic.value;
+    if (home) {
+      const active = hubs.find(h => h.dataset.key===topic.value);
+      caption.textContent = active ? active.getAttribute('aria-label')+' · '+matches.length+' '+(matches.length===1?'paper':'papers') : 'Drag nodes or select a topic.';
+    }
     if (yearFilter) yearFilter.hidden = !year;
     yearFilter?.replaceChildren();
     if (year) {
@@ -290,7 +302,13 @@ function explore() {
   if (typeof enableGraphDrag === 'function') enableGraphDrag(map, one('#reset-layout'));
   if (home) {
     one('#explore').dataset.view = 'clusters';
-    caption.textContent = hint;
+    find.childNodes[0].textContent='View record ';
+    for (const node of nodes) {
+      node.addEventListener('focus',()=>{
+        const paper = byId.get(node.dataset.ref);
+        if (node.matches(':focus-visible') && !paper.el.hidden) show(paper);
+      });
+    }
     update();
     return;
   }

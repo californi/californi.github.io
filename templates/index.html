@@ -34,7 +34,8 @@
 {{header}}
 <main id="main">
   <section class="profile" aria-labelledby="name">
-    <div class="wrap introduction">
+    <div class="wrap profile-grid">
+    <div class="introduction">
       <div class="identity">
         <p class="field">Software Testing &amp; Automation</p>
         <h1 id="name">Bento Rafael Siqueira</h1>
@@ -52,6 +53,8 @@
         <a href="https://www.linkedin.com/in/bento-rafael-siqueira-b33aa732/" rel="me">{{icon_linkedin}}LinkedIn</a>
         <a href="https://lattes.cnpq.br/3238780932820205" hreflang="pt-BR" title="Full academic CV in Portuguese">{{icon_cap}}Lattes</a>
       </div>
+    </div>
+    {{graph}}
       <div class="portrait">
         <a href="assets/bento-siqueira.png" aria-label="Enlarge the illustration of Bento Rafael Siqueira">
           <picture>
@@ -74,7 +77,6 @@
       <h2>Publications</h2>
       <a href="publications.html">All {{total}} publications {{icon_arrow}}</a>
     </div>
-    {{graph}}
     <div id="collections" class="switches" role="group" aria-label="Publications to display" hidden>
       <button type="button" aria-pressed="true" aria-controls="highlights">Selected</button>
       <button type="button" aria-pressed="false" aria-controls="recent">Latest · {{latest_year}}</button>

@@ -12,4 +12,4 @@ The English site follows the academic records reviewed on 27 December 2026. It i
 - Run `python3 build.py` and `python3 check.py` with Python 3.10 or newer. Both scripts use only the standard library. Commit the regenerated HTML, BibTeX and sitemap alongside the source changes.
 - Preview with `python3 -m http.server 8000 --bind 127.0.0.1` at [localhost](http://127.0.0.1:8000/).
 
-All references and project descriptions remain available without JavaScript. The script handles filtering and the print button. DM Sans is self-hosted under the [SIL Open Font License](assets/fonts/dmsans-OFL.txt).
+All references and project descriptions remain available without JavaScript. JavaScript adds the interactive topic map, timeline, paper preview and filters, as well as the home page selection, the short test oracle example and the CV print button. DM Sans is self-hosted under the [SIL Open Font License](assets/fonts/dmsans-OFL.txt).

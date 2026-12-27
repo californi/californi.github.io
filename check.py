@@ -45,7 +45,8 @@ cv = pages['cv.html']
 assert len(records)==len(re.findall('^@',bib,re.M))==pubpage.src.count('class="paper-title"')
 assert bib.count('{')==bib.count('}')
 assert projpage.elements.count('article')==len(projects)
-assert len([r for r in records if r.get('featured')])==pages['index.html'].src.count('class="paper-title"')
+assert len([r for r in records if r.get('featured')])==pages['index.html'].src.split('<div id="recent"')[0].count('class="paper-title"')
+assert pages['index.html'].src.split('<div id="recent"')[1].count('class="paper-title"')==sum(p['year']==max(record['year'] for record in records) for p in records)
 assert len([p for p in projects if p['period'].endswith('present')])==pages['index.html'].src.count('<li><a href="projects.html#')
 for p in records:
     key=p['id']

@@ -1,0 +1,127 @@
+/* Small text controls shared by the profile and the bibliography. */
+.switches,.viewbar,.pager {display:flex;align-items:baseline;gap:6px 22px;flex-wrap:wrap}
+.switches button,.pager button {font-size:15px;font-weight:500;line-height:1.5;padding:8px 0;text-decoration:none}
+.switches button {border-bottom:2px solid transparent;color:var(--muted)}
+.switches button[aria-pressed=true] {color:var(--green);border-color:var(--green);font-weight:600}
+.switches button:hover,.pager button:hover {color:var(--green);text-decoration:underline}
+.viewbar {margin-top:21px;justify-content:space-between;border-bottom:1px solid var(--line)}
+.viewbar>a,#collections>a {font-size:14px}
+#collections {border-bottom:1px solid var(--line)}
+#collections>a {margin-left:auto}
+#publications .heading-row {border-bottom:0;padding-bottom:6px}
+#oracle {margin:18px 0;padding:12px 0 14px 18px;border-left:3px solid #89b19a;font-size:16px}
+#oracle h4 {font-size:17px;margin:0 0 6px}
+#oracle .switches {margin-block:6px 10px;gap:6px 25px}
+#oracle button {font-size:16px}
+#verdict {color:var(--green);min-height:3em}
+#explore[data-view=list] .viewbar {border-bottom:none}
+#explore[data-view] .plot {display:grid;align-items:start;margin:16px 0 22px;gap:12px 22px}
+#explore[data-view=clusters] .plot {grid-template-columns:minmax(0,1.52fr) minmax(0,1fr)}
+#explore figcaption {grid-column:1/-1;margin:0;font-size:14px}
+.atlas {position:relative;align-self:center}
+.threads {width:100%;height:100%;position:absolute;inset:0;pointer-events:none;overflow:visible}
+.threads path {fill:none;stroke:#287458;stroke-width:1.6;stroke-dasharray:3 4;stroke-linecap:round}
+.topic-name button,.plot-year button {position:relative;z-index:2;padding:4px 0;line-height:1.28;color:var(--text);font-weight:500;text-decoration:none}
+.topic-name button {text-align:left}
+.plot-year button {font-size:13px;color:var(--muted)}
+.topic-name button:hover,.topic-name button[aria-pressed=true],
+.plot-year button:hover,.plot-year button[aria-pressed=true] {color:var(--green);text-decoration:underline;text-decoration-color:currentColor}
+.topic-name button[aria-pressed=true],.plot-year button[aria-pressed=true] {font-weight:700}
+.plot .mark {position:relative;z-index:1;cursor:pointer}
+.plot .mark::before {border:2px solid white}
+.plot .mark.dim {opacity:.16;cursor:default}
+.plot .mark.chosen::before {box-shadow:0 0 0 1.5px currentColor;background:currentColor;transform:scale(1.2)}
+.plot .mark:focus-visible {outline:2px solid var(--green);outline-offset:2px}
+.plot .mark:not(.dim):hover {background:none;outline:none}
+.plot .mark:not(.dim):hover::before {transform:scale(1.26)}
+[data-view=clusters] .matrix {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;
+  grid-template-rows:110px 47px 110px 47px;gap:0 6px;
+}
+[data-view=clusters] .matrix>span:first-child,[data-view=clusters] .plot-year {display:none}
+[data-view=clusters] .topic-name {justify-content:center;align-self:start;border:0;padding:3px 0;font-size:14px;line-height:1.2}
+[data-view=clusters] .topic-name button {text-align:center;background:white;padding-inline:3px}
+[data-view=clusters] .topic-name {grid-row:var(--row)}
+[data-view=clusters] .topic-name button[aria-pressed=true] {color:#00462f;font-weight:700}
+[data-view=clusters] .strip {
+  display:flex;align-content:center;justify-content:center;flex-wrap:wrap;
+  height:100%;width:calc(28px * var(--cols));max-width:100%;margin:auto;border:none;padding:0;
+}
+[data-view=clusters] .dotgroup {display:contents}
+[data-view=clusters] .dotgroup::after {display:none}
+[data-view=clusters] .mark {width:28px;height:28px}
+[data-view=clusters] .mark::before {width:16px;height:16px}
+.reader {padding:0 0 0 21px;border-left:1px solid var(--line);align-self:stretch}
+.pager {justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pager button {padding:5px 0;font-size:14px}
+.pager button:disabled {color:var(--muted);opacity:.5;cursor:default;text-decoration:none}
+#paper-info {font-size:15px;margin:11px 0 8px}
+#paper-info .read-year {font-size:14px;font-weight:500;color:var(--muted);margin-bottom:5px}
+#paper-info .paper-title {font-size:17px;line-height:1.3;text-wrap:pretty}
+#paper-info .authors,#paper-info .venue {font-size:14px;line-height:1.42;margin-top:6px}
+#find-paper,#year-filter button {font-size:14px}
+#year-filter {margin-top:11px}
+#year-filter:not([hidden])+#total {display:inline-block;margin-top:4px}
+[data-view=timeline] .reader {display:grid;grid-template-columns:1fr 155px;gap:8px 20px;padding:12px 0 0;border:0;border-top:1px solid var(--line)}
+[data-view=timeline] #paper-info {grid-row:1/3;grid-column:1;margin:0}
+[data-view=timeline] #find-paper {text-align:right}
+@media (max-width:860px) {
+  #explore[data-view=clusters] .plot {grid-template-columns:1fr}
+  .reader {border-left:0;border-top:1px solid var(--line);padding:6px 0 0}
+  #paper-info {margin:4px 0}
+  #paper-info .read-year {float:left;margin-right:9px}
+  #paper-info .paper-title {display:inline}
+  [data-view=clusters] .matrix {grid-template-rows:94px 46px 94px 46px}
+}
+@media (max-width:720px) {
+  [data-view=timeline] .reader {display:block}
+  [data-view=timeline] .strip {gap:0 1px}
+  [data-view=timeline] .threads {display:none}
+  [data-view=timeline] .topic-name {font-size:14px}
+  [data-view=timeline] .dotgroup:not(:empty)::after {display:none}
+  [data-view=timeline] .dotgroup:not(:empty) {display:flex;flex-wrap:wrap;gap:0;min-height:49px;min-width:34px;justify-content:center;align-items:start;padding:2px 0 24px}
+  [data-view=timeline] .dotgroup .mark {flex-shrink:0}
+  .yearpick {display:none}
+  [data-view=timeline] .yearpick {display:block;position:absolute;bottom:0;font-size:12px;line-height:1.4;padding:3px 1px}
+  [data-view=timeline] .yearpick[aria-pressed=true] {background:#e7f2ed;font-weight:700}
+}
+@media (min-width:721px) {.yearpick {display:none}}
+[data-view=clusters] .yearpick {display:none}
+@media (max-width:520px) {
+  .viewbar,.switches {gap:4px 15px}
+  #collections>a {margin-left:auto}
+  .switches button,#oracle button {font-size:14px}
+  #oracle .switches {gap:3px 12px}
+  #explore[data-view] .plot {margin-top:8px}
+  #explore figcaption {font-size:13px}
+  .viewbar>a {display:none}
+  [data-view=clusters] .matrix {grid-template-rows:83px 50px 83px 50px;gap:0 3px}
+  [data-view=clusters] .strip {width:calc(23px * var(--cols))}
+  [data-view=clusters] .mark {width:23px;height:24px}
+  [data-view=clusters] .mark::before {width:13px;height:13px}
+  [data-view=clusters] .topic-name {font-size:13px}
+  [data-view=clusters] .topic-name button {padding:0 1px;text-wrap:balance}
+}
+@media (max-width:355px) {
+  [data-view=timeline] .strip {gap:0}
+  [data-view=timeline] .dotgroup:not(:empty) {min-width:31px}
+  [data-view=timeline] .dotgroup .mark {width:20px}
+  [data-view=clusters] .strip {width:calc(20px * var(--cols))}
+  [data-view=clusters] .mark {width:20px;height:22px}
+  [data-view=clusters] .topic-name {font-size:12px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .mark::before {transition:transform .18s,box-shadow .18s}
+  .mark {transition:opacity .22s}
+  .switches button {transition:color .18s,border-color .18s}
+  .threads path {animation:connect .35s ease-out}
+  #recent:not([hidden]),#highlights:not([hidden]),.atlas,#verdict {animation:arrive .29s ease-out}
+  [data-view=clusters] .strip {animation:gather .36s ease-out}
+  [data-view=timeline] .dotgroup {animation:arrive .24s ease-out}
+  @keyframes arrive {from {opacity:.45;transform:translateY(4px)}}
+  @keyframes connect {from {stroke-dashoffset:20;opacity:.12}}
+  @keyframes gather {from {opacity:.45}}
+}
+@media print {
+  #explore,.switches,#oracle,#year-filter {display:none!important}
+}

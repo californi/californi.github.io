@@ -14,8 +14,10 @@
   <meta property="og:url" content="https://californi.github.io/">
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=3">
-  <link rel="stylesheet" href="assets/academic.css?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=4">
+  <link rel="stylesheet" href="assets/academic.css?v=4">
+  <link rel="stylesheet" href="assets/explore.css?v=4">
+  <script defer src="assets/site.js?v=4"></script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -65,10 +67,20 @@
 
   <section id="publications">
     <div class="heading-row">
-      <h2>Selected publications</h2>
+      <h2>Publications</h2>
       <a href="publications.html">All {{total}} publications</a>
     </div>
+    <div id="collections" class="switches" role="group" aria-label="Publications to display" hidden>
+      <button type="button" aria-pressed="true" aria-controls="highlights">Selected</button>
+      <button type="button" aria-pressed="false" aria-controls="recent">Latest · {{latest_year}}</button>
+      <a href="publications.html">Explore the map</a>
+    </div>
+    <div id="highlights">
 {{selected}}
+    </div>
+    <div id="recent" hidden>
+{{latest}}
+    </div>
     <p class="more"><a href="publications.html">Explore all publications by topic and year</a> <a href="publications.bib" download>BibTeX</a></p>
   </section>
 
@@ -86,6 +98,16 @@
     <p>At UFLA, I work on a system that combines large and small language models to advise coffee growers. When we switch models, does the system still consult the right data? To find out, we need to check the calls between services as well as the recommendation itself.</p>
     <h3>Test oracles in competitive programming</h3>
     <p>A programming contest might ask for any shortest path between two cities. If two routes are equally short, a judge that compares every answer with one reference route can reject a correct solution.</p>
+    <div id="oracle" hidden>
+      <h4>Would the judge accept this route?</h4>
+      <p>The shortest routes from A to D cost 4, one via B and one via C. Going directly costs 6. The judge’s reference is <span style="white-space:nowrap">A → B → D</span>.</p>
+      <div class="switches" role="group" aria-label="Candidate route">
+        <button type="button" aria-pressed="false" data-cost="4" data-match="true">A → B → D</button>
+        <button type="button" aria-pressed="true" data-cost="4">A → C → D</button>
+        <button type="button" aria-pressed="false" data-cost="6">A → D</button>
+      </div>
+      <p id="verdict" aria-live="polite"></p>
+    </div>
     <p>I design <em>test oracles</em> to check properties of a solution, such as whether a route is valid and has the minimum length. I also study how to find defects in programs that already pass a judge’s tests.</p>
   </section>
 

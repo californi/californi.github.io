@@ -14,8 +14,10 @@
   <meta property="og:url" content="https://californi.github.io/">
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=3">
-  <link rel="stylesheet" href="assets/academic.css?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=4">
+  <link rel="stylesheet" href="assets/academic.css?v=4">
+  <link rel="stylesheet" href="assets/explore.css?v=4">
+  <script defer src="assets/site.js?v=4"></script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -65,9 +67,15 @@
 
   <section id="publications">
     <div class="heading-row">
-      <h2>Selected publications</h2>
+      <h2>Publications</h2>
       <a href="publications.html">All 26 publications</a>
     </div>
+    <div id="collections" class="switches" role="group" aria-label="Publications to display" hidden>
+      <button type="button" aria-pressed="true" aria-controls="highlights">Selected</button>
+      <button type="button" aria-pressed="false" aria-controls="recent">Latest · 2026</button>
+      <a href="publications.html">Explore the map</a>
+    </div>
+    <div id="highlights">
     <div class="year">
       <h3>2026</h3>
       <ul>
@@ -123,6 +131,69 @@
         </li>
       </ul>
     </div>
+    </div>
+    <div id="recent" hidden>
+    <div class="year">
+      <h3>2026</h3>
+      <ul>
+        <li>
+          <a class="paper-title" href="https://sol.sbc.org.br/index.php/webmedia/article/view/46129">ArcAssist-Web: Towards a Logical Reference Architecture for GenAI-Assisted Web Architectural Evolution</a>
+          <p class="authors">V. R. de Oliveira, <strong>Bento R. Siqueira</strong>, S. S. da Silva, and J. A. Oliveira</p>
+          <p class="venue"><cite>Brazilian Symposium on Multimedia and the Web (WebMedia)</cite> · pp. 541–545</p>
+        </li>
+        <li>
+          <a class="paper-title" href="https://sol.sbc.org.br/index.php/webmedia/article/view/46136">Toward a WCAG-first Responsibility Framework for Treating Accessibility as a First-Class Quality Attribute in Web Systems</a>
+          <p class="authors">L. C. M. M. Awawdeh, M. A. F. R. Silva, G. A. Moreira, S. S. Rodrigues, <strong>Bento R. Siqueira</strong>, A. C. Garcia, and D. Saqui</p>
+          <p class="venue"><cite>Brazilian Symposium on Multimedia and the Web (WebMedia)</cite> · pp. 576–580</p>
+        </li>
+        <li>
+          <a class="paper-title" href="https://sol.sbc.org.br/index.php/sbes/article/view/47258">An Exploratory Study on the Relationship Between Code Complexity and Bug-Fixing Activity in Open-Source Projects</a>
+          <p class="authors">S. S. da Silva, <strong>Bento R. Siqueira</strong>, C. A. Lana, and S. P. de Meireles</p>
+          <p class="venue"><cite>Brazilian Symposium on Software Engineering (SBES)</cite> · pp. 1167–1173</p>
+        </li>
+        <li>
+          <a class="paper-title" href="https://sol.sbc.org.br/index.php/sbqs/article/view/47808">An Empirical Comparison of Python Static Analysis Tools: A Case Study on the HTTPie Repository</a>
+          <p class="authors">M. C. F. Assis, R. H. Valdemarin, M. Ribeiro, <strong>Bento R. Siqueira</strong>, and S. S. da Silva</p>
+          <p class="venue"><cite>Brazilian Symposium on Software Quality (SBQS)</cite> · pp. 511–520</p>
+        </li>
+        <li>
+          <a class="paper-title" href="https://sol.sbc.org.br/index.php/sbqs/article/view/47810">An Empirical Comparison of Traditional and LLM-Based Automated Test Generation Across Python and Java</a>
+          <p class="authors">E. A. Valentim, S. V. Santos, B. Borges, M. Ribeiro, <strong>Bento R. Siqueira</strong>, and S. S. da Silva</p>
+          <p class="venue"><cite>Brazilian Symposium on Software Quality (SBQS)</cite> · pp. 532–541 <a href="https://github.com/californi/sbqs2026-32737-test-generation-artifact" aria-label="Test files for An Empirical Comparison of Traditional and LLM-Based Automated Test Generation Across Python and Java">Test files</a></p>
+        </li>
+        <li>
+          <a class="paper-title" href="https://sol.sbc.org.br/index.php/sbqs/article/view/47853">DevEvolution: A Web-Based Gamified Educational Application for Software Measurement and Analysis</a>
+          <p class="authors">Vanessa Rodrigues de Oliveira, Vanusa Rodrigues de Oliveira, <strong>Bento R. Siqueira</strong>, C. A. Lana, and S. S. da Silva</p>
+          <p class="venue"><cite>Brazilian Symposium on Software Quality (SBQS)</cite> · pp. 982–992</p>
+        </li>
+        <li>
+          <a class="paper-title" href="https://sol.sbc.org.br/index.php/sbqs/article/view/47803">Large Language Models for Static Software Analysis: A Scoping Review</a>
+          <p class="authors">Y. das N. Silva, G. V. da Silva, M. Ribeiro, <strong>Bento R. Siqueira</strong>, and S. S. da Silva</p>
+          <p class="venue"><cite>Brazilian Symposium on Software Quality (SBQS)</cite> · pp. 455–466</p>
+        </li>
+        <li>
+          <span class="paper-title">SecContext-Fin: Structuring LLM-Based Red/Blue Security Tools for the Secure Software Development Lifecycle</span>
+          <p class="authors">J. F. P. Gonçalves, M. J. P. Pimenta, <strong>Bento R. Siqueira</strong>, S. S. da Silva, D. Saqui, and A. A. N. Silva</p>
+          <p class="venue"><cite>Secure Software Development in the Age of AI (AISecDev)</cite> <a href="https://sites.usp.br/icem/aisecdev-cbsoft-2026/" aria-label="Program for SecContext-Fin: Structuring LLM-Based Red/Blue Security Tools for the Secure Software Development Lifecycle">Program</a></p>
+        </li>
+        <li>
+          <a class="paper-title" href="https://sol.sbc.org.br/index.php/wbots/article/view/46029">ArcAssist-Web Bot: A Prototype Instantiation for Evidence-Grounded Architectural Decision Support</a>
+          <p class="authors">V. R. de Oliveira, <strong>Bento R. Siqueira</strong>, and S. S. da Silva</p>
+          <p class="venue"><cite>Workshop on Bots in Software Engineering (WBOTS)</cite> · pp. 12–15</p>
+        </li>
+        <li>
+          <a class="paper-title" href="https://sol.sbc.org.br/index.php/vem/article/view/46412">Large Language Models in Software Testing: A Scoping Review</a>
+          <p class="authors">R. Marshall, M. M. R. das Neves, <strong>Bento R. Siqueira</strong>, and S. S. da Silva</p>
+          <p class="venue"><cite>Workshop on Software Visualization, Evolution, and Maintenance (VEM)</cite> · pp. 172–178</p>
+        </li>
+        <li>
+          <a class="paper-title" href="https://sol.sbc.org.br/index.php/vem/article/view/46395">Metadata Is Not Enough: Characterizing Pre-Execution Issues in Mixtral-Generated Kubernetes Validation Commands</a>
+          <p class="authors"><strong>Bento R. Siqueira</strong>, S. S. da Silva, J. A. Oliveira, J. F. P. Gonçalves, M. J. P. Pimenta, and F. C. Ferrari</p>
+          <p class="venue"><cite>Workshop on Software Visualization, Evolution, and Maintenance (VEM)</cite> · pp. 55–61</p>
+        </li>
+      </ul>
+    </div>
+    </div>
     <p class="more"><a href="publications.html">Explore all publications by topic and year</a> <a href="publications.bib" download>BibTeX</a></p>
   </section>
 
@@ -143,6 +214,16 @@
     <p>At UFLA, I work on a system that combines large and small language models to advise coffee growers. When we switch models, does the system still consult the right data? To find out, we need to check the calls between services as well as the recommendation itself.</p>
     <h3>Test oracles in competitive programming</h3>
     <p>A programming contest might ask for any shortest path between two cities. If two routes are equally short, a judge that compares every answer with one reference route can reject a correct solution.</p>
+    <div id="oracle" hidden>
+      <h4>Would the judge accept this route?</h4>
+      <p>The shortest routes from A to D cost 4, one via B and one via C. Going directly costs 6. The judge’s reference is <span style="white-space:nowrap">A → B → D</span>.</p>
+      <div class="switches" role="group" aria-label="Candidate route">
+        <button type="button" aria-pressed="false" data-cost="4" data-match="true">A → B → D</button>
+        <button type="button" aria-pressed="true" data-cost="4">A → C → D</button>
+        <button type="button" aria-pressed="false" data-cost="6">A → D</button>
+      </div>
+      <p id="verdict" aria-live="polite"></p>
+    </div>
     <p>I design <em>test oracles</em> to check properties of a solution, such as whether a route is valid and has the minimum length. I also study how to find defects in programs that already pass a judge’s tests.</p>
   </section>
 

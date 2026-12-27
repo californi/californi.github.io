@@ -97,9 +97,9 @@ def years(records,home=False):
 def topic_plot():
     years_sorted=sorted({p['year'] for p in pubs})
     layout=' '.join(f'{2 if sum(p["year"]==year for p in pubs)>6 else 1}fr' for year in years_sorted)
-    cells=['<span></span>']+[f'<span class="plot-year">{y}</span>' for y in years_sorted]
+    cells=['<span></span>']+[f'<span class="plot-year" data-date="{y}">{y}</span>' for y in years_sorted]
     for i,(key,topic) in enumerate(topics.items()):
-        cells.append(f'<span class="topic-name">{esc(topic)}</span><span class="strip">')
+        cells.append(f'<span class="topic-name" data-key="{key}">{esc(topic)}</span><span class="strip">')
         for y in years_sorted:
             dots=[]
             for p in pubs:
@@ -108,16 +108,38 @@ def topic_plot():
                     dots.append(f'<a href="#{p["id"]}" class="mark series-{i}" aria-label="{label}" title="{label}"></a>')
             cells.append(f'<span class="dotgroup" data-year="{y}">' + ''.join(dots) + '</span>')
         cells.append('</span>')
-    return f'''<figure class="plot">
+    return f'''<div id="explore">
+    <div class="viewbar" hidden>
+      <div class="switches" role="group" aria-label="Publication views">
+        <button type="button" aria-pressed="true" data-mode="clusters">By topic</button>
+        <button type="button" aria-pressed="false" data-mode="timeline">Timeline</button>
+        <button type="button" aria-pressed="false" data-mode="list">List only</button>
+      </div>
+      <a href="#filters">Search and filter</a>
+    </div>
+    <figure class="plot">
+      <div class="atlas">
       <div class="matrix" style="--years:{layout}">{"".join(cells)}</div>
+      <svg class="threads" aria-hidden="true" hidden></svg>
+      </div>
+      <div class="reader" hidden>
+        <div class="pager">
+          <button type="button" id="prev-paper" aria-label="Previous publication">← Prev</button>
+          <span id="paper-index"></span>
+          <button type="button" id="next-paper" aria-label="Next publication">Next →</button>
+        </div>
+        <div id="paper-info" aria-live="polite" aria-atomic="true"></div>
+        <a id="find-paper" href="#catalog">Find in list</a>
+      </div>
       <figcaption>Each dot links to one publication. A work can appear in more than one topic.</figcaption>
-    </figure>'''
+    </figure>
+    </div>'''
 def options(items):
     return ''.join(f'<option value="{k}">{esc(v)}</option>' for k,v in items.items())
 
 def page(title,description,path,body,js=False,cv=False):
-    head='<link rel="stylesheet" href="assets/cv.css?v=3">' if cv else ''
-    if js: head+='<script defer src="assets/site.js?v=3"></script>'
+    head='<link rel="stylesheet" href="assets/cv.css?v=4">' if cv else ''
+    if js: head+='<script defer src="assets/site.js?v=4"></script>'
     nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if path==url else '')+'>'+txt+'</a>' for txt,url in [('Publications','publications.html'),('Projects','projects.html'),('Teaching','cv.html#teaching'),('CV','cv.html')] if not (cv and txt=='Teaching'))
     if head: head='\n  '+head
     return f'''<!doctype html>
@@ -130,8 +152,9 @@ def page(title,description,path,body,js=False,cv=False):
   <meta name="description" content="{esc(description)}">
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=3">
-  <link rel="stylesheet" href="assets/academic.css?v=3">{head}
+  <link rel="stylesheet" href="assets/style.css?v=4">
+  <link rel="stylesheet" href="assets/academic.css?v=4">
+  <link rel="stylesheet" href="assets/explore.css?v=4">{head}
 </head>
 <body id="top" class="subpage{' resume' if cv else ''}">
 <a class="skip" href="#main">Skip to content</a>
@@ -160,6 +183,7 @@ catalog=f'''  <div class="page-title"><h1>Publications</h1><a href="publications
     <label>Type<select id="kind"><option value="">All types</option>{options(kinds)}</select></label>
     <button type="reset">Clear</button>
   </form>
+  <div id="year-filter" hidden></div>
   <p id="total" role="status" hidden></p>
   <div id="catalog">
 {years(pubs)}
@@ -197,7 +221,10 @@ def render(name,values):
     assert '{{' not in template, name
     return template
 projectlist='\n'.join(f'      <li><a href="projects.html#{p["id"]}">{esc(p["title"])}</a><span>{esc(p["role"])}</span></li>' for p in active)
-save('index.html',render('index.html',{'selected':years([p for p in pubs if p.get('featured')],True),'current':projectlist,'total':len(pubs),'projects':len(projects)}))
+latest_year=max(p['year'] for p in pubs)
+latest=sorted((p for p in pubs if p['year']==latest_year),key=lambda p:(p['venue'],p['title']))
+save('index.html',render('index.html',{'latest':years(latest, True),'latest_year':latest_year,
+    'selected':years([p for p in pubs if p.get('featured')],True),'current':projectlist,'total':len(pubs),'projects':len(projects)}))
 cvbib='\n'.join(f'      <dt>{p["year"]}</dt><dd><a href="publications.html#{p["id"]}"'+(' lang="pt-BR"' if p.get('lang') else '')+'>'+esc(p['title'])+'</a> · '+venue(p)+'</dd>' for p in pubs)
 cvprojects='\n'.join(f'      <dt>{p["period"]}</dt><dd><a href="projects.html#{p["id"]}">{esc(p["title"])}</a> · {esc(p["role"])}</dd>' for p in projects)
 cv=render('cv.html',{'cvbib':cvbib,'cvprojects':cvprojects,'total':len(pubs),'projects':len(projects)})

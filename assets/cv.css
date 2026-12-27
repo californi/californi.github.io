@@ -1,6 +1,7 @@
-.resume { margin: auto; padding: 0 6% 54px; font-size: 16px; line-height: 1.55 }
+.resume { margin: auto; padding-bottom: 54px; font-size: 16px; line-height: 1.55 }
 .resume main,.cv-tools { max-width: 870px; margin: auto }
 .cv-tools { display: flex; justify-content: space-between; align-items: center; padding: 24px 0 48px; font-size: 15px; font-weight: 550 }
+.resume .print-link { font: inherit; font-size: 14px; background: none; border: none; text-decoration: underline; padding: 6px 0; cursor: pointer }
 .resume a { color: var(--green); text-decoration: underline; text-decoration-color: #9bbeb2; text-decoration-thickness: 1px }
 .resume a:hover { text-decoration-color: currentColor }
 .kicker { color: var(--green); font-size: .8em; font-weight: 650; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 10px }

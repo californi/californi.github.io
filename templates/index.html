@@ -17,7 +17,8 @@
   <link rel="stylesheet" href="assets/style.css?v=4">
   <link rel="stylesheet" href="assets/academic.css?v=4">
   <link rel="stylesheet" href="assets/explore.css?v=4">
-  <script defer src="assets/site.js?v=4"></script>
+  <link rel="stylesheet" href="assets/graph.css?v=5">
+  <script defer src="assets/site.js?v=5"></script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -70,10 +71,11 @@
       <h2>Publications</h2>
       <a href="publications.html">All {{total}} publications</a>
     </div>
+    {{graph}}
     <div id="collections" class="switches" role="group" aria-label="Publications to display" hidden>
       <button type="button" aria-pressed="true" aria-controls="highlights">Selected</button>
       <button type="button" aria-pressed="false" aria-controls="recent">Latest · {{latest_year}}</button>
-      <a href="publications.html">Explore the map</a>
+      <a href="publications.html">Timeline and filters</a>
     </div>
     <div id="highlights">
 {{selected}}
@@ -123,5 +125,8 @@
   <a href="https://lattes.cnpq.br/3238780932820205" hreflang="pt-BR">Lattes CV in Portuguese</a>
   <a href="#top">Back to top</a>
 </footer>
+<template id="map-references"><ul>
+{{records}}
+</ul></template>
 </body>
 </html>

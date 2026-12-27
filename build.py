@@ -1,5 +1,6 @@
 """Rebuild GitHub Pages from the English profile and curated academic records."""
 from pathlib import Path
+from graph import network
 from html import escape as esc
 from collections import Counter
 from itertools import groupby
@@ -94,7 +95,7 @@ def years(records,home=False):
       </ul>
     </div>''')
     return '\n'.join(parts)
-def topic_plot():
+def topic_plot(home=False):
     years_sorted=sorted({p['year'] for p in pubs})
     layout=' '.join(f'{2 if sum(p["year"]==year for p in pubs)>6 else 1}fr' for year in years_sorted)
     cells=['<span></span>']+[f'<span class="plot-year" data-date="{y}">{y}</span>' for y in years_sorted]
@@ -108,8 +109,7 @@ def topic_plot():
                     dots.append(f'<a href="#{p["id"]}" class="mark series-{i}" aria-label="{label}" title="{label}"></a>')
             cells.append(f'<span class="dotgroup" data-year="{y}">' + ''.join(dots) + '</span>')
         cells.append('</span>')
-    return f'''<div id="explore">
-    <div class="viewbar" hidden>
+    viewbar = '''<div class="viewbar" hidden>
       <div class="switches" role="group" aria-label="Publication views">
         <button type="button" aria-pressed="true" data-mode="clusters">By topic</button>
         <button type="button" aria-pressed="false" data-mode="timeline">Timeline</button>
@@ -117,10 +117,17 @@ def topic_plot():
       </div>
       <a href="#filters">Search and filter</a>
     </div>
+    '''
+    matrix=f'''<div class="matrix" style="--years:{layout}">{"".join(cells)}</div>
+      <svg class="threads" aria-hidden="true" hidden></svg>'''
+    if home:
+        viewbar=matrix=''
+    return f'''<div id="explore"{" hidden" if home else ""}>
+    {viewbar}
     <figure class="plot">
       <div class="atlas">
-      <div class="matrix" style="--years:{layout}">{"".join(cells)}</div>
-      <svg class="threads" aria-hidden="true" hidden></svg>
+      {network(pubs,topics)}
+      {matrix}
       </div>
       <div class="reader" hidden>
         <div class="pager">
@@ -129,7 +136,8 @@ def topic_plot():
           <button type="button" id="next-paper" aria-label="Next publication">Next →</button>
         </div>
         <div id="paper-info" aria-live="polite" aria-atomic="true"></div>
-        <a id="find-paper" href="#catalog">Find in list</a>
+        <a id="find-paper" href="{'publications.html' if home else ''}#catalog">Find in list</a>
+        <button type="button" id="reset-topic" hidden>All topics</button>
       </div>
       <figcaption>Each dot links to one publication. A work can appear in more than one topic.</figcaption>
     </figure>
@@ -139,7 +147,7 @@ def options(items):
 
 def page(title,description,path,body,js=False,cv=False):
     head='<link rel="stylesheet" href="assets/cv.css?v=4">' if cv else ''
-    if js: head+='<script defer src="assets/site.js?v=4"></script>'
+    if js: head+='<script defer src="assets/site.js?v=5"></script>'
     nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if path==url else '')+'>'+txt+'</a>' for txt,url in [('Publications','publications.html'),('Projects','projects.html'),('Teaching','cv.html#teaching'),('CV','cv.html')] if not (cv and txt=='Teaching'))
     if head: head='\n  '+head
     return f'''<!doctype html>
@@ -154,7 +162,8 @@ def page(title,description,path,body,js=False,cv=False):
   <link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css?v=4">
   <link rel="stylesheet" href="assets/academic.css?v=4">
-  <link rel="stylesheet" href="assets/explore.css?v=4">{head}
+  <link rel="stylesheet" href="assets/explore.css?v=4">
+  <link rel="stylesheet" href="assets/graph.css?v=5">{head}
 </head>
 <body id="top" class="subpage{' resume' if cv else ''}">
 <a class="skip" href="#main">Skip to content</a>
@@ -223,7 +232,8 @@ def render(name,values):
 projectlist='\n'.join(f'      <li><a href="projects.html#{p["id"]}">{esc(p["title"])}</a><span>{esc(p["role"])}</span></li>' for p in active)
 latest_year=max(p['year'] for p in pubs)
 latest=sorted((p for p in pubs if p['year']==latest_year),key=lambda p:(p['venue'],p['title']))
-save('index.html',render('index.html',{'latest':years(latest, True),'latest_year':latest_year,
+records=''.join(pub(p).replace(' id="',' data-date="'+str(p['year'])+'" id="',1) for p in pubs)
+save('index.html',render('index.html',{'graph':topic_plot(True),'records':records,'latest':years(latest, True),'latest_year':latest_year,
     'selected':years([p for p in pubs if p.get('featured')],True),'current':projectlist,'total':len(pubs),'projects':len(projects)}))
 cvbib='\n'.join(f'      <dt>{p["year"]}</dt><dd><a href="publications.html#{p["id"]}"'+(' lang="pt-BR"' if p.get('lang') else '')+'>'+esc(p['title'])+'</a> · '+venue(p)+'</dd>' for p in pubs)
 cvprojects='\n'.join(f'      <dt>{p["period"]}</dt><dd><a href="projects.html#{p["id"]}">{esc(p["title"])}</a> · {esc(p["role"])}</dd>' for p in projects)

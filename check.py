@@ -46,10 +46,14 @@ assert len(records)==len(re.findall('^@',bib,re.M))==pubpage.src.count('class="p
 assert bib.count('{')==bib.count('}')
 assert projpage.elements.count('article')==len(projects)
 assert len([r for r in records if r.get('featured')])==pages['index.html'].src.split('<div id="recent"')[0].count('class="paper-title"')
-assert pages['index.html'].src.split('<div id="recent"')[1].count('class="paper-title"')==sum(p['year']==max(record['year'] for record in records) for p in records)
+assert pages['index.html'].src.split('<div id="recent"')[1].split('</section>')[0].count('class="paper-title"')==sum(p['year']==max(record['year'] for record in records) for p in records)
 assert len([p for p in projects if p['period'].endswith('present')])==pages['index.html'].src.count('<li><a href="projects.html#')
 for p in records:
     key=p['id']
+    for page in (pages['index.html'],pubpage):
+        assert page.src.count(f'class="paper-node" type="button" data-ref="{key}"')==1
+        assert page.src.count(f'data-ref="{key}" d=')==len(p['topics'])
+        assert page.src.count('class="spoke"')==5
     assert key in pubpage.ids and 'publications.html#'+key in cv.links
     assert pubpage.links.count('#'+key)==len(p['topics'])
     assert '{'+key+',\n' in bib

@@ -35,11 +35,18 @@ choices(one('#oracle'), button => {
       : 'Both judges reject this route. It reaches D, but its cost of 6 exceeds the minimum of 4.';
 });
 
-if (one('#filters')) explore();
+if (one('.network')) explore();
 function explore() {
   const filters = one('#filters');
+  const home = !filters;
+  const map = one('.network');
+  const hubs = all('.hub',map);
+  const nodes = all('.paper-node',map);
+  const paths = all('path[data-ref]',map);
+  const spokes = all('.spoke',map);
+  const clearTopic = one('#reset-topic');
   const query = one('#query');
-  const topic = one('#topic');
+  const topic = one('#topic') || {value:''};
   const kind = one('#kind');
   const total = one('#total');
   const yearFilter = one('#year-filter');
@@ -52,22 +59,33 @@ function explore() {
   const caption = one('figcaption', plot);
   const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const years = all('#catalog .year');
-  const papers = all('#catalog li').map(el => {
-    const year = one('h2', el.closest('.year')).textContent;
+  const records = home ? all('li',one('#map-references').content) : all('#catalog li');
+  const papers = records.map(el => {
+    const year = el.dataset.date || one('h2', el.closest('.year')).textContent;
     return {el, id: el.id, year, topics: el.dataset.topics.split(' '), type: el.dataset.kind,
       text: normalize([year, el.textContent, el.dataset.authors].join(' '))};
   });
   const byId = new Map(papers.map(p => [p.id,p]));
   const dots = all('.mark');
-  const groups = all('.strip');
+
   let matches = papers;
   let selected = null;
   let year = '';
   let mode = '';
   let pinned = false;
   let frame = 0;
-  filters.hidden = one('.viewbar').hidden = reader.hidden = false;
-  lines.removeAttribute('hidden');
+  if (!home) {
+    filters.hidden = one('.viewbar').hidden = false;
+    lines.removeAttribute('hidden');
+  }
+  one('#explore').hidden = reader.hidden = map.hidden = false;
+  clearTopic.addEventListener('click', () => {topic.value='';update();});
+  for (const hub of hubs) {
+    hub.addEventListener('click', () => {
+      topic.value = topic.value===hub.dataset.key ? '' : hub.dataset.key;
+      update();
+    });
+  }
 
   function toggleLabel(el, act) {
     const b = document.createElement('button');
@@ -77,8 +95,7 @@ function explore() {
     el.replaceChildren(b);
     return b;
   }
-  const labels = all('.topic-name').map((el,i) => {
-    el.style.setProperty('--row', i<3 ? 2 : 4);
+  const labels = all('.topic-name').map(el => {
     const key = el.dataset.key;
     const b = toggleLabel(el, () => {
       topic.value = topic.value === key ? '' : key;
@@ -107,12 +124,9 @@ function explore() {
     dates.push({b,date});
     cell.append(b);
   }
-  for (const group of groups) {
-    const count = all('.mark', group).length;
-    group.style.setProperty('--cols',count < 5 ? 2 : count > 9 ? 4 : 3);
-  }
   // Only connect dots that represent the exact same publication.
   function layout() {
+    if (home || mode!=='timeline') return;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
       lines.replaceChildren();
@@ -137,6 +151,18 @@ function explore() {
     const changed = selected !== paper;
     selected = paper;
     const pos = matches.indexOf(paper);
+    const activeTopics = paper?.topics || [];
+    for (const hub of hubs) {
+      press(hub, topic.value===hub.dataset.key);
+      hub.classList.toggle('related',activeTopics.includes(hub.dataset.key));
+    }
+    for (const spoke of spokes) spoke.classList.toggle('active',activeTopics.includes(spoke.dataset.hub));
+    for (const path of paths) path.classList.toggle('active',path.dataset.ref===paper?.id);
+    for (const node of nodes) {
+      const selected = node.dataset.ref===paper?.id;
+      press(node,selected);
+      node.classList.toggle('chosen',selected);
+    }
     one('#paper-index').textContent = (pos+1)+' / '+matches.length;
     for (const b of all('.pager button')) b.disabled = matches.length < 2;
     dots.forEach(dot => {
@@ -153,7 +179,11 @@ function explore() {
       date.textContent = paper.year;
       info.replaceChildren(date,...Array.from(paper.el.children, el => el.cloneNode(true)));
       find.hidden = false;
-      find.href = '#'+paper.id;
+      find.href = (home?'publications.html':'')+'#'+paper.id;
+      const tags = document.createElement('p');
+      tags.className = 'paper-topics';
+      tags.textContent = paper.topics.map(k => hubs.find(b=>b.dataset.key===k).getAttribute('aria-label')).join(' · ');
+      info.append(tags);
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches && info.animate)
         info.animate([{opacity:.45,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:180});
     }
@@ -167,10 +197,10 @@ function explore() {
   one('#prev-paper').addEventListener('click', () => move(-1));
   one('#next-paper').addEventListener('click', () => move(1));
   function update() {
-    const terms = normalize(query.value.trim()).split(/\s+/);
+    const terms = normalize(query?.value.trim() || '').split(/\s+/);
     matches = papers.filter(p => {
       p.el.hidden = !!((topic.value && !p.topics.includes(topic.value)) || (year && p.year!==year) ||
-        (kind.value && p.type !== kind.value) || terms.some(t => !p.text.includes(t)));
+        (kind?.value && p.type !== kind.value) || terms.some(t => !p.text.includes(t)));
       return !p.el.hidden;
     });
     years.forEach(section => {section.hidden = !one('li:not([hidden])',section);});
@@ -182,8 +212,13 @@ function explore() {
     });
     dates.forEach(d => press(d.b,year===d.date));
     labels.forEach(t => press(t.b,topic.value===t.key));
-    yearFilter.hidden = !year;
-    yearFilter.replaceChildren();
+    for (const node of nodes) {
+      node.disabled = byId.get(node.dataset.ref).el.hidden;
+    }
+    for (const path of paths) path.classList.toggle('dim',byId.get(path.dataset.ref).el.hidden);
+    clearTopic.hidden = !topic.value;
+    if (yearFilter) yearFilter.hidden = !year;
+    yearFilter?.replaceChildren();
     if (year) {
       const clear = document.createElement('button');
       clear.type = 'button';
@@ -192,16 +227,16 @@ function explore() {
       clear.onclick = () => {year='';update();query.focus({preventScroll:true});};
       yearFilter.append(clear);
     }
-    total.hidden = matches.length === papers.length;
-    total.textContent = matches.length ? matches.length+' of '+papers.length+' publications' :
+    if (total) total.hidden = matches.length === papers.length;
+    if (total) total.textContent = matches.length ? matches.length+' of '+papers.length+' publications' :
       'No matches. Clear the filters or try another search.';
     pinned = false;
     show(matches.includes(selected) ? selected : matches[0]);
   }
-  for (const dot of dots) {
-    const paper = byId.get(dot.hash.slice(1));
+  for (const dot of [...dots, ...nodes]) {
+    const paper = byId.get(dot.dataset.ref || dot.hash.slice(1));
     dot.removeAttribute('title');
-    dot.setAttribute('role','button');
+    if (dot.hash) dot.setAttribute('role','button');
     dot.setAttribute('aria-controls','paper-info');
     dot.addEventListener('pointerenter', e => {
       if (!pinned && !paper.el.hidden && e.pointerType==='mouse' && selected!==paper) show(paper);
@@ -213,11 +248,18 @@ function explore() {
       pinned = true;
       show(paper);
     });
-    dot.addEventListener('keydown', e => {
+    if (dot.hash) dot.addEventListener('keydown', e => {
       if (e.key===' ') {e.preventDefault(); dot.click();}
     });
   }
   atlas.addEventListener('pointerleave', () => { pinned=false; });
+  const hint = 'Each small dot is a publication. Select a dot to see its topics or a topic to filter the papers.';
+  if (home) {
+    one('#explore').dataset.view = 'clusters';
+    caption.textContent = hint;
+    update();
+    return;
+  }
   filters.addEventListener('input', update);
   filters.addEventListener('change', update);
   filters.addEventListener('reset', e => {
@@ -241,7 +283,7 @@ function explore() {
     one('#explore').dataset.view = mode;
     plot.hidden = mode==='list';
     caption.textContent = mode==='clusters'
-      ? 'Select a topic to filter the list. Select a dot to see a publication and its other topics.'
+      ? hint
       : 'Select a year or topic to filter the list. Each dot opens a publication preview.';
     pinned=false;
     layout();

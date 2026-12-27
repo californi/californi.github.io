@@ -226,7 +226,7 @@ function enableGraphDrag(map, reset) {
     time += Math.min(now-previous,80)/1000;
     previous = now;
     // Start automatically in both modes, with a smaller range for reduced motion.
-    const amplitude = 1.62 * Math.min(1,time/1.2) * (reduce.matches ? .65 : 1);
+    const amplitude = 1.944 * Math.min(1,time/1.2) * (reduce.matches ? .65 : 1);
     for (let i=0;i<movable.length;i++) {
       const p = movable[i];
       // A paper shares some of its topic's drift and has its own rhythm.

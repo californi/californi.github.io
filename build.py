@@ -152,7 +152,7 @@ def options(items):
 
 def page(title,description,path,body,js=False,cv=False):
     head='<link rel="stylesheet" href="assets/cv.css?v=4">' if cv else ''
-    if js and not cv: head+='<script defer src="assets/graph.js?v=11"></script>\n  '
+    if js and not cv: head+='<script defer src="assets/graph.js?v=12"></script>\n  '
     if js: head+='<script defer src="assets/site.js?v=6"></script>'
     nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if path==url else '')+'>'+txt+'</a>' for txt,url in [('Publications','publications.html'),('Projects','projects.html'),('Teaching','cv.html#teaching'),('CV','cv.html')] if not (cv and txt=='Teaching'))
     if head: head='\n  '+head

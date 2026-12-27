@@ -1,0 +1,189 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dmsans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --paper: #fff;
+  --ink: #132e28;
+  --text: #3f544f;
+  --muted: #52665f;
+  --green: #08744f;
+  --accent: #149565;
+  --line: #ceded5;
+  --faint: #e0e9e3;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 12px }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 17px/1.6 "DM Sans", Arial, sans-serif;
+  background: linear-gradient(#eef9f2,white 510px) no-repeat;
+  -webkit-font-smoothing: antialiased;
+}
+a,button { color: inherit; text-underline-offset: 4px; -webkit-tap-highlight-color: transparent }
+a { text-decoration: none }
+button { cursor: pointer; font: inherit; background: none; border: 0; padding: 0 }
+a,button { transition: color .16s, background-color .16s }
+a:hover { color: var(--green); text-decoration: underline; text-decoration-thickness: 1px }
+:focus-visible { outline: 3px solid #219266; outline-offset: 4px; border-radius: 3px }
+[hidden] { display: none !important }
+h1,h2,h3,p,dl,dd { margin: 0 }
+h1,h2,h3,.brand { font-size: 1em; font-weight: 650; line-height: 1.1; letter-spacing: -.048em }
+p { color: var(--text); text-wrap: pretty }
+.symbols { position: absolute }
+.ic { width: 1.08em; height: 1.08em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; vertical-align: middle }
+.skip { position: fixed; left: 1rem; top: -100px; z-index: 20; padding: .6em 1em; background: white }
+.skip:focus { top: 1rem }
+.container { width: min(86%,1120px); margin-inline: auto }
+
+/* Masthead and introduction */
+.mast { display: flex; align-items: center; gap: clamp(24px,3.6vw,54px); height: 88px; position: relative; font-size: 15px; font-weight: 500; z-index: 2 }
+.brand { display: inline-flex; align-items: center; gap: 11px; margin-right: auto; font-size: 20px; white-space: nowrap }
+.badge { font-size: 17px; font-weight: 700; line-height: 38px; text-align: center; letter-spacing: -.07em; color: white; background: var(--green); width: 38px; border-radius: 11px }
+.brand:hover { text-decoration: none }
+nav { display: flex; gap: clamp(20px,2.9vw,43px) }
+nav a { padding-block: 10px }
+.cv-link { display: inline-flex; align-items: center; gap: 10px; line-height: 1.4; font-size: 14px; background: var(--green); color: white; border-radius: 7px; padding: 11px 18px; white-space: nowrap }
+.cv-link:hover { background: #065539; color: white; text-decoration: none }
+.cv-link .ic { width: 17px; height: 17px }
+.hero { display: grid; grid-template-columns: 67% 33%; align-items: center; min-height: 390px; padding: 56px 0 66px }
+h1 { font-size: clamp(42px,5.3vw,72px); letter-spacing: -.064em; margin-bottom: 13px }
+.role { font-weight: 550; font-size: clamp(20px,1.85vw,25px); color: var(--green); letter-spacing: -.028em }
+.lead { margin-top: 18px; font-size: 18px; line-height: 1.62; letter-spacing: -.012em; max-width: 620px; width: 94% }
+.ink-link { color: var(--green); text-decoration: underline; text-decoration-color: #86bca7; text-decoration-thickness: 1px }
+.ink-link:hover { text-decoration-color: currentColor }
+.profiles { display: flex; flex-wrap: wrap; gap: clamp(16px,1.94vw,31px); align-items: center; margin-top: 19px; font-size: 15px; font-weight: 550 }
+.profiles a,.textlink,.copy,.paper-actions a { display: inline-flex; align-items: center; gap: 8px; padding-block: 6px }
+.profiles .ic { height: 19px; width: 19px; color: var(--green) }
+.knot { width: 100%; height: auto; max-width: 372px; justify-self: end; transform: rotate(-16deg); pointer-events: none }
+
+/* Publication index and academic sections */
+.section,.contact-top { display: grid; grid-template-columns: 28% minmax(0,1fr); gap: 5%; padding: 56px 0 68px }
+.section { border-top: 1px solid var(--line) }
+h2 { font-size: clamp(30px,3.1vw,44px); letter-spacing: -.05em }
+.side>p { margin-top: 18px; font-size: 17px; max-width: 325px }
+h3 { font-size: 24px; letter-spacing: -.035em; line-height: 1.22; margin-bottom: 12px; text-wrap: pretty }
+.side .textlink { display: flex; width: max-content }
+.textlink,.paper-actions { font-size: 15px; color: var(--green); font-weight: 550 }
+.textlink .ic,.paper-actions .ic { height: 16px; width: 16px }
+.down { transform: rotate(90deg) }
+.papers .side { align-self: start; position: sticky; top: 38px }
+.paper { display: grid; grid-template-columns: 76px 1fr; column-gap: 18px; align-items: start; border-bottom: 1px solid var(--faint); padding-bottom: 27px }
+.paper+.paper { padding-top: 29px }
+.paper:last-child { border: 0; padding-bottom: 0 }
+.paper h3 { font-size: 21px; line-height: 1.32; font-weight: 600; letter-spacing: -.024em; margin: 0 0 7px; grid-column: 2 }
+.meta { display: flex; flex-direction: column; gap: 6px; grid-row: 1/4 }
+.meta time { font-weight: 600; font-size: 16px; color: var(--green) }
+.meta abbr { font-size: 12px; line-height: 1.45; font-weight: 500; text-decoration: none; color: var(--muted); cursor: help }
+.authors,.paper-actions { grid-column: 2 }
+.authors { font-size: 15px; line-height: 1.55; color: var(--muted) }
+.authors strong { font-weight: 600; color: var(--ink) }
+.paper-actions { display: flex; gap: 3px 20px; align-items: center; margin-top: 8px; font-size: 14px; flex-wrap: wrap }
+.paper-actions a { gap: 5px; line-height: 1.45 }
+.topics article { display: grid; grid-template-columns: 46px 1fr; gap: 24px }
+.topic-icon { width: 42px; height: auto; display: block; margin-top: -5px; color: var(--green) }
+.topics article+article { margin-top: 36px; padding-top: 40px; border-top: 1px solid var(--faint) }
+.topics p+p,.teaching p+p { margin-top: 12px }
+.teaching-copy .textlink { margin-top: 18px }
+
+/* Contact */
+footer { background: var(--ink); color: white }
+footer h2 span { color: #78dda8 }
+footer p,.foot { color: #e0f0e9 }
+footer p { max-width: 520px }
+footer a:hover { color: #a2ffd0 }
+.address { display: flex; gap: 12px; align-items: center; margin-top: 15px }
+.address>a { font-size: clamp(23px,2.35vw,34px); font-weight: 550; line-height: 1.35; letter-spacing: -.038em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: #7ba49a }
+.copy { padding: 10px; color: inherit; opacity: .9; border-radius: 5px }
+.copy:hover { background: #28534c; opacity: 1 }
+.foot { display: flex; gap: 32px; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 26px 0; border-top: 1px solid #37554b; font-size: 14px }
+.foot span { margin-right: auto }
+.foot .ic { margin-left: 4px }
+.back .ic { transform: rotate(-90deg) }
+#status:not(:empty) { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: white; font-size: 15px; max-width: 90vw; width: max-content; padding: 10px 18px; border: 1px solid #9bbeb4; border-radius: 6px; z-index: 6; box-shadow: 0 2px 15px #0e332835 }
+@media(max-width:980px) {
+  .mast { gap: 18px }
+  .brandlabel { display: none }
+  nav { gap: 23px; font-size: 14px }
+  .knot { width: 102% }
+  .lead { font-size: 16px }
+  .section { grid-template-columns: 26% minmax(0,1fr) }
+  .profiles { gap: 17px; font-size: 14px }
+  .profiles a { gap: 6px }
+  .profiles .ic { width: 17px; height: 17px }
+  .topics article { grid-template-columns: 33px 1fr; gap: 16px }
+  .topic-icon { width: 33px }
+}
+@media(max-width:800px) {
+  .container { width: min(88%,620px) }
+  .mast { height: 70px; gap: 16px }
+  .brand { font-size: 17px }
+  .brandlabel { display: inline }
+  .badge { width: 31px; font-size: 14px; line-height: 31px; border-radius: 9px }
+  .cv-link { font-size: 13px; padding: 9px 12px; gap: 5px }
+  .menu { width: 34px; height: 44px; display: grid; align-content: center; justify-items: center; gap: 6px }
+  .menu span { width: 24px; height: 1.6px; background: var(--ink); transition: transform .15s }
+  .menu[aria-expanded=true] span:first-child { transform: translateY(3.8px) rotate(45deg) }
+  .menu[aria-expanded=true] span:last-child { transform: translateY(-3.8px) rotate(-45deg) }
+  nav { position: absolute; top: 100%; background: white; padding: 12px 16px; right: 0; left: 0; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 8px; gap: 4px 20px; box-shadow: 0 6px 25px #123b2e0f }
+  nav a { padding: 10px 0 }
+  html.js nav:not(.open) { display: none }
+  html:not(.js) .mast { margin-bottom: 114px }
+  .hero { grid-template-columns: 1fr; gap: 0; padding: 38px 0 42px; position: relative; min-height: 0 }
+  .knot { position: absolute; top: 32px; right: 0; width: 24%; max-width: 130px }
+  .role { max-width: 74%; line-height: 1.3 }
+  h1 { max-width: 71%; font-size: clamp(37px,8vw,51px) }
+  .lead { width: 100% }
+  .section,.contact-top { grid-template-columns: 1fr; padding: 38px 0; gap: 23px }
+  h2 { font-size: 30px }
+  .side h2 br { display: none }
+  .side>p { max-width: 520px; margin-top: 15px }
+  .papers .side { position: static }
+  .papers .side p { display: flex; flex-wrap: wrap; gap: 2px 22px }
+  .paper { column-gap: 12px; grid-template-columns: 58px 1fr }
+  .paper h3 { font-size: 18px }
+  .authors { font-size: 14px }
+  .foot { gap: 16px 24px }
+  .foot span { width: 100% }
+  .back { margin-left: auto }
+}
+@media(max-width:500px) {
+  body { font-size: 16px }
+  .brandlabel { display: none }
+  .knot { top: 48px; width: 29%; right: -1% }
+  .role { font-size: 17px }
+  .hero h1 { font-size: clamp(30px,9.3vw,40px) }
+  .meta time { font-size: 14px }
+  .meta abbr { font-size: 11px }
+  .paper { grid-template-columns: 43px 1fr }
+  .paper-actions { gap: 2px 12px }
+  .paper-actions a { font-size: 13px; min-height: 38px }
+  .paper-actions .ic { width: 14px; height: 14px }
+  .profiles { gap: 0; justify-content: space-between; font-size: 13px }
+  .profiles a { gap: 5px; min-height: 42px }
+  .topics article { display: block }
+  .topic-icon { margin: 0 0 15px; width: 35px }
+  .topics article+article { padding-top: 29px; margin-top: 29px }
+  .foot { gap: 14px; font-size: 13px }
+}
+@media(max-width:365px) {
+  .profiles { font-size: 12px }
+  .profiles a { gap: 3px }
+  .profiles .ic { width: 15px; height: 15px }
+  .address>a { font-size: 20px }
+  .section h2 { font-size: 26px }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto }
+  *,*::before,*::after { transition: none!important }
+}
+@media print {
+  .menu,nav,.copy,.back,.paper-actions,.profiles,.cv-link,.knot,.mast { display: none!important }
+  .papers .side { position: static }
+  .section,.hero,.contact-top { padding: 22px 0; grid-template-columns: 1fr; min-height: 0 }
+  article,.contact-top { break-inside: avoid }
+  body,footer,footer p,.foot { color: var(--ink); background: white }
+}

@@ -48,12 +48,18 @@ assert projpage.elements.count('article')==len(projects)
 assert len([r for r in records if r.get('featured')])==pages['index.html'].src.split('<div id="recent"')[0].count('class="paper-title"')
 assert pages['index.html'].src.split('<div id="recent"')[1].split('</section>')[0].count('class="paper-title"')==sum(p['year']==max(record['year'] for record in records) for p in records)
 assert len([p for p in projects if p['period'].endswith('present')])==pages['index.html'].src.count('<li><a href="projects.html#')
+for page in (pages['index.html'],pubpage):
+    assert 'reset-layout' in page.ids and 'map-hint' in page.ids
+    assert page.src.index('assets/graph.js') < page.src.index('assets/site.js')
+    assert page.src.count('class="hub testing"') == 1
+    assert page.src.count('class="spoke"') == 5
 for p in records:
     key=p['id']
     for page in (pages['index.html'],pubpage):
         assert page.src.count(f'class="paper-node" type="button" data-ref="{key}"')==1
-        assert page.src.count(f'data-ref="{key}" d=')==len(p['topics'])
-        assert page.src.count('class="spoke"')==5
+        edges = re.findall(rf'<path class="([^"]+)" data-hub="([^"]+)" data-ref="{key}"',page.src)
+        assert sorted(hub for _,hub in edges)==sorted(p['topics'])
+        assert sum(kind=='branch' for kind,_ in edges)==1
     assert key in pubpage.ids and 'publications.html#'+key in cv.links
     assert pubpage.links.count('#'+key)==len(p['topics'])
     assert '{'+key+',\n' in bib

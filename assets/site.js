@@ -56,7 +56,7 @@ function explore() {
   const find = one('#find-paper');
   const atlas = one('.atlas');
   const lines = one('.threads');
-  const caption = one('figcaption', plot);
+  const caption = one('#map-hint', plot);
   const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const years = all('#catalog .year');
   const records = home ? all('li',one('#map-references').content) : all('#catalog li');
@@ -239,7 +239,7 @@ function explore() {
     if (dot.hash) dot.setAttribute('role','button');
     dot.setAttribute('aria-controls','paper-info');
     dot.addEventListener('pointerenter', e => {
-      if (!pinned && !paper.el.hidden && e.pointerType==='mouse' && selected!==paper) show(paper);
+      if (!map.classList.contains('moving') && !pinned && !paper.el.hidden && e.pointerType==='mouse' && selected!==paper) show(paper);
     });
     dot.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -253,7 +253,8 @@ function explore() {
     });
   }
   atlas.addEventListener('pointerleave', () => { pinned=false; });
-  const hint = 'Each small dot is a publication. Select a dot to see its topics or a topic to filter the papers.';
+  const hint = 'Drag dots or topics to rearrange the map. Select a dot to preview a paper or a topic to filter.';
+  if (typeof enableGraphDrag === 'function') enableGraphDrag(map, one('#reset-layout'));
   if (home) {
     one('#explore').dataset.view = 'clusters';
     caption.textContent = hint;

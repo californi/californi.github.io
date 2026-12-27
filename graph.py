@@ -1,4 +1,4 @@
-"""Render a fixed, keyboard-accessible topic graph. No remote data or libraries."""
+"""Render the initial positions of the interactive topic graph. No remote data or libraries."""
 from html import escape
 from math import dist
 
@@ -104,7 +104,7 @@ def network(papers, topics):
                 else:
                     path=f'M{u} {v} Q{(x+u)/2+dx} {(y+v)/2+dy} {x} {y}'
             (branches if main else secondary).append(
-                f'<path class="{edge}" data-ref="{p["id"]}" d="{path}" stroke="{HUBS[topic][-1]}"/>')
+                f'<path class="{edge}" data-hub="{topic}" data-ref="{p["id"]}" d="{path}" stroke="{HUBS[topic][-1]}"/>')
         label=escape(f'{p["year"]} · {p["title"]}')
         controls.append(f'<button class="paper-node" type="button" data-ref="{p["id"]}" '
                         f'aria-label="{label}" aria-controls="paper-info" '

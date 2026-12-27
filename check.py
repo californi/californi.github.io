@@ -49,7 +49,7 @@ assert len([r for r in records if r.get('featured')])==pages['index.html'].src.s
 assert pages['index.html'].src.split('<div id="recent"')[1].split('</section>')[0].count('class="paper-title"')==sum(p['year']==max(record['year'] for record in records) for p in records)
 assert len([p for p in projects if p['period'].endswith('present')])==pages['index.html'].src.count('<li><a href="projects.html#')
 for page in (pages['index.html'],pubpage):
-    assert 'reset-layout' in page.ids and 'map-hint' in page.ids
+    assert {'reset-layout','toggle-motion','map-hint'}.issubset(page.ids)
     assert page.src.index('assets/graph.js') < page.src.index('assets/site.js')
     assert page.src.count('class="hub testing"') == 1
     assert page.src.count('class="spoke"') == 5

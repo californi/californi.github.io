@@ -69,9 +69,10 @@
 .network .testing:hover {background:#003f2b}
 #paper-info .paper-topics {font-size:13px;color:var(--muted);line-height:1.4;margin-top:11px}
 #explore[data-view=clusters] figcaption {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px}
-#reset-layout {font-weight:500;white-space:nowrap}
+#explore[data-view=clusters] .map-controls {display:inline-flex;gap:16px;white-space:nowrap;font-weight:500}
+#toggle-motion {min-width:7.5em;text-align:left}
 #reset-layout:disabled {cursor:default;text-decoration:none;color:var(--muted);opacity:.75}
-#explore:not([data-view=clusters]) #reset-layout {display:none}
+#explore:not([data-view=clusters]) .map-controls {display:none}
 #reset-topic {margin-left:15px;font-size:14px}
 #explore[data-view=timeline] #reset-topic {display:none}
 #publications .heading-row {border-bottom:1px solid var(--line);padding-bottom:12px}

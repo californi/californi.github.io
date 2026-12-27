@@ -140,7 +140,10 @@ def topic_plot(home=False):
         <button type="button" id="reset-topic" hidden>All topics</button>
       </div>
       <figcaption><span id="map-hint">Each dot links to one publication. A work can appear in more than one topic.</span>
-        <button type="button" id="reset-layout" disabled>Reset layout</button>
+        <span class="map-controls">
+          <button type="button" id="toggle-motion" hidden>Pause motion</button>
+          <button type="button" id="reset-layout" disabled>Reset layout</button>
+        </span>
       </figcaption>
     </figure>
     </div>'''
@@ -149,7 +152,7 @@ def options(items):
 
 def page(title,description,path,body,js=False,cv=False):
     head='<link rel="stylesheet" href="assets/cv.css?v=4">' if cv else ''
-    if js and not cv: head+='<script defer src="assets/graph.js?v=6"></script>\n  '
+    if js and not cv: head+='<script defer src="assets/graph.js?v=7"></script>\n  '
     if js: head+='<script defer src="assets/site.js?v=6"></script>'
     nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if path==url else '')+'>'+txt+'</a>' for txt,url in [('Publications','publications.html'),('Projects','projects.html'),('Teaching','cv.html#teaching'),('CV','cv.html')] if not (cv and txt=='Teaching'))
     if head: head='\n  '+head
@@ -166,7 +169,7 @@ def page(title,description,path,body,js=False,cv=False):
   <link rel="stylesheet" href="assets/style.css?v=4">
   <link rel="stylesheet" href="assets/academic.css?v=4">
   <link rel="stylesheet" href="assets/explore.css?v=4">
-  <link rel="stylesheet" href="assets/graph.css?v=6">{head}
+  <link rel="stylesheet" href="assets/graph.css?v=7">{head}
 </head>
 <body id="top" class="subpage{' resume' if cv else ''}">
 <a class="skip" href="#main">Skip to content</a>

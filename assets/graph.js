@@ -6,11 +6,11 @@ function enableGraphDrag(map, reset) {
   const {width: W, height: H} = map.querySelector('svg').viewBox.baseVal;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const hubs = new Map(), papers = new Map();
-  // ox/oy are original, x/y are solved, sx/sy are on screen.
+  // Original positions, solved targets, displayed layout and idle offsets stay separate.
   const points = Array.from(map.querySelectorAll('button'), el => {
     const x = parseFloat(el.style.left)*W/100, y = parseFloat(el.style.top)*H/100;
     const label = el.querySelector('span');
-    const p = {el, label, x, y, ox:x, oy:y, sx:x, sy:y, initial:el.style.cssText,
+    const p = {el, label, x, y, ox:x, oy:y, sx:x, sy:y, fx:0, fy:0, initial:el.style.cssText,
       lift:parseFloat(el.style.getPropertyValue('--lift'))*W/100};
     if (label) hubs.set(el.dataset.key, p);
     else papers.set(el.dataset.ref, p);
@@ -171,13 +171,17 @@ function enableGraphDrag(map, reset) {
     }
     draw();
     if (moving) frame = requestAnimationFrame(tick);
-    else if (!drag) map.classList.remove('moving');
+    else if (!drag) {
+      map.classList.remove('moving');
+      syncMotion();
+    }
   }
   function settle() {
     dirty = true;
     if (!frame) {
       last = performance.now()-8;
       frame = requestAnimationFrame(tick);
+      syncMotion();
     }
   }
 
@@ -192,15 +196,84 @@ function enableGraphDrag(map, reset) {
         p.el.style.setProperty('--lift',(y-p.sy)*100/W+'cqw');
       }
     }
+    drawEdges();
+  }
+  function drawEdges() {
     for (const {el,a,b,handles} of edges) {
       el.setAttribute('d',handles.map((h,i) => {
         const t = i/(handles.length-1);
-        const x = h.x+(1-t)*(a.sx-a.ox)+t*(b.sx-b.ox);
-        const y = h.y+(1-t)*(a.sy-a.oy)+t*(b.sy-b.oy);
+        const x = h.x+(1-t)*(a.sx+a.fx-a.ox)+t*(b.sx+b.fx-b.ox);
+        const y = h.y+(1-t)*(a.sy+a.fy-a.oy)+t*(b.sy+b.fy-b.oy);
         return h.command+clamp(x,0,W).toFixed(2)+' '+clamp(y,0,H).toFixed(2);
       }).join(' '));
     }
   }
+
+  // Float only the visible diagram, without running the force solver or
+  // changing where the visitor placed a node. Text stays still for reading.
+  const motion = document.querySelector('#toggle-motion');
+  let visible = false, paused = reduce.matches, idleFrame = 0, previous = 0, time = 0;
+  function offset(p,x,y) {
+    p.fx = x;
+    p.fy = y;
+    const tx = x*100/W, ty = y*100/W;
+    p.el.style.translate = `${tx}cqw ${ty}cqw`;
+    if (p.label) p.label.style.translate = `${-tx}cqw ${-ty}cqw`;
+  }
+  function float(now) {
+    idleFrame = requestAnimationFrame(float);
+    if (now-previous < 32) return;
+    time += Math.min(now-previous,80)/1000;
+    previous = now;
+    const fade = Math.min(1,time/1.2);
+    for (let i=0;i<movable.length;i++) {
+      const p = movable[i];
+      // A paper shares some of its topic's drift and has its own rhythm.
+      const phase = i*2.4;
+      const speed = .56+(i%7)*.042;
+      const x = Math.sin(time*speed*.83+phase);
+      const y = Math.cos(time*speed+phase);
+      offset(p, p.parent.fx*.32+fade*x*(p.label ? 1.15 : 1.5),
+                p.parent.fy*.32+fade*y*(p.label ? 1.7 : 2.15));
+    }
+    drawEdges();
+  }
+  function syncMotion() {
+    const play = visible && !document.hidden && !paused && !drag && !frame;
+    if (play && !idleFrame) {
+      previous = performance.now();
+      idleFrame = requestAnimationFrame(float);
+    } else if (!play && idleFrame) {
+      cancelAnimationFrame(idleFrame);
+      idleFrame = 0;
+    }
+  }
+  function preference() {
+    // Reduced motion starts paused, with an explicit opt-in for this page only.
+    paused = reduce.matches;
+    motion.textContent = paused ? 'Play motion' : 'Pause motion';
+    if (paused && time > 0) {
+      time = 0;
+      for (const p of movable) offset(p,0,0);
+      drawEdges();
+    }
+    syncMotion();
+  }
+  motion.hidden = false;
+  motion.addEventListener('click', () => {
+    paused = !paused;
+    motion.textContent = paused ? 'Resume motion' : 'Pause motion';
+    syncMotion();
+  });
+  document.addEventListener('visibilitychange',syncMotion);
+  reduce.addEventListener('change',preference);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .01;
+      syncMotion();
+    },{threshold:.01}).observe(map);
+  } else visible = true;
+  preference();
 
   function start(p) {
     measure();
@@ -243,6 +316,7 @@ function enableGraphDrag(map, reset) {
     }
     if (!frame) map.classList.remove('moving');
     drag = null;
+    syncMotion();
   }
   map.addEventListener('pointerdown', () => {blockClick = false;}, true);
   map.addEventListener('click', e => {
@@ -258,6 +332,7 @@ function enableGraphDrag(map, reset) {
       if (drag || !e.isPrimary || e.button !== 0 || p.el.disabled) return;
       p.el.setPointerCapture(e.pointerId);
       drag = {p, id:e.pointerId, x:e.clientX, y:e.clientY, scale:W/map.getBoundingClientRect().width};
+      syncMotion();
     });
     if (p === center) continue;
     p.el.setAttribute('aria-keyshortcuts',Object.keys(arrows).join(' '));
@@ -276,14 +351,18 @@ function enableGraphDrag(map, reset) {
     cancelAnimationFrame(frame);
     frame = 0;
     drag = held = null;
+    time = 0;
     map.classList.remove('moving');
     for (const p of movable) {
       p.el.classList.remove('grabbed');
       p.x = p.sx = p.ox; p.y = p.sy = p.oy;
+      p.fx = p.fy = 0;
       p.el.style.cssText = p.initial;
+      if (p.label) p.label.style.removeProperty('translate');
     }
     for (const e of edges) e.el.setAttribute('d',e.d);
     reset.disabled = true;
+    syncMotion();
   });
   if ('ResizeObserver' in window) new ResizeObserver(() => {
     if (!reset.disabled && map.clientWidth && !drag) {

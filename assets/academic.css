@@ -38,6 +38,10 @@ summary:hover {text-decoration:underline}
 .chapter-book a {text-decoration-thickness:1px;text-underline-offset:3px}
 .chapter-note {font-size:15.5px;line-height:1.5;margin:9px 0;max-width:75ch}
 #paper-info .chapter-book,#paper-info .chapter-note {font-size:15px}
+.book-isbns {display:flex;flex-wrap:wrap;gap:2px 1.5em;margin-top:5px;font-size:14px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}
+.book-isbns b {display:inline-block;min-width:6em;font-weight:600}
+.book-isbns bdi {white-space:nowrap}
+@media print {.book-isbns {font-size:9pt}}
 span.paper-title:hover {text-decoration:none}
 #catalog .year:not([hidden]) {border-top:none}
 #catalog .year:not([hidden])~.year:not([hidden]) {border-top:1px solid var(--line)}

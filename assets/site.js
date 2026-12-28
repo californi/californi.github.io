@@ -90,8 +90,9 @@ function explore() {
   const records = home ? all('li',one('#map-references').content) : all('#catalog li');
   const papers = records.map(el => {
     const year = el.dataset.date || one('h2', el.closest('.year')).textContent;
+    const isbns = all('.book-isbns bdi', el).map(n => n.textContent.replace(/-/g, ''));
     return {el, id: el.id, year, topics: el.dataset.topics.split(' '), type: el.dataset.kind,
-      text: normalize([year, el.textContent, el.dataset.authors].join(' '))};
+      text: normalize([year, el.textContent, el.dataset.authors, ...isbns].join(' '))};
   });
   const byId = new Map(papers.map(p => [p.id,p]));
   const dots = all('.mark');

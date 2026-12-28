@@ -89,6 +89,13 @@ for p in records:
         assert 'editor = {'+' and '.join(p['editors'])+'}' in entry
         for field in ('isbn','chapter','pages'):
             assert field+' = {'+p[field]+'}' in entry
+        assert 'note = {Digital ISBN '+p['eisbn']+'}' in entry
+        assert p['isbn'] != p['eisbn']
+        for field,label in (('isbn','Print'),('eisbn','Digital')):
+            digits=p[field].replace('-','')
+            assert len(digits)==13 and sum(int(c)*(1 if i%2==0 else 3) for i,c in enumerate(digits))%10==0
+            for page in (home,pubpage,cv):
+                assert f'<b>{label} ISBN</b> <bdi>{p[field]}</bdi>' in page.src
         for page in (home,pubpage,cv):
             assert p['book_url'] in page.links and p['venue'] in page.src
             assert p['pages'].replace('--','–') in page.src

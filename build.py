@@ -43,6 +43,8 @@ def bib(p):
         fields['url']=p['book_url']
     for k in ('publisher','address','edition','volume','number','articleno','numpages','chapter','pages','isbn','doi','url'):
         if k in p: fields[k]=p[k]
+    # Keep the print ISBN machine-readable and the digital ISBN in a standard BibTeX field.
+    if p.get('eisbn'): fields['note']='Digital ISBN '+p['eisbn']
     if p['kind']=='abstract': fields['note']='Conference abstract'
     if p.get('lang')=='pt-BR': fields['language']='Portuguese'
     return '@'+kind+'{'+p['id']+',\n'+',\n'.join('  '+k+' = {'+(str(v) if k in ('url','doi') else escbib(v))+'}' for k,v in fields.items())+'\n}'
@@ -63,6 +65,11 @@ def names(p,field='authors'):
     return ', '.join(a[:-1])+(', ' if len(a)>2 else ' ')+'and '+a[-1]
 def book(p):
     return f'In <cite lang="pt-BR"><a href="{esc(p["book_url"])}">{esc(p["venue"])}</a></cite>'
+
+def book_isbns(p):
+    items = ' '.join(f'<span><b>{label} ISBN</b> <bdi>{esc(p[key])}</bdi></span>'
+                     for key,label in (('isbn','Print'),('eisbn','Digital')) if p.get(key))
+    return f'<span class="book-isbns">{items}</span>' if items else ''
 
 def venue(p):
     v='<cite>'+esc(p['venue'])+'</cite>'
@@ -89,7 +96,7 @@ def pub(p,home=False):
           {head}
           <p class="authors">{names(p)}</p>
           <p class="chapter-note"><em>{esc(p["translation"])}</em> · {esc(p["summary"])}</p>
-          <p class="venue">Edited by {names(p,'editors')}.<br>{venue(p)} · ISBN {esc(p['isbn'])}</p>
+          <p class="venue">Edited by {names(p,'editors')}.<br>{venue(p)} {book_isbns(p)}</p>
         </li>'''
     url=p.get('url') if not p.get('program') else None
     head=(f'<a class="paper-title" href="{esc(url)}"{lang}>{title}</a>' if url else
@@ -195,12 +202,12 @@ def head_assets(graph=False,cv=False):
           '<link rel="icon" type="image/svg+xml" href="assets/mark.svg">',
           '<link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>',
           '<link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>']
-    revisions = {'explore': 33, 'academic': 18 if graph else 17}
+    revisions = {'explore': 33, 'academic': 19 if graph or cv else 17}
     tags += [f'<link rel="stylesheet" href="assets/{style}.css?v={revisions.get(style, 15)}">' for style in styles]
     if graph:
         tags.append('<link rel="stylesheet" href="assets/graph-mobile.css?v=1" media="screen and (max-width: 640px)">')
         tags.append('<script defer src="assets/graph.js?v=13"></script>')
-    tags.append(f'<script defer src="assets/site.js?v={25 if graph else 24}"></script>')
+    tags.append(f'<script defer src="assets/site.js?v={26 if graph else 24}"></script>')
     return '\n  '.join(tags)
 
 def header(path):
@@ -318,7 +325,7 @@ def cv_publication(p):
     title=f'<a href="publications.html#{p["id"]}"{lang}>{esc(p["title"])}</a>'
     if p['kind']=='chapter':
         return (f'      <dt>{p["year"]}</dt><dd id="cv-{p["id"]}">{title} '
-                f'({esc(p["translation"])}). {book(p)}. {venue(p)}.</dd>')
+                f'({esc(p["translation"])}). {book(p)}. {venue(p)}. {book_isbns(p)}</dd>')
     return f'      <dt>{p["year"]}</dt><dd>{title} · {venue(p)}</dd>'
 
 cvbib='\n'.join(map(cv_publication,pubs))

@@ -1,0 +1,82 @@
+/* Home page, phones only. Leave room for the four service names, even at 320px. */
+#research-map {margin-inline:-2.5vw}
+#research-map h3 {font-size:clamp(18px,5.4vw,22px);line-height:1.2}
+#coffee-options {
+  display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);
+  gap:2px 12px;margin:10px 0 0;
+}
+#coffee-options label {font-size:13px;line-height:1.25;font-weight:550;color:var(--muted)}
+#coffee-options select {
+  display:block;width:100%;height:36px;border:0;border-bottom:1px solid #98b9ae;
+  border-radius:0;background:white;margin:0;padding:0;color:var(--ink);
+  font:550 16px "DM Sans",Arial,sans-serif;letter-spacing:-.025em;
+}
+.coffee-actions {grid-column:1/-1;justify-content:space-between;gap:0 8px}
+.coffee-actions button {font-size:15px;min-height:40px}
+.flow-console {margin:0 0 10px}
+.flow-controls {gap:1px;padding:0 5px;border-bottom:1px solid #dce7df}
+.flow-controls button {min-width:36px;min-height:40px}
+#news-play {width:51px;font-size:15px}
+#news-seek {margin:0 5px;height:40px;min-width:36px}
+#news-speed {height:40px;font-size:14px}
+.flow-step {padding:8px 12px 10px;justify-content:flex-start}
+#news-step {font-size:16px}
+#research-map #news-trace {font-size:clamp(14px,3.9vw,16px);line-height:1.35}
+#news-example {margin-top:auto}
+.flow-step.comparing {gap:8px}
+#research-map .comparing #news-trace {min-height:2.7em;margin-top:3px;text-wrap:pretty}
+#oracle-runs {gap:6px;padding:0 0 15px}
+.order-lane {display:block;border-top:1px solid #cfdfd6;padding-top:6px}
+.order-header {display:flex;font-size:15px}
+.order-header span {font-size:14px}
+.comparing .order-lane .order-writes {
+  margin-top:4px;font-size:clamp(14px,4.16vw,18px);letter-spacing:-.015em;
+  line-height:1.32;font-weight:550;color:#37534b;
+}
+.order-writes .order-arrow {color:#4c7369}
+/* Reserve both arcs throughout the comparison, including the incoming/outgoing frames. */
+.comparing .order-lane:last-child .order-writes {margin-top:1.55em}
+.order-lane.swapping .order-writes :is(.invalid,.late) {border-radius:3px 3px 0 0;box-shadow:0 0 0 2px #fff0c8}
+#graph-problem {margin-top:4px}
+#records button,.judge-controls button,#zoom-architecture {min-height:40px}
+@media (max-width:355px) {
+  #coffee-options {gap:1px 8px}
+  #coffee-options select {font-size:15px}
+  .coffee-actions button {font-size:14px}
+  .flow-step {padding-inline:8px}
+  .flow-controls button {min-width:32px}
+  .order-writes .order-arrow {font-size:13px}
+  .order-writes {gap:1px}
+}
+
+/* Keep the original coordinates of the paths and moving packets. */
+#adaptive-system[data-compact] .as-icon {transform:translate(-21px,-27px) scale(.81)}
+#adaptive-system[data-compact] .record .as-name {font-size:29px;letter-spacing:-.85px}
+#adaptive-system[data-compact] .record tspan {font-size:23px;letter-spacing:-.4px}
+#adaptive-system[data-compact] .record .as-note {
+  font-size:23px;letter-spacing:-.6px;fill:#234f45;transform:translateY(3px);
+}
+#adaptive-system[data-compact] .record .as-frame {transform:scaleY(1.06)}
+#adaptive-system[data-compact] #fact-Irrigation {font-size:21px}
+#adaptive-system[data-compact] :is(#rec-Water,#rec-Crop) .as-frame {transform:scale(1.24,1.04)}
+#adaptive-system[data-compact] #rec-Water {transform:translate(164px,312px)}
+#adaptive-system[data-compact] #rec-Crop {transform:translate(612px,312px)}
+#adaptive-system[data-compact] :is(#rec-Water,#rec-Crop) .preserved-check {transform:translateX(19px)}
+#adaptive-system[data-compact] :is(#rec-Water,#rec-Crop,#rec-Decision) .as-name {font-size:31px}
+#adaptive-system[data-compact] #rec-Decision .as-note {font-size:22px}
+#adaptive-system[data-compact] #as-meta .as-name {font-size:28px}
+#adaptive-system[data-compact] #as-policy {font-size:23px;letter-spacing:-.5px}
+#adaptive-system[data-compact] #as-model .as-name {font-size:26px}
+#adaptive-system[data-compact] #as-model .as-note {font-size:22px}
+#adaptive-system[data-compact] #as-architecture>.as-note {font-size:21px;letter-spacing:-.4px}
+#adaptive-system[data-compact] .as-data {font-size:24px;letter-spacing:-.6px}
+#adaptive-system[data-compact] #action-Crop {transform:translate(-2px,-11px)}
+#adaptive-system[data-compact] #as-competitive text {font-size:23px;letter-spacing:-.6px}
+#adaptive-system[data-compact] #as-competitive #as-count {font-weight:600}
+#adaptive-system[data-compact] #as-world .as-title {font-size:33px}
+#adaptive-system[data-compact] #as-world text:not(.as-title) {font-size:24px;letter-spacing:-.45px}
+#adaptive-system[data-compact] #as-tests>text:not(.as-test-title) {font-size:24px}
+#adaptive-system[data-compact] .as-test-name {font-size:29px}
+#adaptive-system[data-compact] .as-test-body {font-size:24.5px;letter-spacing:-.55px}
+#adaptive-system[data-compact] .as-result {font-size:27px}
+#adaptive-system[data-compact] .as-outcome {transform:translate(371px,0)}

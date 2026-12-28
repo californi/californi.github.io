@@ -8,6 +8,7 @@
   const viewport = one('#diagram-viewport');
   const zoom = one('#zoom-architecture');
   const small = matchMedia('screen and (max-width: 1030px)');
+  const phone = matchMedia('screen and (max-width: 565px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const viewBox = diagram.getAttribute('viewBox');
   const seek = one('#news-seek'), play = one('#news-play');
@@ -46,7 +47,6 @@
     setZoom(false);
     if (state) { prepareFlow(); draw(progress()); }
   }
-  layout();
   small.addEventListener('change', layout);
   zoom.hidden = false;
   zoom.addEventListener('click', () => {
@@ -62,6 +62,42 @@
   const sourcePicker = byId('changed-source');
   const challenge = byId('graph-problem');
   const challengeButton = byId('open-problem');
+  const scenarioPicker = byId('phone-scenario');
+  for (const button of buttons) {
+    scenarioPicker.add(new Option(button.textContent.replace(/ update$/, ''), button.dataset.scenario));
+  }
+  scenarioPicker.addEventListener('change', () => selectScenario(scenarioPicker.selectedIndex));
+  const shortOptions = all('option[data-short]', sourcePicker).map(full => ({
+    full, brief: new Option(full.dataset.short, full.value)
+  }));
+  function phoneLayout() {
+    const narrow = phone.matches;
+    byId('news-scenarios').hidden = narrow;
+    byId('scenario-picker').hidden = !narrow;
+    // Switch the actual option so the native menu recalculates its width after rotation.
+    const source = sourcePicker.value;
+    for (const {full, brief} of shortOptions) {
+      if (narrow) full.replaceWith(brief);
+      else brief.replaceWith(full);
+    }
+    sourcePicker.value = source;
+    // Put the version next to the icon to leave a full line for each service name.
+    for (const name of sources) {
+      const version = byId('v-' + name);
+      if (narrow) {
+        version.setAttribute('x', '22');
+        version.setAttribute('y', '-19');
+      } else {
+        version.removeAttribute('x');
+        version.removeAttribute('y');
+      }
+    }
+    labelActions();
+    if (runs.length) {
+      illustrationFrame = null;
+      drawComparison(progress());
+    }
+  }
   const orderText = list => list.join(' → ');
   const title = s => s.global ? 'Global' : 'Selective';
   const pair = records => `Water v${records.Decision.refs.Water} + Crop v${records.Decision.refs.Crop}`;
@@ -101,16 +137,19 @@
         'Response · OK',s.checks.every(Boolean) ? 'All three checks pass' : 'One check fails']
     ];
   }
-  function labelComparison() {
-    compareButton.textContent = repairing ? 'Replay correction' :
-      !comparison.hidden ? 'Replay three solutions' : 'Compare three solutions';
+  function labelActions() {
+    const noun = phone.matches ? 'orders' : 'three solutions';
+    compareButton.textContent = repairing ? (phone.matches ? 'Replay swap' : 'Replay correction') :
+      (comparison.hidden ? 'Compare ' : 'Replay ') + noun;
+    challengeButton.textContent = !challenge.hidden ? 'Back to simulation' :
+      phone.matches ? 'Try the challenge' : 'Try the programming challenge';
   }
   function prepareComparison(s) {
     const comparing = stage === 3 && s.global;
     detail.hidden = comparing;
     comparison.hidden = !comparing;
     comparison.parentElement.classList.toggle('comparing',comparing);
-    labelComparison();
+    labelActions();
     comparison.replaceChildren();
     runs = [];
     if (!comparing) return;
@@ -162,7 +201,7 @@
     if (moving) {
       // Align the outside edges even though “Crop” and “Decision” have different widths.
       const x = t*t*(3-2*t);
-      const lift = Math.sin(Math.PI*t)*left.offsetHeight*.57;
+      const lift = Math.sin(Math.PI*t)*left.offsetHeight*(phone.matches ? .76 : .57);
       const gap = right.offsetLeft-left.offsetLeft;
       const distance = gap+right.offsetWidth-left.offsetWidth;
       left.style.transform = `translate(${distance*x}px,${lift}px)`;
@@ -238,9 +277,10 @@
     trace.classList.toggle('order-error',Boolean(error) && !swapping);
     trace.classList.toggle('order-fixed',retry && accepted);
     const [heading,rule] = narrate(state)[stage];
-    let text = rule;
+    let text = phone.matches ? 'Water and Crop can run in either order before Decision.' : rule;
     if (swapping) {
       byId('fact-Decision').textContent = 'Step 3 → 4';
+      if (phone.matches) text = 'Move Crop to step 3 so Decision can read its update.';
     } else if (error) {
       const {index,record,requires} = error;
       const from = state.before[requires].version, to = state.after[requires].version;
@@ -248,13 +288,19 @@
       const point = path.getPointAtLength(path.getTotalLength()/2);
       el('stop-mark').setAttribute('transform',`translate(${point.x} ${point.y})`);
       byId('fact-Decision').textContent = `Needs ${requires} v${to}`;
-      text = `${active.letter} fails at step ${index+1}. ${record} needs ${requires} v${to}, but only v${from} is ready. Move ${requires} before ${record}.`;
+      text = phone.matches ?
+        `${active.letter} fails at step ${index+1}. ${record} needs ${requires} v${to}, but only v${from} is ready.` :
+        `${active.letter} fails at step ${index+1}. ${record} needs ${requires} v${to}, but only v${from} is ready. Move ${requires} before ${record}.`;
     } else {
       byId('fact-Decision').textContent = pair(completed.includes('Decision') ? state.after : state.before);
       if (retry) {
-        text = accepted ?
-          'The oracle accepts C. It now matches A, with both Water and Crop ready before Decision.' :
-          'The same oracle checks C again. Crop now runs third and Decision runs last.';
+        if (phone.matches) {
+          text = accepted ? 'C now matches A. The same oracle accepts it.' :
+            'The oracle checks C again, with Decision last.';
+        } else {
+          text = accepted ? 'The oracle accepts C. It now matches A, with both Water and Crop ready before Decision.' :
+            'The same oracle checks C again. Crop now runs third and Decision runs last.';
+        }
       }
     }
     trace.textContent = text;
@@ -497,6 +543,7 @@
   }
   function selectScenario(index, start = 0) {
     current = index;
+    scenarioPicker.selectedIndex = current;
     buttons.forEach((button,i) => press(button,i === current));
     state = simulate(sourcePicker.value,buttons[current].dataset.scenario);
     timeline = state.global ? globalSteps : standardSteps;
@@ -598,7 +645,6 @@
     compareButton.hidden = open;
     one('.flow-console').hidden = open;
     challengeButton.setAttribute('aria-expanded',String(open));
-    challengeButton.textContent = open ? 'Back to simulation' : 'Try the programming challenge';
     diagram.classList.toggle('solving',open);
     show('try',open ? 'Check order' : 'Try it →');
     el('competitive').setAttribute('aria-label', open ? 'Check order in diagram' : 'Try competitive programming');
@@ -654,7 +700,10 @@
   }
   steps.forEach((at,i)=>el('badge-'+(i+1)).addEventListener('click',()=>inspect(at)));
   for (const b of all('#research-map [data-inspect]')) b.addEventListener('click',()=>inspect(Number(b.dataset.inspect)));
-  for (const id of ['news-scenarios','coffee-options']) byId(id).hidden=false;
+  layout();
+  phoneLayout();
+  phone.addEventListener('change',phoneLayout);
+  byId('coffee-options').hidden=false;
   one('.flow-console').hidden=false;
   buttons.forEach((button,i)=>button.addEventListener('click',()=>{
     selectScenario(i);

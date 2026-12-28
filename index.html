@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="assets/graph.css?v=15">
   <script defer src="assets/graph.js?v=12"></script>
   <script defer src="assets/site.js?v=24"></script>
+  <link rel="stylesheet" href="assets/coffee-mobile.css?v=1" media="screen and (max-width: 565px)">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -39,7 +40,7 @@
   }
   </script>
   <script defer src="assets/coffee-graph.js?v=5"></script>
-  <script defer src="assets/adaptation.js?v=11"></script>
+  <script defer src="assets/adaptation.js?v=12"></script>
 </head>
 <body id="top" class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -386,10 +387,13 @@
         </div>
       </div>
       <div id="coffee-options" hidden>
+        <label id="scenario-picker" hidden>Update scenario
+          <select id="phone-scenario"></select>
+        </label>
         <label>New observation
           <select id="changed-source">
             <option value="Climate">Climate · 38 °C</option>
-            <option value="Irrigation">Irrigation · 26% moisture</option>
+            <option value="Irrigation" data-short="Irrigation · 26%">Irrigation · 26% moisture</option>
             <option value="Vision">Vision · Leaf spots</option>
             <option value="Disease">Disease · Risk flag</option>
           </select>

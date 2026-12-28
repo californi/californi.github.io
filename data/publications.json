@@ -442,11 +442,21 @@
       "Silva, C. R. Q."
     ],
     "title": "Capítulo 3: Identificação de Estudos",
-    "venue": "Revisão sistemática da literatura em Engenharia de Software: teoria e prática",
+    "venue": "Revisão Sistemática da Literatura em Engenharia de Software: Teoria e Prática",
+    "editors": [
+      "Felizardo, Kátia Romero",
+      "Nakagawa, Elisa Yumi",
+      "Fabbri, Sandra Camargo Pinto Ferraz",
+      "Ferrari, Fabiano Cutigi"
+    ],
+    "isbn": "978-85-352-8597-0",
+    "address": "Rio de Janeiro",
+    "book_url": "https://shop.elsevier.com/books/revisao-sistematica-da-literatura-em-engenharia-de-software/nakagawa/978-85-352-8597-0",
+    "summary": "We show how to turn a research question into a search strategy, run a pilot search, and follow citations to find primary studies for a systematic review.",
     "topics": [
       "methods"
     ],
-    "pages": "27--44",
+    "pages": "31--50",
     "lang": "pt-BR",
     "chapter": "3",
     "publisher": "Elsevier",

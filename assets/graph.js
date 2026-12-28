@@ -3,7 +3,10 @@
 // Use the SVG's coordinate system for the simulation, including the HTML buttons.
 // The server-rendered layout is both the starting equilibrium and the reset point.
 function enableGraphDrag(map, reset) {
-  const {width: W, height: H} = map.querySelector('svg').viewBox.baseVal;
+  const svg = map.querySelector('svg');
+  const {width: W, height: originalH} = svg.viewBox.baseVal;
+  const compact = matchMedia('screen and (max-width: 640px)');
+  let H = originalH, portrait = false;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const hubs = new Map(), papers = new Map();
   // Original positions, solved targets, displayed layout and idle offsets stay separate.
@@ -33,12 +36,32 @@ function enableGraphDrag(map, reset) {
     return {el, a,b,d,handles, length:distance(a,b), strength:cross ? .018 : ref ? .22 : .055};
   });
 
+  // Portrait starting positions on a 300 × 414 grid. Membership still comes
+  // from the primary edges, so each publication has one button in both views.
+  const seeds = {
+    testing:      [[150,207],[213,187],[164,144],[119,155],[86,213],[106,258],[151,275],[193,260]],
+    architecture: [[150,65],[109,75],[134,111],[190,78]],
+    adaptive:     [[62,105],[20,105],[22,158],[21,222],[60,259],[69,171],[92,120]],
+    ai:           [[239,104],[201,134],[247,161],[281,122],[280,199],[233,230]],
+    methods:      [[73,336],[33,294],[30,343],[82,290],[126,325]],
+    quality:      [[227,336],[193,311],[264,276],[269,331]]
+  };
+  const origins = new Map();
+  for (const [key, hub] of hubs) {
+    const [site,...slots] = seeds[key];
+    origins.set(hub,site);
+    const group = [...papers.values()].filter(p => p.parent === hub);
+    group.forEach((p,i) => origins.set(p, slots[i] || [p.ox*300/W, p.oy*414/originalH]));
+  }
+
   let held, drag, frame = 0, dirty = false, last = 0, blockClick = false;
   const mobility = p => p === center || p === held ? 0 : p.label ? .45 : 1;
   function measure() {
     const scale = W/map.getBoundingClientRect().width;
     for (const p of points) {
       p.r = Math.max(p.el.offsetWidth*scale/2, p.label ? 25 : 19);
+      // Reserve the full finger target plus the maximum displacement from drift.
+      if (portrait) p.r = p.el.offsetWidth*scale/2 + (p.label ? 6 : 9);
       if (p === center) p.r += 6;
       else if (p.label) {
         p.w = p.label.offsetWidth*scale/2 + 4;
@@ -90,10 +113,11 @@ function enableGraphDrag(map, reset) {
         fixed.every(q => {
           const dx = Math.max(0,Math.abs(x-q.x)-p.w);
           const dy = Math.max(0,Math.abs(y-q.y)-p.h);
-          return dx*dx+dy*dy >= (q === center ? q.r : q.label ? 20 : 16)**2;
+          return dx*dx+dy*dy >= (portrait || q === center ? q.r : q.label ? 20 : 16)**2;
         });
-      const gap = (p.h+24)*Math.sign(p.lift);
-      const sites = [[0,p.lift],[0,gap],[0,-gap],[p.w+24,0],[-p.w-24,0]];
+      const gap = (p.h+(portrait ? p.r+3 : 24))*Math.sign(p.lift);
+      const side = p.w + (portrait ? p.r+3 : 24);
+      const sites = [[0,portrait ? gap : p.lift],[0,gap],[0,-gap],[side,0],[-side,0]];
       for (const dx of [-p.w*.65,p.w*.65,-p.w,p.w]) {
         sites.push([dx,gap],[dx,-gap]);
       }
@@ -106,13 +130,18 @@ function enableGraphDrag(map, reset) {
 
   function clearOverlaps() {
     const fixed = [...hubs.values()];
-    if (!held.label) fixed.push(held);
+    if (held && !held.label) fixed.push(held);
     placeLabels(fixed);
     for (const p of papers.values()) {
       if (p === held) continue;
       const clear = (x,y) => x>=p.r && y>=p.r && x<=W-p.r && y<=H-p.r &&
-        topics.every(q => Math.abs(x-q.lx)>=q.w+13 || Math.abs(y-q.ly)>=q.h+13) &&
-        fixed.every(q => (x-q.x)**2+(y-q.y)**2 >= ((q === center ? q.r : q.label ? 21 : 15)+15)**2);
+        topics.every(q => {
+          const dx = Math.max(0, Math.abs(x-q.lx)-q.w);
+          const dy = Math.max(0, Math.abs(y-q.ly)-q.h);
+          return portrait ? dx*dx+dy*dy >= p.r*p.r : dx>=13 || dy>=13;
+        }) &&
+        fixed.every(q => (x-q.x)**2+(y-q.y)**2 >=
+          (portrait ? q.r+p.r : (q === center ? q.r : q.label ? 21 : 15)+15)**2);
       if (!clear(p.x,p.y)) [p.x,p.y] = nearest(p,clear);
       fixed.push(p);
     }
@@ -127,7 +156,7 @@ function enableGraphDrag(map, reset) {
       p.x += k*(p.startX+a.x-a.startX-p.x);
       p.y += k*(p.startY+a.y-a.startY-p.y);
     }
-    for (const e of edges) constrain(e.a,e.b,distance(e.a,e.b),e.length,e.strength);
+    for (const e of edges) constrain(e.a,e.b,distance(e.a,e.b),portrait ? e.portraitLength : e.length,e.strength);
     for (let pass=0;pass<3;pass++) {
       for (let i=0;i<movable.length;i++) {
         const a = movable[i];
@@ -200,6 +229,13 @@ function enableGraphDrag(map, reset) {
   }
   function drawEdges() {
     for (const {el,a,b,handles} of edges) {
+      if (portrait) {
+        const x=a.sx+a.fx, y=a.sy+a.fy, u=b.sx+b.fx, v=b.sy+b.fy;
+        const command = handles.length === 2 ? 'L' :
+          'Q'+((x+u)/2-(v-y)*.14).toFixed(2)+' '+((y+v)/2+(u-x)*.14).toFixed(2)+' ';
+        el.setAttribute('d','M'+x.toFixed(2)+' '+y.toFixed(2)+' '+command+u.toFixed(2)+' '+v.toFixed(2));
+        continue;
+      }
       el.setAttribute('d',handles.map((h,i) => {
         const t = i/(handles.length-1);
         const x = h.x+(1-t)*(a.sx+a.fx-a.ox)+t*(b.sx+b.fx-b.ox);
@@ -249,10 +285,33 @@ function enableGraphDrag(map, reset) {
       idleFrame = 0;
     }
   }
+  const plot = map.closest('.plot');
+  const dialog = document.querySelector('#map-dialog');
+  const expand = document.querySelector('#expand-map');
+  // A deliberate tap should also reveal the selected title on a short screen.
+  // Clicks from dragging are suppressed by the map's capturing listener below.
+  map.addEventListener('click', e => {
+    if (!compact.matches || !e.target.closest('.paper-node:enabled') ||
+        e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    const title = plot.querySelector('#paper-info .paper-title');
+    if (title && title.getBoundingClientRect().bottom > window.innerHeight)
+      title.scrollIntoView({block:'nearest',behavior:reduce.matches ? 'instant' : 'smooth'});
+  });
+  function controls() {
+    const action = paused ? 'Resume' : 'Pause';
+    motion.textContent = compact.matches ? action : action+' motion';
+    motion.setAttribute('aria-label',action+' motion');
+    motion.classList.toggle('paused',paused);
+    reset.textContent = compact.matches ? 'Reset' : 'Reset layout';
+    reset.setAttribute('aria-label','Reset layout');
+    expand.hidden = !compact.matches || dialog.open || !dialog.showModal;
+    plot.querySelector('.map-tip').hidden = !compact.matches;
+  }
   motion.hidden = false;
+  controls();
   motion.addEventListener('click', () => {
     paused = !paused;
-    motion.textContent = paused ? 'Resume motion' : 'Pause motion';
+    controls();
     syncMotion();
   });
   document.addEventListener('visibilitychange',syncMotion);
@@ -336,6 +395,61 @@ function enableGraphDrag(map, reset) {
   map.addEventListener('pointermove',move);
   for (const type of ['pointerup','pointercancel','lostpointercapture']) map.addEventListener(type,end);
   window.addEventListener('blur',end);
+  let previousSize = '';
+  function resizeGraph(force = false) {
+    const bounds = map.getBoundingClientRect();
+    if (!bounds.width || !bounds.height || drag) return;
+    const size = [bounds.width,bounds.height,compact.matches].join('/');
+    if (!force && previousSize === size) return;
+    previousSize = size;
+    const oldHeight = H, wasPortrait = portrait;
+    portrait = compact.matches;
+    H = portrait ? W*bounds.height/bounds.width : originalH;
+    svg.setAttribute('viewBox', '0 0 '+W+' '+H);
+    if (!portrait && !wasPortrait) {
+      if (!reset.disabled) {measure(); contain(held); settle();}
+      return;
+    }
+    cancelAnimationFrame(frame);
+    frame = 0;
+    map.classList.remove('moving');
+    const retain = wasPortrait && portrait && !reset.disabled;
+    if (!retain) {
+      reset.disabled = true;
+      held = null;
+    }
+    for (const p of points) {
+      const [x,y] = origins.get(p);
+      p.x = portrait ? x*W/300 : p.ox;
+      p.y = portrait ? y*H/414 : p.oy;
+      if (!retain) {
+        p.el.style.cssText = p.initial;
+        if (p.label) p.label.style.removeProperty('translate');
+        p.fx = p.fy = 0;
+      }
+    }
+    for (const e of edges) e.portraitLength = distance(e.a,e.b);
+    if (portrait) {
+      center.el.style.top = '50%';
+      measure();
+      if (retain) {
+        for (const p of movable) {
+          p.x = p.sx;
+          p.y = p.sy*H/oldHeight;
+          contain(p);
+        }
+        for (const p of points) {p.startX = p.x; p.startY = p.y;}
+        solve();
+      } else {
+        clearOverlaps();
+      }
+    }
+    for (const p of points) {p.sx = p.x; p.sy = p.y;}
+    if (portrait) draw();
+    else for (const e of edges) e.el.setAttribute('d',e.d);
+    dirty = false;
+    syncMotion();
+  }
   reset.addEventListener('click', () => {
     cancelAnimationFrame(frame);
     frame = 0;
@@ -351,13 +465,47 @@ function enableGraphDrag(map, reset) {
     }
     for (const e of edges) e.el.setAttribute('d',e.d);
     reset.disabled = true;
-    syncMotion();
+    if (portrait) resizeGraph(true);
+    else syncMotion();
   });
-  if ('ResizeObserver' in window) new ResizeObserver(() => {
-    if (!reset.disabled && map.clientWidth && !drag) {
-      measure();
-      contain(held);
-      settle();
+
+  // Move the original figure into the top layer. Selection, filters, playback
+  // and the user's node positions belong to that figure in both presentations.
+  let inlineTop;
+  function closeMap() {
+    if (!dialog.open) return;
+    dialog.close();
+    dialog.before(plot);
+    controls();
+    resizeGraph(true);
+    if (!expand.hidden) {
+      expand.focus({preventScroll:true});
+      // Moving the figure and filtering the list can both change scroll anchoring.
+      const delta = map.getBoundingClientRect().top - inlineTop;
+      window.scrollBy({top:delta,behavior:'instant'});
     }
-  }).observe(map);
+  }
+  expand.addEventListener('click', () => {
+    inlineTop = map.getBoundingClientRect().top;
+    dialog.append(plot);
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    controls();
+    resizeGraph(true);
+  });
+  dialog.querySelector('#close-map').addEventListener('click',closeMap);
+  dialog.addEventListener('cancel', e => {e.preventDefault(); closeMap();});
+  dialog.addEventListener('click',e => {
+    const link = e.target.closest('a');
+    if (link && link.hash && link.pathname === location.pathname) closeMap();
+  });
+  compact.addEventListener('change', () => {
+    if (!compact.matches) closeMap();
+    controls();
+    resizeGraph();
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(() => resizeGraph()).observe(map);
+  else window.addEventListener('resize', () => resizeGraph());
+  document.fonts?.ready.then(() => {if (compact.matches) resizeGraph(true);});
+  resizeGraph();
 }

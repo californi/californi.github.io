@@ -34,6 +34,10 @@ summary:hover {text-decoration:underline}
 #catalog li[hidden]+li {margin-top:0}
 #catalog li:not([hidden])~li:not([hidden]) {margin-top:24px}
 .translation {font-size:15px;color:var(--muted);font-style:italic;margin-top:3px}
+.chapter-book {display:block;margin-top:4px;font:500 16px/1.42 "DM Sans",sans-serif;letter-spacing:normal}
+.chapter-book a {text-decoration-thickness:1px;text-underline-offset:3px}
+.chapter-note {font-size:15.5px;line-height:1.5;margin:9px 0;max-width:75ch}
+#paper-info .chapter-book,#paper-info .chapter-note {font-size:15px}
 span.paper-title:hover {text-decoration:none}
 #catalog .year:not([hidden]) {border-top:none}
 #catalog .year:not([hidden])~.year:not([hidden]) {border-top:1px solid var(--line)}

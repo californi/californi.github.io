@@ -1,6 +1,6 @@
 """Rebuild GitHub Pages from the English profile and curated academic records."""
 from pathlib import Path
-from graph import network
+from graph import network, publication_label
 from html import escape as esc
 from collections import Counter
 from itertools import groupby
@@ -36,7 +36,12 @@ def bib(p):
     kind=bibtypes[p['kind']]
     fields={'author':' and '.join(p['authors']),'title':'{'+p['title']+'}','year':p['year'],
             'journal' if kind=='article' else 'booktitle':p.get('bibvenue',p['venue'])}
-    for k in ('publisher','edition','volume','number','articleno','numpages','chapter','pages','doi','url'):
+    if p['kind']=='chapter':
+        # Citations already have a chapter field. Keep the Lattes label on screen.
+        fields['title']='{'+p['title'].removeprefix('Capítulo '+p['chapter']+': ')+'}'
+        fields['editor']=' and '.join(p['editors'])
+        fields['url']=p['book_url']
+    for k in ('publisher','address','edition','volume','number','articleno','numpages','chapter','pages','isbn','doi','url'):
         if k in p: fields[k]=p[k]
     if p['kind']=='abstract': fields['note']='Conference abstract'
     if p.get('lang')=='pt-BR': fields['language']='Portuguese'
@@ -47,20 +52,25 @@ def name(s):
     family,given=s.split(', ')
     if family=='Siqueira': return '<strong>Bento R. Siqueira</strong>'
     return esc(' '.join(w[0]+'.' if not w.islower() else w for w in given.split())+' '+family)
-def names(p):
-    a=[name(s) for s in p['authors']]
+def names(p,field='authors'):
+    a=[name(s) for s in p[field]]
     counts=Counter(a)
     for i,value in enumerate(a):
         if counts[value]>1:
-            family,given=p['authors'][i].split(', ')
+            family,given=p[field][i].split(', ')
             a[i]=esc(given+' '+family)
     if len(a)==1: return a[0]
     return ', '.join(a[:-1])+(', ' if len(a)>2 else ' ')+'and '+a[-1]
+def book(p):
+    return f'In <cite lang="pt-BR"><a href="{esc(p["book_url"])}">{esc(p["venue"])}</a></cite>'
+
 def venue(p):
     v='<cite>'+esc(p['venue'])+'</cite>'
     if p['kind']=='journal':
         return v+f', {p["volume"]}({p["number"]}), '+('Article '+p['articleno'] if 'articleno' in p else p['pages'])
-    if p['kind']=='chapter': v+=', '+esc(p['publisher'])
+    if p['kind']=='chapter':
+        v=f'{esc(p["address"])}, {esc(p["publisher"])}, {p["year"]}'
+        if p['edition']=='1': v+=' · 1st ed.'
     if p['kind']=='abstract': v+=' · Abstract'
     if p['kind']=='magazine': v+=' · Magazine article'
     if p.get('pages'): v+=' · pp. '+p['pages'].replace('--','–')
@@ -69,6 +79,18 @@ def pub(p,home=False):
     key=p['id']
     title=esc(p['title'])
     lang=' lang="pt-BR"' if p.get('lang') else ''
+    search_names=esc(' '.join(p['authors']).replace(',',''))
+    attrs='' if home else f' id="{key}" data-authors="{search_names}" data-kind="{p["kind"]}" data-topics="{" ".join(p["topics"])}" tabindex="-1"'
+    if p['kind']=='chapter':
+        # The compact reader on the home page only shows the title.
+        head=(f'<span class="paper-title"><span{lang}>{title}</span> '
+              f'<span class="chapter-book">{book(p)}</span></span>')
+        return f'''        <li{attrs}>
+          {head}
+          <p class="authors">{names(p)}</p>
+          <p class="chapter-note"><em>{esc(p["translation"])}</em> · {esc(p["summary"])}</p>
+          <p class="venue">Edited by {names(p,'editors')}.<br>{venue(p)} · ISBN {esc(p['isbn'])}</p>
+        </li>'''
     url=p.get('url') if not p.get('program') else None
     head=(f'<a class="paper-title" href="{esc(url)}"{lang}>{title}</a>' if url else
           f'<span class="paper-title"{lang}>{title}</span>')
@@ -78,8 +100,6 @@ def pub(p,home=False):
         if k in p:
             u=p['url'] if k=='program' else p[k]
             links.append(f'<a href="{esc(u)}" aria-label="{label} for {title}">{label}</a>')
-    search_names=esc(' '.join(p['authors']).replace(',',''))
-    attrs='' if home else f' id="{key}" data-authors="{search_names}" data-kind="{p["kind"]}" data-topics="{" ".join(p["topics"])}" tabindex="-1"'
     return f'''        <li{attrs}>
           {head}{alt}
           <p class="authors">{names(p)}</p>
@@ -107,7 +127,7 @@ def topic_plot(home=False):
             dots=[]
             for p in pubs:
                 if y==p['year'] and key in p['topics']:
-                    label=esc(f'{topic} · {y} · {p["title"]}')
+                    label=esc(f'{topic} · {publication_label(p)}')
                     dots.append(f'<a href="#{p["id"]}" class="mark series-{i}" aria-label="{label}" title="{label}"></a>')
             cells.append(f'<span class="dotgroup" data-year="{y}">' + ''.join(dots) + '</span>')
         cells.append('</span>')
@@ -147,9 +167,17 @@ def topic_plot(home=False):
         <span class="map-controls">
           <button type="button" id="toggle-motion" hidden>Pause motion</button>
           <button type="button" id="reset-layout" disabled>Reset layout</button>
+          <button type="button" id="expand-map" aria-haspopup="dialog" hidden>Full screen</button>
         </span>
+        <span class="map-tip" hidden>Tap a topic to filter or a dot to read. Drag to move.</span>
       </figcaption>
     </figure>
+    <dialog id="map-dialog" aria-labelledby="map-dialog-title">
+      <div class="map-heading">
+        <h2 id="map-dialog-title">Publication map</h2>
+        <button type="button" id="close-map" autofocus>Close</button>
+      </div>
+    </dialog>
     </div>'''
 def options(items):
     return ''.join(f'<option value="{k}">{esc(v)}</option>' for k,v in items.items())
@@ -167,11 +195,12 @@ def head_assets(graph=False,cv=False):
           '<link rel="icon" type="image/svg+xml" href="assets/mark.svg">',
           '<link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>',
           '<link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>']
-    revisions = {'explore': 33, 'academic': 17}
+    revisions = {'explore': 33, 'academic': 18 if graph else 17}
     tags += [f'<link rel="stylesheet" href="assets/{style}.css?v={revisions.get(style, 15)}">' for style in styles]
     if graph:
-        tags.append('<script defer src="assets/graph.js?v=12"></script>')
-    tags.append('<script defer src="assets/site.js?v=24"></script>')
+        tags.append('<link rel="stylesheet" href="assets/graph-mobile.css?v=1" media="screen and (max-width: 640px)">')
+        tags.append('<script defer src="assets/graph.js?v=13"></script>')
+    tags.append(f'<script defer src="assets/site.js?v={25 if graph else 24}"></script>')
     return '\n  '.join(tags)
 
 def header(path):
@@ -284,7 +313,15 @@ save('index.html',render('index.html',{'head_assets':head_assets(graph=True),'he
     'adaptation':(root/'assets/adaptive-system.svg').read_text(encoding='utf-8').strip(),
     'graph':topic_plot(True),'records':records,'latest':years(latest, True),'latest_year':latest_year,
     'selected':years([p for p in pubs if p.get('featured')],True),'current':projectlist,'total':len(pubs),'projects':len(projects)}))
-cvbib='\n'.join(f'      <dt>{p["year"]}</dt><dd><a href="publications.html#{p["id"]}"'+(' lang="pt-BR"' if p.get('lang') else '')+'>'+esc(p['title'])+'</a> · '+venue(p)+'</dd>' for p in pubs)
+def cv_publication(p):
+    lang=' lang="pt-BR"' if p.get('lang') else ''
+    title=f'<a href="publications.html#{p["id"]}"{lang}>{esc(p["title"])}</a>'
+    if p['kind']=='chapter':
+        return (f'      <dt>{p["year"]}</dt><dd id="cv-{p["id"]}">{title} '
+                f'({esc(p["translation"])}). {book(p)}. {venue(p)}.</dd>')
+    return f'      <dt>{p["year"]}</dt><dd>{title} · {venue(p)}</dd>'
+
+cvbib='\n'.join(map(cv_publication,pubs))
 cvprojects='\n'.join(f'      <dt>{p["period"]}</dt><dd><a href="projects.html#{p["id"]}">{esc(p["title"])}</a> · {esc(p["role"])}</dd>' for p in projects)
 cv=render('cv.html',{'cvbib':cvbib,'cvprojects':cvprojects,'total':len(pubs),'projects':len(projects)})
 save('cv.html',page('Curriculum vitae','Bento Rafael Siqueira’s academic and professional record, teaching, supervision, projects, software and publications.','cv.html',cv,cv=True))

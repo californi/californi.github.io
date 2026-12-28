@@ -1,0 +1,140 @@
+/* The same map, reader and controls are used on both pages and in the dialog. */
+#explore[data-view=clusters] .plot .atlas {
+  width:calc(100% + 5vw);
+  max-width:460px;
+  justify-self:center;
+  margin-inline:-2.5vw;
+}
+#explore .network {
+  --map-height:clamp(404px,112vw,510px);
+  height:var(--map-height);
+  aspect-ratio:auto;
+  -webkit-text-size-adjust:100%;
+}
+#explore .network .paper-node {width:clamp(30px,8.9cqw,38px)}
+#explore .network .paper-node::before {width:clamp(13px,4cqw,17px);border-width:1.5px}
+#explore .network .hub {width:clamp(36px,10cqw,43px)}
+#explore .network .hub::before {width:56%;height:56%}
+#explore .network .hub.testing {width:clamp(76px,23cqw,94px);border-width:2px}
+#explore .network .hub.testing span {font-size:clamp(14px,4.3cqw,17px);line-height:1.1}
+#explore[data-view=clusters] .network .hub:not(.testing) span {
+  font-size:clamp(13px,3.9cqw,14px);
+  letter-spacing:-.015em;
+  font-weight:600;
+  line-height:1.15;
+  padding:2px;
+}
+#explore .network .spoke {stroke-width:2.6}
+#explore .network .branch:not(.dim) {stroke-width:2;opacity:.65}
+#explore .network path[data-ref].active:not(.dim) {opacity:1;stroke-width:3.3}
+#explore[data-view=clusters] .plot figcaption {
+  grid-row:2;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:start;
+  gap:4px;
+  margin:4px 0 10px;
+  font-size:13px;
+  line-height:1.35;
+  text-align:center;
+  text-wrap:balance;
+}
+.home #explore[data-view=clusters] .plot figcaption {grid-area:4/1/5/-1}
+#explore[data-view=clusters] .plot .map-controls {
+  display:flex;
+  order:-1;
+  justify-content:space-between;
+  align-items:center;
+  gap:0;
+  border-block:1px solid var(--line);
+  font-size:14px;
+}
+.map-controls button,#close-map {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:44px;
+  padding:0 3px;
+  text-decoration:none;
+  font-weight:600;
+}
+#explore #toggle-motion {min-width:0}
+.map-controls button::before,#close-map::after {
+  content:"";
+  width:16px;
+  height:16px;
+  background:currentColor;
+  mask:var(--icon) center/contain no-repeat;
+}
+#toggle-motion {--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 3h4v14H4zM12 3h4v14h-4z'/%3E%3C/svg%3E")}
+#toggle-motion.paused {--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 2v16l13-8z'/%3E%3C/svg%3E")}
+#reset-layout {--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='black' stroke-width='2' d='M2 2v6h6M2 8a8 8 0 1 1 1 6'/%3E%3C/svg%3E")}
+#expand-map {--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath stroke='black' stroke-width='2' fill='none' d='M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6'/%3E%3C/svg%3E")}
+#close-map {--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath stroke='black' stroke-width='2' d='M3 3l14 14M17 3L3 17'/%3E%3C/svg%3E")}
+#explore[data-view=clusters] #map-hint,
+#explore:not([data-view=clusters]) .map-tip {display:none}
+.home #explore[data-view=clusters]:has(.hub[aria-pressed=true]) #map-hint {display:block}
+.home #explore:has(.hub[aria-pressed=true]) .map-tip {display:none}
+
+.subpage #explore[data-view=clusters] .plot {grid-template-columns:minmax(0,1fr);gap:0;margin-top:10px}
+.subpage #explore[data-view=clusters] .reader {grid-row:3;margin-top:2px}
+#explore[data-view=clusters] .reader .pager button {min-height:38px}
+.home #explore[data-view=clusters] .pager button {min-width:32px}
+.home #explore[data-view=clusters] .reader {padding-top:2px;border-top:none}
+.home #explore[data-view=clusters] #paper-info {margin-top:2px}
+.home #explore #more-paper,.home #explore #find-paper,.home #explore #reset-topic {min-height:38px}
+@media(max-width:420px) {
+  .home #explore #reset-topic {grid-row:3;grid-column:1/-1;justify-self:start}
+}
+@media(max-width:355px) {
+  .map-controls button {font-size:13px;gap:4px;padding:0}
+  .home #explore[data-view=clusters] .reader {column-gap:5px}
+  .home #explore[data-view=clusters] .pager {gap:2px}
+}
+
+html:has(#map-dialog[open]) {overflow:hidden;overflow-anchor:none}
+#explore #paper-info .paper-title {scroll-margin-block-end:18px}
+#map-dialog[open] {
+  position:fixed;
+  inset:0;
+  width:100%;max-width:none;
+  height:100vh;height:100dvh;max-height:none;
+  margin:0;
+  padding:env(safe-area-inset-top) 0 max(16px,env(safe-area-inset-bottom));
+  overflow:auto;
+  overscroll-behavior:contain;
+  border:none;
+  background:#fff;
+  color:var(--text);
+}
+.home #map-dialog[open] {background:var(--paper)}
+#map-dialog .map-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:6;
+  background:inherit;
+  padding:3px max(15px,4vw);
+  border-bottom:1px solid var(--line);
+}
+#map-dialog .map-heading h2 {font-size:23px;margin:0;line-height:1.15;border:0}
+#map-dialog #close-map {font-size:15px}
+#explore[data-view=clusters] #map-dialog .plot {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  margin:8px auto;
+  width:min(94%,540px);
+}
+#explore[data-view=clusters] #map-dialog .atlas {width:100%;max-width:none;margin:0}
+#map-dialog .network {height:clamp(var(--map-height),63vh,654px);height:clamp(var(--map-height),63dvh,654px)}
+.subpage #map-dialog .network {height:clamp(var(--map-height),58vh,610px);height:clamp(var(--map-height),58dvh,610px)}
+#map-dialog .map-controls button {flex:1}
+#map-dialog figcaption {order:1}
+#map-dialog .reader {order:2;margin-inline:5px}
+#explore[data-view=clusters] #map-dialog .network .hub:not(.testing) span {font-size:14px}

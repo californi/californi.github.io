@@ -3,7 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import re
 import json
-from urllib.parse import urlparse
+from urllib.parse import urlparse, unquote
 from xml.etree import ElementTree
 
 root = Path(__file__).resolve().parent
@@ -48,13 +48,17 @@ for filename,page in pages.items():
     print(filename, len(page.links), 'links and references')
 for css in (root/'assets').glob('*.css'):
     for url in re.findall(r'url\(([^)]+)\)', css.read_text()):
-        path = urlparse(url.strip(' "\'')).path
+        url = url.strip(' "\'')
+        if url.startswith('data:image/svg+xml,'):
+            ElementTree.fromstring(unquote(url.split(',',1)[1]))
+            continue
+        path = urlparse(url).path
         assert (css.parent/path).is_file(), (css, path)
 for svg in [root/'templates/icons.svg', *(root/'assets').glob('*.svg')]:
     ElementTree.parse(svg)
 home = pages['index.html']
 assert 'assets/bento-siqueira.avif' in home.links and home.links.count('assets/bento-siqueira.png') == 2
-assert home.elements.count('picture') == home.elements.count('dialog') == 1
+assert home.elements.count('picture') == 1 and home.elements.count('dialog') == 2
 pubpage = pages['publications.html']
 projpage = pages['projects.html']
 cv = pages['cv.html']
@@ -65,7 +69,7 @@ assert len([r for r in records if r.get('featured')])==pages['index.html'].src.s
 assert pages['index.html'].src.split('<div id="recent"')[1].split('</section>')[0].count('class="paper-title"')==sum(p['year']==max(record['year'] for record in records) for p in records)
 assert len([p for p in projects if p['period'].endswith('present')])==pages['index.html'].src.count('<li><a href="projects.html#')
 for page in (pages['index.html'],pubpage):
-    assert {'reset-layout','toggle-motion','map-hint'}.issubset(page.ids)
+    assert {'reset-layout','toggle-motion','map-hint','expand-map','map-dialog','close-map'}.issubset(page.ids)
     assert 'id="toggle-motion" hidden>Pause motion</button>' in page.src
     assert page.src.index('assets/graph.js') < page.src.index('assets/site.js')
     assert page.src.count('class="hub testing"') == 1
@@ -80,6 +84,15 @@ for p in records:
     assert key in pubpage.ids and 'publications.html#'+key in cv.links
     assert pubpage.links.count('#'+key)==len(p['topics'])
     assert '{'+key+',\n' in bib
+    if p['kind']=='chapter':
+        entry=bib.split('@incollection{'+key+',\n',1)[1].split('\n}',1)[0]
+        assert 'editor = {'+' and '.join(p['editors'])+'}' in entry
+        for field in ('isbn','chapter','pages'):
+            assert field+' = {'+p[field]+'}' in entry
+        for page in (home,pubpage,cv):
+            assert p['book_url'] in page.links and p['venue'] in page.src
+            assert p['pages'].replace('--','–') in page.src
+        assert all(p['summary'] in page.src for page in (home,pubpage))
 for p in projects:
     assert p['id'] in projpage.ids and 'projects.html#'+p['id'] in cv.links
     assert p['original'] in projpage.src

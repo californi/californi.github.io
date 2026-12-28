@@ -3,6 +3,13 @@ from html import escape
 from math import dist
 
 W, H = 560, 436
+
+def publication_label(p):
+    label = f'{p["year"]} · {p["title"]}'
+    if p['kind'] == 'chapter':
+        label += ' · In ' + p['venue']
+    return label
+
 # x, y, label position, line breaks, ink
 HUBS = {
     'testing':      (280, 215, 215, ('Software', 'Testing'), '#07583f'),
@@ -107,10 +114,10 @@ def network(papers, topics):
                     path=f'M{u} {v} Q{(x+u)/2+dx} {(y+v)/2+dy} {x} {y}'
             (branches if main else secondary).append(
                 f'<path class="{edge}" data-hub="{topic}" data-ref="{p["id"]}" d="{path}" stroke="{HUBS[topic][-1]}"/>')
-        label=escape(f'{p["year"]} · {p["title"]}')
+        label=escape(publication_label(p))
         controls.append(f'<button class="paper-node" type="button" data-ref="{p["id"]}" '
                         f'aria-label="{label}" aria-controls="paper-info" '
                         f'style="{position(x,y)};--tone:{ink}"></button>')
-    return (f'<div class="network" role="group" aria-label="Publication map centered on Software Testing" hidden>'
+    return (f'<div class="network" id="publication-map" role="group" aria-label="Publication map centered on Software Testing" hidden>'
             f'<svg viewBox="0 0 {W} {H}" aria-hidden="true" focusable="false">'
             +'\n'.join(wires+branches+secondary)+'</svg>\n'+'\n'.join(controls)+'</div>')

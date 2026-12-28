@@ -265,12 +265,15 @@ function explore() {
     pinned = false;
     show(matches.includes(selected) ? selected : matches[0]);
   }
+  const compactMap = matchMedia('screen and (max-width: 640px)');
   for (const dot of [...dots, ...nodes]) {
     const paper = byId.get(dot.dataset.ref || dot.hash.slice(1));
     dot.removeAttribute('title');
     if (dot.hash) dot.setAttribute('role','button');
     dot.setAttribute('aria-controls','paper-info');
     dot.addEventListener('pointerenter', e => {
+      // On a narrow map, moving or resizing the graph should not select a paper.
+      if (compactMap.matches && dot.classList.contains('paper-node')) return;
       if (!map.classList.contains('moving') && !pinned && !paper.el.hidden && e.pointerType==='mouse' && selected!==paper) show(paper);
     });
     dot.addEventListener('click', e => {

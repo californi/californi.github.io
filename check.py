@@ -33,7 +33,7 @@ class Page(HTMLParser):
             self.links.extend('#'+ref for ref in attr.get(attribute, '').split())
         if tag == 'img':
             assert {'width', 'height', 'alt'} <= attr.keys(), attr
-pages = {n:Page(root/n) for n in ('index.html','cv.html','publications.html','projects.html')}
+pages = {n:Page(root/n) for n in ('index.html','cv.html','publications.html','projects.html','repositories.html')}
 for filename,page in pages.items():
     assert 'main-nav' in page.ids and page.src.count('aria-current="page"') == 1, filename
     for link in page.links:
@@ -103,6 +103,18 @@ for p in records:
 for p in projects:
     assert p['id'] in projpage.ids and 'projects.html#'+p['id'] in cv.links
     assert p['original'] in projpage.src
+repositories = json.loads((root/'data/repositories.json').read_text())
+repository_catalog = pages['repositories.html']
+assert repository_catalog.elements.count('article') == len(repositories)
+for repository in repositories:
+    rid, paper = repository['id'], repository['paper']
+    assert rid in repository_catalog.ids and 'publications.html#'+paper in repository_catalog.links
+    assert 'repositories.html#'+rid in pubpage.links
+    repo_url = 'https://github.com/californi/'+repository['repository']
+    assert repo_url in repository_catalog.links and repo_url+'/tree/'+repository['sha'] in repository_catalog.links
+    if repository.get('project'):
+        assert 'projects.html#'+repository['project'] in repository_catalog.links
+        assert 'repositories.html#'+rid in projpage.links
 ldjson=re.search(r'application/ld\+json">(.*?)</script>',pages['index.html'].src,re.S)
 assert json.loads(ldjson[1])['@type']=='Person'
 assert len(ElementTree.parse(root/'sitemap.xml').getroot())==len(pages)

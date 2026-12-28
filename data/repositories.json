@@ -1,0 +1,41 @@
+[
+  {
+    "id": "arcassist-web-bot",
+    "repository": "arcassist-web-bot",
+    "title": "ArcAssist-Web Bot",
+    "role": "Prototype",
+    "paper": "Oliveira2026Bot",
+    "project": "team-assistant",
+    "description": "A prototype for evidence-grounded architectural decision support.",
+    "sha": "354d4dc90374f10a77ba899994a2308f3d518fab"
+  },
+  {
+    "id": "webarch-eval",
+    "repository": "webarch-eval-artifact",
+    "title": "ArcAssist-Web architecture evaluation",
+    "role": "Evaluation artifact",
+    "paper": "Oliveira2026ArcAssist",
+    "project": "team-assistant",
+    "description": "Evaluation materials accompanying the WebMedia paper on a logical reference architecture for GenAI-assisted web evolution.",
+    "sha": "2278e2e0a21a9e87158fe0e43b042f8a0fc9767e"
+  },
+  {
+    "id": "sbqs-static-analysis",
+    "repository": "LLMs-StaticSoftwareAnalysis-ScopingReview-SBQS2026",
+    "title": "Static software analysis with LLMs",
+    "role": "Review artifact",
+    "paper": "Silva2026Static",
+    "description": "Search and screening records, data extraction, and synthesis materials for the SBQS scoping review.",
+    "sha": "45aafcefb5ccf51d3236ebd394979d07c0b5cf54"
+  },
+  {
+    "id": "metadata-validation",
+    "repository": "MetadataIsNotEnough",
+    "title": "Metadata Is Not Enough",
+    "role": "Replication artifact",
+    "paper": "Siqueira2026Metadata",
+    "description": "Materials for the VEM study of pre-execution issues in Mixtral-generated Kubernetes validation commands.",
+    "sha": "05a8eb30b7c7e9833ec1f35de54b9d2a2b7dd28b",
+    "publisher_link": true
+  }
+]

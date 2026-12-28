@@ -167,10 +167,11 @@ def head_assets(graph=False,cv=False):
           '<link rel="icon" type="image/svg+xml" href="assets/mark.svg">',
           '<link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>',
           '<link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>']
-    tags += [f'<link rel="stylesheet" href="assets/{style}.css?v=15">' for style in styles]
+    revisions = {'explore': 33, 'academic': 17}
+    tags += [f'<link rel="stylesheet" href="assets/{style}.css?v={revisions.get(style, 15)}">' for style in styles]
     if graph:
         tags.append('<script defer src="assets/graph.js?v=12"></script>')
-    tags.append('<script defer src="assets/site.js?v=14"></script>')
+    tags.append('<script defer src="assets/site.js?v=24"></script>')
     return '\n  '.join(tags)
 
 def header(path):
@@ -280,6 +281,7 @@ latest=sorted((p for p in pubs if p['year']==latest_year),key=lambda p:(p['venue
 records=''.join(pub(p).replace(' id="',' data-date="'+str(p['year'])+'" id="',1) for p in pubs)
 save('index.html',render('index.html',{'head_assets':head_assets(graph=True),'header':header('./'),'footer':footer(True),
     **{'icon_'+name:icon(name) for name in ('github','orcid','linkedin','cap','mail','expand','cross','arrow')},
+    'adaptation':(root/'assets/adaptive-system.svg').read_text(encoding='utf-8').strip(),
     'graph':topic_plot(True),'records':records,'latest':years(latest, True),'latest_year':latest_year,
     'selected':years([p for p in pubs if p.get('featured')],True),'current':projectlist,'total':len(pubs),'projects':len(projects)}))
 cvbib='\n'.join(f'      <dt>{p["year"]}</dt><dd><a href="publications.html#{p["id"]}"'+(' lang="pt-BR"' if p.get('lang') else '')+'>'+esc(p['title'])+'</a> · '+venue(p)+'</dd>' for p in pubs)

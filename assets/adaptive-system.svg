@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="adaptive-system" viewBox="0 0 1200 712"
+     width="1200" height="712" role="img" aria-labelledby="as-title as-description">
+  <title id="as-title">Testing a coffee grower’s assistant</title>
+  <desc id="as-description">A temperature change refreshes Climate, Water and Decision. Crop stays at version 2. The tests check required revisions, input versions, evidence and preservation.</desc>
+  <style>
+    #adaptive-system {font:18px "DM Sans",Arial,sans-serif;fill:#163e38}
+    #adaptive-system .as-title {font:600 27px "Source Serif 4",Georgia,serif;letter-spacing:-.6px}
+    #adaptive-system .as-name {font-size:21px;font-weight:650;letter-spacing:-.35px}
+    #adaptive-system .as-note {font-size:17px;fill:#365e56}
+    #adaptive-system .as-mid {text-anchor:middle}
+    #adaptive-system .as-drawing {fill:none;stroke:#125d53;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    #adaptive-system .as-return {fill:none;stroke:#226c80;stroke-width:2.5;marker-end:url(#as-up)}
+    #adaptive-system .as-control {fill:none;stroke:#096354;stroke-width:2.5;marker-end:url(#as-down)}
+    #adaptive-system .as-data {fill:#195e73;font-weight:550}
+    #adaptive-system .as-action {fill:#075c4f;font-weight:550}
+    #adaptive-system .as-anchor {fill:white;stroke:#2c796b;stroke-width:2}
+    #adaptive-system .as-probe {fill:none;stroke:#287566;stroke-width:2;stroke-dasharray:3 5}
+    #adaptive-system .as-index {font:600 16px "DM Sans",Arial,sans-serif;fill:#10584e;text-anchor:middle}
+    #adaptive-system .as-test-title {font:600 28px "Source Serif 4",Georgia,serif;letter-spacing:-.5px;fill:white}
+    #adaptive-system .as-test-name {font-size:21px;font-weight:600;fill:white}
+    #adaptive-system .as-result {font-size:17px;font-weight:650;fill:#a9f3cf}
+    #adaptive-system .as-model {fill:#305a51;font-size:17px;text-anchor:middle}
+    #adaptive-system .as-frame {fill:white;stroke:#438375;stroke-width:1.7;stroke-linejoin:round}
+    #adaptive-system .as-test-body {font-size:18px;fill:#f1faf7}
+    #adaptive-system .record .as-frame {fill:white;stroke:#719889}
+    #adaptive-system .record.changed .as-frame {fill:#d1ebd9;stroke:#197553;stroke-width:2.7}
+    #adaptive-system .record.fault .as-frame {fill:#ffead4;stroke:#b55520;stroke-width:3}
+    #adaptive-system .edge {fill:none;stroke:#608a83;stroke-width:2;marker-end:url(#as-down)}
+    #adaptive-system .coord {fill:none;stroke:#487e93;stroke-width:2;stroke-dasharray:5 4;marker-end:url(#as-up)}
+    #adaptive-system .as-test-body {font-size:18px}
+    #adaptive-system .as-name {font-weight:650}
+    #adaptive-system .record .as-note {font-size:17px}
+    #adaptive-system .bad .as-result {fill:#ffce86}
+    #adaptive-system .hot {stroke:#0b7258;stroke-width:3.5}
+    #adaptive-system .broken {stroke:#b55520;stroke-width:3.5}
+    #adaptive-system .as-icon {stroke:#155c4d;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5}
+    #adaptive-system .edge.blocked {stroke:#a13619;stroke-width:3.5;stroke-dasharray:6 4;marker-end:url(#as-stop)}
+  </style>
+  <defs>
+    <marker id="as-down" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
+      <path d="M1 1 7 4 1 7Z" fill="#096354"/>
+    </marker>
+    <marker id="as-stop" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
+      <path d="M1 1 7 4 1 7Z" fill="#ac3d20"/>
+    </marker>
+    <marker id="as-up" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
+      <path d="M1 1 7 4 1 7Z" fill="#226c80"/>
+    </marker>
+    <g id="as-pass">
+      <circle cx="0" cy="0" r="12" fill="#bbe7c8"/>
+      <path d="M-5 0 -1 4 6 -4" stroke="#0d493d" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="as-fail">
+      <circle cx="0" cy="0" r="12" fill="#ffce86"/>
+      <path d="M-4 -4 4 4M-4 4 4 -4" stroke="#6b3015" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="bean">
+      <path d="M0 0Q-21 -21 -43 -5Q-26 15 0 0Z" fill="#407656" stroke="#225e46" stroke-width="1.8"/>
+      <path d="M-34 -4Q-17 -3 0 0" stroke="#bed5a5" stroke-width="1.8" fill="none"/>
+    </g>
+    <g id="cherry">
+      <ellipse rx="7" ry="8" fill="#c25737" stroke="#89391d" stroke-width="1.3"/>
+      <path d="M-3 -4l2 -1" stroke="#ffdbad" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+    <clipPath id="field"><rect x="2" y="574" width="770" height="134" rx="12"/></clipPath>
+  </defs>
+  <g id="as-architecture">
+    <rect x="2" y="2" width="770" height="535" rx="12" fill="#f1f7f2" stroke="#9abaac" stroke-width="1.5"/>
+    <text class="as-title" x="21" y="43">Managing system</text>
+    <text class="as-note" x="21" y="69">Seven domain records</text>
+    <g id="as-meta" transform="translate(388 62)" data-stage="1">
+      <path d="M-112 -45H112L139 0 112 45H-112L-139 0Z" fill="#d5eadd" stroke="#2c796b" stroke-width="2"/>
+      <text class="as-mid as-name" y="-6">Meta-controller</text>
+      <text class="as-mid as-note" id="as-policy" y="22">Selective · 3 records</text>
+    </g>
+    <g id="as-model" data-stage="5">
+      <rect x="554" y="15" width="201" height="75" rx="10" fill="#fff" stroke="#89aa9f"/>
+      <text class="as-mid as-name" x="654" y="46">Qwen3-0.6B</text>
+      <text class="as-mid as-note" x="654" y="70">Summary only</text>
+    </g>
+    <path class="coord" id="order-Water" d="M265 88H170Q162 88 162 98V268"/>
+    <path class="coord" id="order-Crop" d="M511 89L532 108Q545 121 566 121H601Q614 121 614 135V268"/>
+    <path class="coord" id="order-Decision" d="M388 107V148"/>
+    <text class="as-data" id="action-Water" x="29" y="175">Refresh</text>
+    <text class="as-data" id="action-Crop" x="632" y="175">Keep</text>
+    <path class="edge" id="use-Water" d="M213 270L318 228"/>
+    <path class="edge" id="use-Crop" d="M563 270L458 228"/>
+    <use id="as-stop-mark" href="#as-fail" visibility="hidden" pointer-events="none" aria-hidden="true"/>
+    <path class="edge" id="use-Climate" d="M106 412L160 355"/>
+    <path class="edge" id="use-Irrigation" d="M294 412L234 355"/>
+    <path class="edge" id="use-Vision" d="M482 412L540 355"/>
+    <path class="edge" id="use-Disease" d="M670 412L615 355"/>
+    <path d="M533 131L556 110" fill="none" stroke="#f1f7f2" stroke-width="9"/>
+    <path class="coord" id="summary-call" d="M496 164L577 92"/>
+    <path class="edge" id="as-reading" d="M106 575V513"/>
+    <g data-stage="3" id="as-competitive" transform="translate(388 322)">
+      <rect x="-89" y="-55" width="178" height="114" rx="10" fill="#fbf5e4" stroke="#c8ad6d"/>
+      <text class="as-name as-mid" fill="#734820" y="-31">Competitive</text>
+      <text class="as-mid" font-weight="600" fill="#734820" y="-8">programming</text>
+      <text class="as-mid as-note" y="19" id="as-count">1 valid order</text>
+      <text class="as-mid" id="as-try" y="44" font-size="16" text-decoration="underline" fill="#07594c">Try it →</text>
+    </g>
+    <g id="rec-Climate" class="record changed" data-stage="0" transform="translate(106 462)">
+      <path class="as-frame" d="M-71 -49H71L88 0 71 49H-71L-88 0Z"/>
+      <g class="as-icon" transform="translate(0 -21) scale(.82)"><circle cx="-4" cy="1" r="9" fill="#f5d37d"/><path d="M-4 -14v-3m0 33v3M-18 1h-4M10 1h4M-14 -9l-3 -3M6 11l3 3M-14 11l-3 3M6 -9l3 -3"/></g>
+      <text class="as-name as-mid" y="12">Climate <tspan id="v-Climate" fill="#326c61" font-size="17">v2</tspan></text>
+      <text class="as-note as-mid" y="36" id="fact-Climate">38 °C</text>
+    </g>
+    <g id="rec-Irrigation" class="record" data-stage="0" transform="translate(294 462)">
+      <path class="as-frame" d="M-71 -49H71L88 0 71 49H-71L-88 0Z"/>
+      <g class="as-icon" transform="translate(0 -21) scale(.82)"><path d="M0 -17C-5 -9 -13 -2 -13 5A13 13 0 0 0 13 5C13 -2 5 -9 0 -17Z" fill="#c4e4e9"/><path d="M-7 5Q-7 10 -2 11"/></g>
+      <text class="as-name as-mid" y="12">Irrigation <tspan id="v-Irrigation" fill="#326c61" font-size="17">v1</tspan></text>
+      <text class="as-note as-mid" y="36" id="fact-Irrigation">32% moisture</text>
+    </g>
+    <g id="rec-Vision" class="record" data-stage="0" transform="translate(482 462)">
+      <path class="as-frame" d="M-71 -49H71L88 0 71 49H-71L-88 0Z"/>
+      <g class="as-icon" transform="translate(0 -21) scale(.82)"><path d="M-21 -9H-10L-6 -15H6L10 -9H21V15H-21Z" fill="#dcebe1"/><circle cy="2" r="8" fill="#fff"/><path d="M13 -4h3"/></g>
+      <text class="as-name as-mid" y="12">Vision <tspan id="v-Vision" fill="#326c61" font-size="17">v1</tspan></text>
+      <text class="as-note as-mid" y="36" id="fact-Vision">Clear leaf</text>
+    </g>
+    <g id="rec-Disease" class="record" data-stage="0" transform="translate(670 462)">
+      <path class="as-frame" d="M-71 -49H71L88 0 71 49H-71L-88 0Z"/>
+      <g class="as-icon" transform="translate(0 -21) scale(.82)"><path d="M-11 11Q-19 -12 16 -16Q20 11 -11 11Z" fill="#c4ddba"/><path d="M-17 16L7 -7"/><g fill="#ad5531" stroke="none"><circle cx="3" cy="4" r="3.2"/><circle cx="-5" cy="-4" r="2.7"/></g></g>
+      <text class="as-name as-mid" y="12">Disease <tspan id="v-Disease" fill="#326c61" font-size="17">v1</tspan></text>
+      <text class="as-note as-mid" y="36" id="fact-Disease">No flag</text>
+    </g>
+    <g id="rec-Water" class="record changed" data-stage="4" transform="translate(193 312)">
+      <path class="as-frame" d="M-84 -40H84L101 0 84 40H-84L-101 0Z"/>
+      <text class="as-name as-mid" y="-4">Water <tspan id="v-Water" fill="#326c61" font-size="17">v3</tspan></text>
+      <text class="as-note as-mid" y="20" id="fact-Water">Climate + Irrigation</text>
+    </g>
+    <g id="rec-Crop" class="record" data-stage="4" transform="translate(583 312)">
+      <path class="as-frame" d="M-84 -40H84L101 0 84 40H-84L-101 0Z"/>
+      <text class="as-name as-mid" y="-4">Crop <tspan id="v-Crop" fill="#326c61" font-size="17">v2</tspan></text>
+      <text class="as-note as-mid" y="20" id="fact-Crop">Vision + Disease</text>
+    </g>
+    <g id="rec-Decision" class="record changed" data-stage="5" transform="translate(388 190)">
+      <path class="as-frame" d="M-101 -40H101L118 0 101 40H-101L-118 0Z"/>
+      <text class="as-name as-mid" y="-4">Decision <tspan id="v-Decision" fill="#326c61" font-size="17">v3</tspan></text>
+      <text class="as-note as-mid" y="20" id="fact-Decision">Water v3 + Crop v2</text>
+    </g>
+    <g id="as-world" clip-path="url(#field)">
+      <rect x="2" y="574" width="770" height="134" fill="#fbf4df"/>
+      <circle cx="582" cy="614" r="24" fill="#eec674"/>
+      <path d="M355 708Q437 573 582 648Q686 571 780 638V721H355Z" fill="#c1d2aa"/>
+      <path d="M341 713Q505 597 667 680L780 643V722Z" fill="#7fa57b"/>
+      <path d="M375 727Q602 665 766 620L796 712Z" fill="#386e50"/>
+      <g stroke="#b4c890" stroke-width="3" fill="none">
+        <path d="M500 717Q625 673 783 629M556 717Q669 672 783 635M628 717Q682 680 783 649M704 713L790 664"/>
+      </g>
+      <g transform="translate(701 636)">
+        <path d="M-42 84Q-16 -8 44 -54" fill="none" stroke="#644a29" stroke-width="5"/>
+        <use href="#bean" transform="translate(10 -23) rotate(32) scale(1.28)"/>
+        <use href="#bean" transform="translate(-15 9) rotate(30) scale(1.5)"/>
+        <use href="#bean" transform="translate(-26 33) rotate(16) scale(1.5)"/>
+        <use href="#bean" transform="translate(5 -14) rotate(196) scale(1.26)"/>
+        <use href="#bean" transform="translate(-11 8) rotate(189) scale(1.44)"/>
+        <use href="#bean" transform="translate(-20 36) rotate(199) scale(1.32)"/>
+        <use href="#cherry" x="6" y="-26"/><use href="#cherry" x="18" y="-17"/><use href="#cherry" x="1" y="-11"/>
+        <use href="#cherry" x="-17" y="8"/><use href="#cherry" x="-2" y="13"/><use href="#cherry" x="-11" y="24"/>
+      </g>
+      <text class="as-title" x="26" y="614">Coffee farm</text>
+      <text x="26" y="645">Target system · field observations</text>
+      <text x="26" y="679" font-weight="650" id="as-event">New temperature reading · 38 °C</text>
+    </g>
+    <rect x="2" y="574" width="770" height="134" rx="12" fill="none" stroke="#c4b583" stroke-width="1.4"/>
+  </g>
+  <g id="as-taps">
+    <path class="as-probe" id="as-probe-1" d="M615 121H825"/>
+    <path d="M605 190H623" fill="none" stroke="#f1f7f2" stroke-width="10"/>
+    <path class="as-probe" id="as-probe-2" d="M506 190H777Q789 190 789 202V290Q789 302 801 302H825"/>
+    <path class="as-probe" id="as-probe-3" d="M772 496H825"/>
+    <circle class="as-anchor" cx="614" cy="121" r="5"/>
+    <circle class="as-anchor" cx="506" cy="190" r="5"/>
+    <circle class="as-anchor" id="as-keep-anchor" cx="772" cy="496" r="5"/>
+  </g>
+  <g id="as-tags" display="none">
+    <g id="as-badge-1" transform="translate(750 121)">
+      <circle r="16" fill="#e2f1e6" stroke="#0c433c" stroke-width="2"/>
+      <text class="as-index" y="6">1</text>
+    </g>
+    <g id="as-badge-2" transform="translate(750 190)">
+      <circle r="16" fill="#e2f1e6" stroke="#0c433c" stroke-width="2"/>
+      <text class="as-index" y="6">2</text>
+    </g>
+    <g id="as-badge-3" transform="translate(750 387)">
+      <circle r="16" fill="#e2f1e6" stroke="#0c433c" stroke-width="2"/>
+      <text class="as-index" y="6">3</text>
+    </g>
+  </g>
+  <g id="as-tests" transform="translate(825 2)">
+    <rect id="as-test-bg" width="373" height="706" rx="12" fill="#0c433c"/>
+    <text class="as-test-title" x="30" y="45">Software testing</text>
+    <text x="30" y="74" fill="#c8e2dc" font-size="17">Three checks on the same update</text>
+    <g id="as-test-1" data-stage="4" transform="translate(30 119)">
+      <rect class="as-test-hit" x="-12" y="-17" width="340" height="175" fill="transparent"/>
+      <circle cx="-30" r="14" fill="#e2f1e6" stroke="#0c433c" stroke-width="2"/>
+      <text class="as-index" x="-30" y="5">1</text>
+      <text class="as-test-name" y="7">Required updates</text>
+      <text class="as-test-body" y="41">Did every required record</text>
+      <text class="as-test-body" y="65">advance by one revision?</text>
+      <g class="as-outcome" transform="translate(13 103)">
+        <use href="#as-pass"/>
+        <text class="as-result" x="22" y="6">Pass</text>
+        <text class="as-test-body" id="test-1-a" x="-13" y="38">3 of 3 records refreshed.</text>
+        <text class="as-test-body" id="test-1-b" x="-13" y="62"></text>
+      </g>
+    </g>
+    <g id="as-test-2" data-stage="5" transform="translate(30 300)">
+      <rect class="as-test-hit" x="-12" y="-17" width="340" height="175" fill="transparent"/>
+      <circle cx="-30" r="14" fill="#e2f1e6" stroke="#0c433c" stroke-width="2"/>
+      <text class="as-index" x="-30" y="5">2</text>
+      <text class="as-test-name" y="7">Decision inputs</text>
+      <text class="as-test-body" y="41">Did Decision use current</text>
+      <text class="as-test-body" y="65">versions and facts?</text>
+      <g class="as-outcome" transform="translate(13 103)">
+        <use href="#as-pass"/>
+        <text class="as-result" x="22" y="6">Pass</text>
+        <text class="as-test-body" id="test-2-a" x="-13" y="38">Water v3 + Crop v2</text>
+        <text class="as-test-body" id="test-2-b" x="-13" y="62">New reading included.</text>
+      </g>
+    </g>
+    <g id="as-test-3" data-stage="6" transform="translate(30 494)">
+      <rect class="as-test-hit" x="-12" y="-17" width="340" height="175" fill="transparent"/>
+      <circle cx="-30" r="14" fill="#e2f1e6" stroke="#0c433c" stroke-width="2"/>
+      <text class="as-index" x="-30" y="5">3</text>
+      <text class="as-test-name" y="7">Preservation</text>
+      <text class="as-test-body" y="41">Did every other record</text>
+      <text class="as-test-body" y="65">stay intact?</text>
+      <g class="as-outcome" transform="translate(13 103)">
+        <use href="#as-pass"/>
+        <text class="as-result" x="22" y="6">Pass</text>
+        <text class="as-test-body" id="test-3-a" x="-13" y="38">4 of 4 records unchanged.</text>
+        <text class="as-test-body" id="test-3-b" x="-13" y="62">Crop stays at v2.</text>
+      </g>
+    </g>
+  </g>
+  <g id="as-packets" pointer-events="none" aria-hidden="true"/>
+</svg>

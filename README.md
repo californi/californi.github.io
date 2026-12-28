@@ -14,7 +14,14 @@ The English site follows the academic records reviewed on 27 December 2026. It i
 - Run `python3 build.py` and `python3 check.py` with Python 3.10 or newer. Both scripts use only the standard library. Commit the regenerated HTML, BibTeX and sitemap alongside the source changes.
 - Preview with `python3 -m http.server 8000 --bind 127.0.0.1` at [localhost](http://127.0.0.1:8000/).
 
-All references and project descriptions remain available without JavaScript. JavaScript adds a collapsible mobile menu, an image viewer, the interactive topic map, timeline, paper preview and filters, the home page selection, the short test oracle example and the CV print button.
+All references and project descriptions remain available without JavaScript. JavaScript adds a collapsible mobile menu, an image viewer, the interactive topic map, timeline, paper preview and filters, the home page selection, the coffee assistant simulation and programming challenge and the CV print button.
+
+## Coffee assistant
+The home page embeds `assets/adaptive-system.svg` during the build. The animation and challenge use `assets/adaptation.js` and `assets/coffee-graph.js`. The browser simulates updates and faults locally. The model in the diagram represents a summary step only. There are no model calls or agricultural recommendations.
+
+Step 4 of the global update shows the challenge judge checking three proposals. A and B are valid. C stops on its third write because Decision needs Crop before it can run. Step 5 swaps those last two writes and runs the same judge again. Corrected C matches A. Open [the comparison](http://127.0.0.1:8000/index.html?demo=orders#research-map) from the beginning or [the correction](http://127.0.0.1:8000/index.html?demo=repair#research-map) from the rejection. The full exchange plays automatically, including with reduced motion enabled. “Replay correction” repeats it at the selected playback speed. The other three scenarios retain a single valid order.
+
+Run `node check-coffee.cjs` to verify the scenarios, the diagram references and the judge against every ordered subset for the two policies and four observations. No external packages are required.
 
 ## Visual assets
 

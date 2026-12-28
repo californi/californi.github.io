@@ -55,19 +55,6 @@ choices(one('#collections'), button => {
     section.hidden = section.id !== button.getAttribute('aria-controls');
   }
 });
-choices(one('#oracle'), button => {
-  for (const route of all('#oracle .routes > :not(.ends)')) {
-    route.classList.toggle('selected', route.classList.contains(button.dataset.route));
-  }
-  const exact = button.dataset.match === 'true';
-  const shortest = button.dataset.cost === '4';
-  one('#verdict').textContent = exact
-    ? 'Both judges accept this route. It matches the reference and has minimum cost.'
-    : shortest
-      ? 'A judge that checks for an exact match rejects this route. A shortest-path oracle accepts it because it also costs 4.'
-      : 'Both judges reject this route. It reaches D, but its cost of 6 exceeds the minimum of 4.';
-});
-
 if (one('.network')) explore();
 function explore() {
   const filters = one('#filters');

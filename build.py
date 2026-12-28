@@ -18,6 +18,8 @@ def escbib(value):
     return str(value).replace('&', r'\&').replace('%',r'\%').replace('_',r'\_')
 pubs=load('publications')
 projects=load('projects')
+repositories=load('repositories')
+repository_by_paper={r['paper']:r for r in repositories}
 byid={p['id']:p for p in pubs}
 topics={'testing':'Software testing', 'adaptive':'Adaptive systems', 'architecture':'Architecture & development',
         'quality':'Quality & code analysis', 'ai':'AI & language models','methods':'Education & research methods'}
@@ -26,6 +28,14 @@ kinds={'journal':'Journal articles','paper':'Full conference papers','abstract':
 bibtypes={'paper':'inproceedings','abstract':'inproceedings','chapter':'incollection','journal':'article','magazine':'article'}
 assert len(pubs)==len(byid) and len({p['id'] for p in projects})==len(projects)
 assert len({p['title'] for p in pubs})==len(pubs)
+project_ids = {p['id'] for p in projects}
+assert len(repositories) == len(repository_by_paper) == len({r['id'] for r in repositories})
+for repository in repositories:
+    assert repository['paper'] in byid and byid[repository['paper']].get('doi')
+    assert not repository.get('project') or repository['project'] in project_ids
+    assert re.fullmatch(r'[A-Za-z0-9_.-]+', repository['repository'])
+    assert re.fullmatch(r'[a-z0-9-]+', repository['id'])
+    assert re.fullmatch(r'[0-9a-f]{40}', repository['sha'])
 assert all(set(p['topics'])<=set(topics) and p['topics'] for p in pubs)
 assert all(key in byid for p in projects for key in p.get('papers',[]))
 pubs.sort(key=lambda p:-p['year'])
@@ -107,6 +117,9 @@ def pub(p,home=False):
         if k in p:
             u=p['url'] if k=='program' else p[k]
             links.append(f'<a href="{esc(u)}" aria-label="{label} for {title}">{label}</a>')
+    if key in repository_by_paper:
+        repository = repository_by_paper[key]
+        links.append(f'<a href="repositories.html#{repository["id"]}" aria-label="Code and materials for {title}">Code &amp; materials</a>')
     return f'''        <li{attrs}>
           {head}{alt}
           <p class="authors">{names(p)}</p>
@@ -202,7 +215,7 @@ def head_assets(graph=False,cv=False):
           '<link rel="icon" type="image/svg+xml" href="assets/mark.svg">',
           '<link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>',
           '<link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>']
-    revisions = {'explore': 33, 'academic': 19 if graph or cv else 17}
+    revisions = {'explore': 33, 'academic': 20}
     tags += [f'<link rel="stylesheet" href="assets/{style}.css?v={revisions.get(style, 15)}">' for style in styles]
     if graph:
         tags.append('<link rel="stylesheet" href="assets/graph-mobile.css?v=1" media="screen and (max-width: 640px)">')
@@ -212,7 +225,7 @@ def head_assets(graph=False,cv=False):
 
 def header(path):
     home=path=='./'
-    items=[('About','./'),('Publications','publications.html'),('Projects','projects.html'),
+    items=[('About','./'),('Publications','publications.html'),('Projects','projects.html'),('Code','repositories.html'),
            ('Research','#research' if home else './#research'),
            ('Teaching','#teaching' if home else 'cv.html#teaching'),('CV','cv.html')]
     links=[]
@@ -285,6 +298,12 @@ def project(p):
     if p.get('papers'):
         links=''.join(f'<li><a href="publications.html#{k}">{esc(byid[k]["title"])}</a> ({byid[k]["year"]})</li>' for k in p['papers'])
         extra=f'<p>Related reading</p><ul>{links}</ul>'
+    project_repositories = [r for r in repositories if r.get('project') == p['id']]
+    code = ''
+    if project_repositories:
+        links = ''.join(f'<li><a href="repositories.html#{r["id"]}">{esc(r["title"])}</a> · {esc(r["role"])}</li>'
+                        for r in project_repositories)
+        code = f'<p class="funding">Code and materials</p><ul>{links}</ul>'
     details=f'<p class="funding">{esc(p["details"])}</p>' if 'details' in p else ''
     return f'''    <article id="{p["id"]}" class="project">
       <div class="dates">{p["period"]}</div>
@@ -292,7 +311,7 @@ def project(p):
         <h3>{esc(p["title"])}</h3>
         <p class="project-role">{esc(p["role"])} · {esc(p["type"])}</p>
         <p>{esc(p["description"])}</p>
-        {details}
+        {details}{code}
         <details><summary>Project details</summary>
           <p lang="pt-BR"><cite>{esc(p["original"])}</cite></p>
           <p>With {esc(p["team"])}.</p>{extra}
@@ -304,6 +323,39 @@ projectBody='''  <div class="page-title"><h1>Projects</h1><a href="#completed">C
 for title,group in [('Current',active),('Completed',finished)]:
     projectBody+=f'\n  <section class="group" id="{title.lower()}"><h2>{title}</h2>\n'+'\n'.join(map(project,group))+'\n  </section>'
 save('projects.html',page('Projects','Ongoing and completed projects in research, technology development and outreach.','projects.html',projectBody))
+
+
+def repository_entry(r):
+    paper = byid[r['paper']]
+    repo_url = f'https://github.com/californi/{r["repository"]}'
+    paper_url = paper['url'] if r.get('publisher_link') else f'https://doi.org/{paper["doi"]}'
+    paper_label = 'Publisher record' if r.get('publisher_link') else 'Paper DOI'
+    project = ''
+    if r.get('project'):
+        p = next(p for p in projects if p['id'] == r['project'])
+        project = f'<p class="funding">Project · <a href="projects.html#{p["id"]}">{esc(p["title"])}</a></p>'
+    return f"""    <article class="project" id="{r['id']}">
+      <div class="dates">{esc(r['role'])}</div>
+      <div>
+        <h3>{esc(r['title'])}</h3>
+        <p>{esc(r['description'])}</p>
+        <p class="funding"><a href="publications.html#{paper['id']}">{esc(paper['title'])}</a> · {paper['year']}</p>
+        {project}
+        <ul class="repository-links">
+          <li><a href="{esc(paper_url)}">{paper_label}</a></li>
+          <li><a href="{repo_url}">GitHub repository</a></li>
+          <li><a href="{repo_url}/tree/{r['sha']}">Reviewed snapshot <code>{r['sha'][:7]}</code></a></li>
+        </ul>
+      </div>
+    </article>"""
+
+repository_body = """  <div class="page-title"><h1>Code and research artifacts</h1><a href="https://github.com/californi">GitHub profile</a></div>
+  <p>Software and materials for selected publications. The snapshots identify the revisions listed here.</p>
+  <section class="group repository-catalog" aria-label="Research artifacts">
+""" + '\n'.join(map(repository_entry, repositories)) + '\n  </section>'
+save('repositories.html', page('Code and research artifacts',
+    'Selected research software and artifacts by Bento Rafael Siqueira and collaborators.',
+    'repositories.html', repository_body))
 
 def render(name,values):
     template=(root/'templates'/name).read_text(encoding='utf-8')
@@ -332,5 +384,5 @@ cvbib='\n'.join(map(cv_publication,pubs))
 cvprojects='\n'.join(f'      <dt>{p["period"]}</dt><dd><a href="projects.html#{p["id"]}">{esc(p["title"])}</a> · {esc(p["role"])}</dd>' for p in projects)
 cv=render('cv.html',{'cvbib':cvbib,'cvprojects':cvprojects,'total':len(pubs),'projects':len(projects)})
 save('cv.html',page('Curriculum vitae','Bento Rafael Siqueira’s academic and professional record, teaching, supervision, projects, software and publications.','cv.html',cv,cv=True))
-save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>https://californi.github.io/'+url+'</loc></url>\n' for url in ('','publications.html','projects.html','cv.html'))+'</urlset>')
+save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>https://californi.github.io/'+url+'</loc></url>\n' for url in ('','publications.html','projects.html','repositories.html','cv.html'))+'</urlset>')
 print('Publications',len(pubs),dict(counts),'Projects',len(active),'+',len(finished))

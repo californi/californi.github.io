@@ -65,7 +65,8 @@
     ],
     "pages": "55--61",
     "doi": "10.5753/vem.2026.32874",
-    "url": "https://sol.sbc.org.br/index.php/vem/article/view/46395"
+    "url": "https://sol.sbc.org.br/index.php/vem/article/view/46395",
+    "featured": true
   },
   {
     "id": "Assis2026HTTPie",
@@ -85,8 +86,7 @@
     ],
     "pages": "511--520",
     "doi": "10.5753/sbqs.2026.32721",
-    "url": "https://sol.sbc.org.br/index.php/sbqs/article/view/47808",
-    "featured": true
+    "url": "https://sol.sbc.org.br/index.php/sbqs/article/view/47808"
   },
   {
     "id": "Silva2026Static",
@@ -126,8 +126,7 @@
     ],
     "pages": "1167--1173",
     "doi": "10.5753/sbes.2026.27578",
-    "url": "https://sol.sbc.org.br/index.php/sbes/article/view/47258",
-    "featured": true
+    "url": "https://sol.sbc.org.br/index.php/sbes/article/view/47258"
   },
   {
     "id": "Oliveira2026Bot",
@@ -315,7 +314,8 @@
     "doi": "10.1109/SEAMS59076.2023.00013",
     "url": "https://doi.org/10.1109/SEAMS59076.2023.00013",
     "bibvenue": "2023 IEEE/ACM 18th Symposium on Software Engineering for Adaptive and Self-Managing Systems (SEAMS)",
-    "open": "https://kar.kent.ac.uk/102156/"
+    "open": "https://kar.kent.ac.uk/102156/",
+    "featured": true
   },
   {
     "id": "Siqueira2021Testing",
@@ -362,7 +362,8 @@
     "pages": "284--293",
     "doi": "10.1109/icstw50294.2020.00054",
     "url": "https://doi.org/10.1109/icstw50294.2020.00054",
-    "bibvenue": "2020 IEEE International Conference on Software Testing, Verification and Validation Workshops (ICSTW)"
+    "bibvenue": "2020 IEEE International Conference on Software Testing, Verification and Validation Workshops (ICSTW)",
+    "featured": true
   },
   {
     "id": "Siqueira2020Micro",
@@ -428,7 +429,8 @@
     "pages": "111--120",
     "doi": "10.1145/3275245.3275257",
     "url": "https://doi.org/10.1145/3275245.3275257",
-    "bibvenue": "Proceedings of the XVII Brazilian Symposium on Software Quality"
+    "bibvenue": "Proceedings of the XVII Brazilian Symposium on Software Quality",
+    "featured": true
   },
   {
     "id": "Ferrari2017Estudos",
@@ -462,7 +464,8 @@
     "publisher": "Elsevier",
     "edition": "1",
     "volume": "1",
-    "translation": "Identifying studies"
+    "translation": "Identifying studies",
+    "featured": true
   },
   {
     "id": "Siqueira2016Challenges",
@@ -484,7 +487,8 @@
     "pages": "1--10",
     "doi": "10.1145/2993288.2993294",
     "url": "https://doi.org/10.1145/2993288.2993294",
-    "bibvenue": "Proceedings of the 1st Brazilian Symposium on Systematic and Automated Software Testing"
+    "bibvenue": "Proceedings of the 1st Brazilian Symposium on Systematic and Automated Software Testing",
+    "featured": true
   },
   {
     "id": "Serikawa2016Monitor",

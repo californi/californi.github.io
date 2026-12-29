@@ -1,5 +1,6 @@
 """Check the published HTML, bibliography, and all internal links offline."""
 from html.parser import HTMLParser
+from html import escape
 from pathlib import Path
 import re
 import json
@@ -74,7 +75,10 @@ assert 'Computer Science' not in teaching and 'Desenvolvimento de Sistemas Distr
 assert len(records)==len(re.findall('^@',bib,re.M))==pubpage.src.count('class="paper-title"')
 assert bib.count('{')==bib.count('}')
 assert projpage.elements.count('article')==len(projects)
-assert len([r for r in records if r.get('featured')])==pages['index.html'].src.split('<div id="recent"')[0].count('class="paper-title"')
+selected=home.src.split('<div id="highlights">',1)[1].split('<div id="recent"',1)[0]
+assert selected.count('class="paper-title"')==sum(bool(r.get('featured')) for r in records)
+for record in records:
+    assert (escape(record['title']) in selected)==bool(record.get('featured')),record['id']
 assert pages['index.html'].src.split('<div id="recent"')[1].split('</section>')[0].count('class="paper-title"')==sum(p['year']==max(record['year'] for record in records) for p in records)
 # Preserve links to the four project records, including older bookmarks.
 assert {'research', 'research-map', 'projects'} <= set(home.ids)
@@ -161,6 +165,10 @@ for p in records:
 for p in projects:
     assert p['id'] in projpage.ids and 'projects.html#'+p['id'] in cv.links
     assert p['original'] in projpage.src
+    if p.get('schedule'):
+        assert all(escape(p['schedule']) in page.src for page in (cv,projpage))
+    if p['id'] in project_ids:
+        assert 'projects.html#'+p['id'] in cv.src.split('<section id="research">')[1].split('</section>')[0]
 repositories = json.loads((root/'data/repositories.json').read_text())
 repository_catalog = pages['repositories.html']
 assert repository_catalog.elements.count('article') == len(repositories)
@@ -175,5 +183,7 @@ for repository in repositories:
         assert 'repositories.html#'+rid in projpage.links
 ldjson=re.search(r'application/ld\+json">(.*?)</script>',pages['index.html'].src,re.S)
 assert json.loads(ldjson[1])['@type']=='Person'
+keywords=cv.src.split('<summary>Research keywords</summary><p>',1)[1].split('</p>',1)[0].split(' · ')
+assert keywords==json.loads(ldjson[1])['knowsAbout'][1:1+len(keywords)]
 assert len(ElementTree.parse(root/'sitemap.xml').getroot())==len(pages)
 print('Checked',len(records),'publications and',len(projects),'projects.')

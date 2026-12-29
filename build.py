@@ -19,6 +19,7 @@ def escbib(value):
     return str(value).replace('&', r'\&').replace('%',r'\%').replace('_',r'\_')
 pubs=load('publications')
 projects=load('projects')
+research_keywords=['Software testing', 'Test case selection', 'Test case generation', 'Software quality', 'Adaptive systems']
 repositories=load('repositories')
 repository_by_paper={r['paper']:r for r in repositories}
 byid={p['id']:p for p in pubs}
@@ -312,7 +313,7 @@ def project(p):
       <div>
         <h3>{esc(p["title"])}</h3>
         <p class="project-role">{esc(p["role"])} · {esc(p["type"])}</p>
-        <p>{esc(p["description"])}</p>
+        <p>{esc(' '.join(filter(None, (p.get('schedule'), p['description']))))}</p>
         {details}{code}
         {repository}
         <details><summary>Project details</summary>
@@ -371,6 +372,7 @@ latest=sorted((p for p in pubs if p['year']==latest_year),key=lambda p:(p['venue
 records=''.join(pub(p).replace(' id="',' data-date="'+str(p['year'])+'" id="',1) for p in pubs)
 save('assets/research-agenda.svg',agenda.diagram())
 save('index.html',render('index.html',{'agenda':agenda.section(pubs,projects),'head_assets':head_assets(graph=True),'header':header('./'),'footer':footer(True),
+    'subjects':json.dumps(['Software engineering', *research_keywords, 'Code analysis', 'Language models']),
     **{'icon_'+name:icon(name) for name in ('github','orcid','linkedin','cap','mail','expand','cross','arrow')},
     'graph':topic_plot(True),'records':records,'latest':years(latest, True),'latest_year':latest_year,
     'selected':years([p for p in pubs if p.get('featured')],True),'total':len(pubs)}))
@@ -383,8 +385,13 @@ def cv_publication(p):
     return f'      <dt>{p["year"]}</dt><dd>{title} · {venue(p)}</dd>'
 
 cvbib='\n'.join(map(cv_publication,pubs))
-cvprojects='\n'.join(f'      <dt>{p["period"]}</dt><dd><a href="projects.html#{p["id"]}">{esc(p["title"])}</a> · {esc(p["role"])}</dd>' for p in projects)
-cv=render('cv.html',{'cvbib':cvbib,'cvprojects':cvprojects,'total':len(pubs),'projects':len(projects)})
+def cv_project(p):
+    schedule = f'. {esc(p["schedule"])}' if p.get('schedule') else ''
+    return f'      <dt>{esc(p["period"])}</dt><dd><a href="projects.html#{p["id"]}">{esc(p["title"])}</a> · {esc(p["role"])}{schedule}</dd>'
+
+cvprojects='\n'.join(map(cv_project,projects))
+cv=render('cv.html',{'cvbib':cvbib,'cvprojects':cvprojects,'total':len(pubs),'projects':len(projects),
+    'keywords':' · '.join(map(esc,research_keywords))})
 save('cv.html',page('Curriculum vitae','Bento Rafael Siqueira’s academic and professional record, teaching, supervision, projects, software and publications.','cv.html',cv,cv=True))
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>https://californi.github.io/'+url+'</loc></url>\n' for url in ('','publications.html','projects.html','repositories.html','cv.html'))+'</urlset>')
 print('Publications',len(pubs),dict(counts),'Projects',len(active),'+',len(finished))

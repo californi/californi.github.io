@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bento Rafael Siqueira, PhD. · Software Testing &amp; Automation · UFLA</title>
-  <meta name="description" content="Bento Rafael Siqueira, professor at the Federal University of Lavras in Brazil. Research on test automation, regression testing, and test oracles.">
+  <title>Bento Rafael Siqueira, PhD · Software Engineering · Software Testing · UFLA</title>
+  <meta name="description" content="Bento Rafael Siqueira, professor at the Federal University of Lavras in Brazil. Software engineering research on software testing, code analysis, software quality and AI.">
   <link rel="canonical" href="https://californi.github.io/">
-  <meta property="og:title" content="Bento Rafael Siqueira, PhD. — Software Testing &amp; Automation">
-  <meta property="og:description" content="Software testing and automation at the Federal University of Lavras, Brazil.">
+  <meta property="og:title" content="Bento Rafael Siqueira, PhD — Software Engineering · Software Testing">
+  <meta property="og:description" content="Software testing research at the Federal University of Lavras, Brazil. Code analysis, software quality and AI across four current projects.">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://californi.github.io/">
   <meta property="og:image" content="https://californi.github.io/assets/bento-siqueira.png">
   <meta property="og:image:alt" content="Illustration of Bento Rafael Siqueira holding a laptop by a chalkboard.">
   {{head_assets}}
-  <link rel="stylesheet" href="assets/coffee-mobile.css?v=1" media="screen and (max-width: 565px)">
+  <link rel="stylesheet" href="assets/agenda.css?v=5">
+  <script defer src="assets/agenda.js?v=3"></script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -26,12 +27,10 @@
     "jobTitle":"Professor",
     "worksFor":{"@type":"CollegeOrUniversity","name":"Federal University of Lavras","url":"https://ufla.br/"},
     "alumniOf":{"@type":"CollegeOrUniversity","name":"Federal University of São Carlos"},
-    "knowsAbout":["Software testing","Regression testing","Test automation","Test oracles","Self-adaptive systems"],
+    "knowsAbout":["Software engineering","Software testing","Code analysis","Software quality","Language models","Self-adaptive systems"],
     "sameAs":["https://orcid.org/0000-0001-8168-0551","https://lattes.cnpq.br/3238780932820205","https://github.com/californi","https://www.linkedin.com/in/bento-rafael-siqueira-b33aa732/"]
   }
   </script>
-  <script defer src="assets/coffee-graph.js?v=5"></script>
-  <script defer src="assets/adaptation.js?v=12"></script>
 </head>
 <body id="top" class="home">
 {{header}}
@@ -40,14 +39,15 @@
     <div class="wrap profile-grid">
     <div class="introduction">
       <div class="identity">
-        <p class="field">Software Testing &amp; Automation</p>
-        <h1 id="name">Bento Rafael <span style="white-space:nowrap">Siqueira, <small>PhD.</small></span></h1>
+        <p class="field">Software Engineering</p>
+        <h1 id="name">Bento Rafael <span style="white-space:nowrap">Siqueira, <small>PhD</small></span></h1>
       </div>
-      <p class="affiliation">Professor, Department of Applied Computing<br>
+      <p class="affiliation">Professor, Department of Applied Computing (DAC)<br>
         <a href="https://ufla.br/">Federal University of Lavras (UFLA)</a>, Brazil</p>
-      <div class="biography">
-        <p>I build tools and frameworks for <strong>software testing</strong>. I study how architecture affects testability, which regression tests to run when a system adapts, and how to design test oracles that recognize different correct answers.</p>
-        <p>I’m a permanent faculty member in UFLA’s <a href="https://sigaa.ufla.br/sigaa/public/programa/apresentacao.jsf?id=1836&amp;lc=en_US">Graduate Program in Computer Science (PPGCC)</a>. I earned my master’s degree and PhD in Computer Science at the Federal University of São Carlos (UFSCar).</p>
+      <div class="biography" id="research">
+        <p id="research-map">My research focuses on <strong>software testing</strong>. I’m exploring how code analysis, quality criteria and AI models can help us <a href="#research-path">select and generate tests that reveal faults</a>.</p>
+        <p id="projects">My current projects span <a id="intelligent-services" href="projects.html#adaptive-services">intelligent services for adaptive systems</a>, <a id="coffee-farming" href="projects.html#coffee">AI for coffee growers</a>, <a id="competitive-programming" href="projects.html#ufla-em-codigo">competitive programming</a> and <a id="animal-welfare" href="projects.html#animal-welfare">information systems</a>.</p>
+        <p>I serve on the permanent faculty of UFLA’s <a href="https://sigaa.ufla.br/sigaa/public/programa/apresentacao.jsf?id=1836&amp;lc=en_US">Graduate Program in Computer Science (PPGCC)</a> and hold a PhD and a master’s in Computer Science from <a href="cv.html#education" title="Federal University of São Carlos">UFSCar</a>.</p>
       </div>
       <div class="contacts">
         <a href="mailto:bento.siqueira@ufla.br">{{icon_mail}}bento.siqueira@ufla.br</a>
@@ -75,6 +75,8 @@
     </dialog>
   </section>
 
+  {{agenda}}
+
   <section id="publications" class="wrap">
     <div class="heading-row">
       <h2>Publications</h2>
@@ -94,146 +96,10 @@
     <p class="more"><a href="publications.html">Explore all publications by topic and year</a> <a href="publications.bib" download>BibTeX</a></p>
   </section>
 
-  <section id="projects" class="wrap prose">
-    <div class="heading-row"><h2>Current projects</h2><a href="projects.html">All {{projects}} projects {{icon_arrow}}</a></div>
-    <ul class="current-projects">
-{{current}}
-    </ul>
-  </section>
-
-  <section id="research" class="wrap prose">
-    <h2>Research</h2>
-    <p>A request can return “OK” and still leave the system in the wrong state. I study how to test what changed, what stayed intact and which inputs a service actually used.</p>
-    <figure id="research-map" aria-labelledby="research-map-title">
-      <div class="scenario-line">
-        <h3 id="research-map-title">Testing a coffee grower’s assistant</h3>
-        <div id="news-scenarios" class="switches" role="group" aria-label="Update scenario" hidden>
-          <button type="button" data-scenario="local" aria-pressed="true">Selective update</button>
-          <button type="button" data-scenario="global" aria-pressed="false">Global update</button>
-          <button type="button" data-scenario="extra" aria-pressed="false">Extra refresh</button>
-          <button type="button" data-scenario="stale" aria-pressed="false">Stale input</button>
-        </div>
-      </div>
-      <div id="coffee-options" hidden>
-        <label id="scenario-picker" hidden>Update scenario
-          <select id="phone-scenario"></select>
-        </label>
-        <label>New observation
-          <select id="changed-source">
-            <option value="Climate">Climate · 38 °C</option>
-            <option value="Irrigation" data-short="Irrigation · 26%">Irrigation · 26% moisture</option>
-            <option value="Vision">Vision · Leaf spots</option>
-            <option value="Disease">Disease · Risk flag</option>
-          </select>
-        </label>
-        <div class="coffee-actions">
-          <button type="button" id="compare-orders" aria-controls="oracle-runs">Compare three solutions</button>
-          <button type="button" id="open-problem" aria-expanded="false" aria-controls="graph-problem">Try the programming challenge</button>
-        </div>
-      </div>
-      <div id="graph-problem" hidden>
-        <h4>Which records should the assistant update?</h4>
-        <p id="problem-rule"></p>
-        <p>Start with the new observation. Follow the solid arrows. Update each required record once, after its changed inputs.</p>
-        <div id="records" role="group" aria-label="Add records in order"></div>
-        <p class="submission" id="answer">Choose a record to begin.</p>
-        <div class="judge-controls">
-          <button type="button" id="judge">Check my order</button>
-          <button type="button" id="undo">Undo</button>
-          <button type="button" id="clear">Clear</button>
-          <button type="button" id="solution">Show a valid order</button>
-        </div>
-        <p id="judgment" role="status"></p>
-      </div>
-      <div class="flow-console" hidden>
-        <div class="flow-controls" role="group" aria-label="Simulation controls">
-          <button type="button" id="news-prev" aria-label="Previous step" title="Previous step">‹</button>
-          <button type="button" id="news-play">Pause</button>
-          <button type="button" id="news-next" aria-label="Next step" title="Next step">›</button>
-          <input id="news-seek" type="range" min="0" max="6" value="0" step="1" aria-label="Simulation step">
-          <span id="news-index">1 / 7</span>
-          <select id="news-speed" aria-label="Playback speed" title="Playback speed">
-            <option value="0.75">0.75×</option>
-            <option value="1" selected>1×</option>
-            <option value="1.5">1.5×</option>
-            <option value="2">2×</option>
-          </select>
-        </div>
-        <div class="flow-step">
-          <div id="news-description" aria-live="off" aria-atomic="true">
-            <strong id="news-step"></strong><span id="news-result"></span>
-            <p id="news-trace"></p>
-          </div>
-          <div id="news-example" aria-hidden="true"></div>
-          <div id="oracle-runs" role="group" aria-label="Global update solutions" hidden></div>
-        </div>
-      </div>
-      <div id="diagram-viewport">
-        {{adaptation}}
-      </div>
-      <button type="button" id="zoom-architecture" aria-controls="diagram-viewport" aria-pressed="false" hidden>Enlarge diagram</button>
-      <figcaption id="oracle">
-        <p class="flow-key"><strong>Competitive programming</strong> · Explore <button type="button" data-inspect="1">graph traversal</button>, <button type="button" data-inspect="2">topological sorting</button> and <button type="button" data-inspect="3">counting valid orders</button>. Select a service to pause the trace.</p>
-        <details id="contest-case">
-          <summary>How would a programming contest judge this problem?</summary>
-          <p>Given a dependency graph, a changed source and an update policy, print any valid order of writes. The judge acts as a <strong>test oracle</strong>. It checks which records appear and whether each write follows the inputs it needs.</p>
-          <h4>A temperature change under the global policy</h4>
-          <ul class="examples">
-            <li><strong>Accepted</strong> Climate → Water → Crop → Decision</li>
-            <li><strong>Accepted</strong> Climate → Crop → Water → Decision</li>
-            <li><strong>Rejected</strong> Climate → Water → Decision → Crop</li>
-          </ul>
-          <p>Water and Crop are independent. In C, Decision would read the old Crop record. Swapping the last two writes gives the same order as A. The oracle accepts the corrected C and the equally valid B.</p>
-          <p>Under the selective policy, a breadth-first search from Climate reaches only Water and Decision. Topological sorting gives the single valid order, <strong>Climate → Water → Decision</strong>.</p>
-          <p>To count all valid orders, store the set of completed writes as a bit mask. Try each ready record and add the counts for the resulting sets. Cache each count so that different paths to the same set share the remaining work.</p>
-        </details>
-        <details id="control-structures">
-          <summary>Who coordinates the seven record updates?</summary>
-          <p>Each of the seven microservices shown here owns one record. A meta-controller coordinates them in this example. The same update rules can be tested under three architectures.</p>
-          <div class="structures">
-            <div>
-              <h4>Centralized control <small>MAPE</small></h4>
-              <svg viewBox="0 0 290 120" aria-hidden="true">
-                <rect x="2" y="3" width="286" height="40" rx="6" fill="#d4eadd" stroke="#438375"/>
-                <text x="145" y="28">Monitor → Analyze → Plan → Act</text>
-                <path d="M145 43V74" stroke="#12665a" stroke-width="2" marker-end="url(#as-down)"/>
-                <rect x="2" y="77" width="286" height="40" rx="6" fill="#edf5f7" stroke="#739ba4"/>
-                <text x="145" y="102">Seven record owners</text>
-              </svg>
-              <p>Did the plan identify exactly the records that depend on the new observation?</p>
-            </div>
-            <div>
-              <h4>Orchestration <small>Meta-controller</small></h4>
-              <svg viewBox="0 0 290 120" aria-hidden="true">
-                <rect x="52" y="3" width="186" height="40" rx="6" fill="#d4eadd" stroke="#438375"/>
-                <text x="145" y="28">Meta-controller</text>
-                <path d="M145 43L45 74M145 43V74M145 43L245 74" fill="none" stroke="#12665a" stroke-width="2" marker-end="url(#as-down)"/>
-                <g id="three-services">
-                  <path d="M2 77H88V117H2Z M102 77H188V117H102Z M202 77H288V117H202Z" fill="#edf5f7" stroke="#739ba4"/>
-                  <text x="45" y="102">Water</text><text x="145" y="102">Crop</text><text x="245" y="102">Decision</text>
-                </g>
-              </svg>
-              <p>Did the controller wait for the required versions of Water and Crop before rebuilding Decision?</p>
-            </div>
-            <div>
-              <h4>Choreography <small>Peer events</small></h4>
-              <svg viewBox="0 0 290 120" aria-hidden="true">
-                <path d="M2 3H110V43H2Z M180 3H288V43H180Z M87 77H203V117H87Z" fill="#edf5f7" stroke="#739ba4"/>
-                <text x="56" y="28">Water</text><text x="234" y="28">Crop</text><text x="145" y="102">Decision</text>
-                <path d="M56 43L115 74M234 43L175 74" fill="none" stroke="#12665a" stroke-width="2" marker-end="url(#as-down)"/>
-              </svg>
-              <p>If one event arrives late, can Decision combine a new record with an obsolete one?</p>
-            </div>
-          </div>
-        </details>
-        <p class="research-sources">An interactive example connecting the <a href="projects.html#coffee">coffee assistant</a>, <a href="projects.html#ufla-em-codigo">UFLA em Código</a> and my work on <a href="publications.html#Siqueira2025Performance">flexible controllers</a>. The browser simulates knowledge updates and faults. The model only illustrates summarization. No farming advice is generated.</p>
-      </figcaption>
-    </figure>
-  </section>
-
   <section id="teaching" class="wrap prose">
     <h2>Teaching and supervision</h2>
-    <p>At UFLA, I teach software engineering and computing. My courses have covered software quality, design, architecture, maintenance, programming and embedded systems prototyping. I supervise student research on software testing, from authorization checks in financial systems to test generation with language models.</p>
+    <p>I teach in UFLA’s <a href="https://icet.ufla.br/graduacao/inteligencia-artificial" hreflang="pt-BR">undergraduate technology program in Artificial Intelligence</a>. My course on <a href="cv.html#gac130">Distributed Systems Development (GAC130)</a> covers data structures, distributed systems and parallel programming.</p>
+    <p>I supervise student research on software testing, from authorization checks in financial systems to test generation with language models.</p>
     <p class="more"><a href="cv.html#teaching">Courses {{icon_arrow}}</a> <a href="cv.html#supervision">Student supervision {{icon_arrow}}</a> <a href="cv.html#experience">Academic and professional appointments {{icon_arrow}}</a></p>
     <p>If you’re interested in working with me on software testing, <a href="mailto:bento.siqueira@ufla.br">email me</a> with a short description of the problem you’d like to study.</p>
   </section>

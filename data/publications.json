@@ -85,7 +85,8 @@
     ],
     "pages": "511--520",
     "doi": "10.5753/sbqs.2026.32721",
-    "url": "https://sol.sbc.org.br/index.php/sbqs/article/view/47808"
+    "url": "https://sol.sbc.org.br/index.php/sbqs/article/view/47808",
+    "featured": true
   },
   {
     "id": "Silva2026Static",
@@ -125,7 +126,8 @@
     ],
     "pages": "1167--1173",
     "doi": "10.5753/sbes.2026.27578",
-    "url": "https://sol.sbc.org.br/index.php/sbes/article/view/47258"
+    "url": "https://sol.sbc.org.br/index.php/sbes/article/view/47258",
+    "featured": true
   },
   {
     "id": "Oliveira2026Bot",
@@ -313,8 +315,7 @@
     "doi": "10.1109/SEAMS59076.2023.00013",
     "url": "https://doi.org/10.1109/SEAMS59076.2023.00013",
     "bibvenue": "2023 IEEE/ACM 18th Symposium on Software Engineering for Adaptive and Self-Managing Systems (SEAMS)",
-    "open": "https://kar.kent.ac.uk/102156/",
-    "featured": true
+    "open": "https://kar.kent.ac.uk/102156/"
   },
   {
     "id": "Siqueira2021Testing",
@@ -427,8 +428,7 @@
     "pages": "111--120",
     "doi": "10.1145/3275245.3275257",
     "url": "https://doi.org/10.1145/3275245.3275257",
-    "bibvenue": "Proceedings of the XVII Brazilian Symposium on Software Quality",
-    "featured": true
+    "bibvenue": "Proceedings of the XVII Brazilian Symposium on Software Quality"
   },
   {
     "id": "Ferrari2017Estudos",

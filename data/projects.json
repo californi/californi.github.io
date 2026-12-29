@@ -3,7 +3,7 @@
     "id":"adaptive-services", "type":"Research", "period":"2025–present", "role":"Coordinator",
     "title":"Intelligent services for adaptive systems",
     "original":"Serviços Inteligentes para Sistemas Adaptativos: Arquitetura e Teste em Tempo de Execução",
-    "description":"When a running system replaces a service, which interactions change and which regression tests should run again? Building on my doctoral work on flexible controllers, we use architectural dependencies to select tests at runtime. The 2027 phase at UFLA will compare centralized, decentralized and hybrid approaches to coordinating adaptation.",
+    "description":"When an adaptive system replaces a microservice at runtime, which regression tests should run again? We are beginning to investigate whether dependencies between services can guide that choice. Building on the Meta-KZ architecture, we propose a dedicated micro-controller to select tests after each adaptation. We also plan to explore how language models inside micro-controllers could support adaptation decisions. The 2027 phase at UFLA will compare centralized, decentralized and hybrid approaches to coordinating adaptation.",
     "details":"UFLA phase PIDAC1-2027 · 9 undergraduates · 4 supervision records",
     "team":"Fabiano Cutigi Ferrari and Rogério de Lemos",
     "papers":["Siqueira2025Performance","Siqueira2023Controllers","Siqueira2021Testing","Siqueira2020Micro"]
@@ -20,17 +20,18 @@
     "id":"coffee","type":"Technology development","period":"2026–present","role":"Research team member and BDCTI fellow",
     "title":"A virtual assistant for coffee growers",
     "original":"Assistente Virtual Inteligente para Cafeicultores: Chatterbot com SLMs para Recomendações Personalizadas de Cultivo e Manejo",
-    "description":"The assistant combines services built on small and large language models (SLMs and LLMs) to help growers and cooperatives make cultivation and crop management decisions. I contribute to the software architecture and to component, integration and regression testing. We study how changing one service affects the advice a grower receives.",
+    "description":"Several large and small language models (LLMs and SLMs) exchange information to answer questions from coffee growers and cooperatives about cultivation and crop management. I contribute to the software architecture and to component, integration and regression testing. We study how changes in one service affect the information passed to the other models and the answer the user receives.",
     "details":"Analysis Tecnologia em Dados Ltda. and UFLA · FAPEMIG Compete Minas, Track I · APQ-06513-25 · PIICT271-2026 · BDCTI fellowship, August 2026 to January 2028 · 3 undergraduates",
     "team":"Stefania Aparecida Belute Queiroz (coordinator), Diego Saqui, Diego Bedin Marin and Alysson Alexander Naves Silva"
   },
   {
     "id":"animal-welfare","type":"Community outreach","period":"2025–present","role":"Coordinator",
-    "title":"Animal welfare in São Sebastião do Paraíso",
-    "original":"Cuidar, Conectar e Conscientizar São Sebastião do Paraíso",
-    "description":"Software engineering students work with local animal welfare organizations to support responsible adoption, schedule spay and neuter procedures and organize donations. The project also plans school campaigns, adoption fairs and a charity run.",
-    "details":"UFLA · São Sebastião do Paraíso · 3 undergraduates",
-    "team":"Raissa Barbara Nunes Moraes Andrade and Yasmin das Neves Silva"
+    "title":"Anjos de Resgate · Animal welfare in São Sebastião do Paraíso",
+    "original":"Cuidar, Conectar e Conscientizar – São Sebastião do Paraíso",
+    "description":"I coordinate this UFLA outreach project with Anjos de Resgate, a local animal welfare NGO. Software engineering students develop a web platform for animal profiles, adoption inquiries, campaigns, donations and sponsorships. Volunteers review adoption inquiries and confirm donations manually. The prototype also lets them link a specific need, such as a veterinary visit, to an animal’s profile. The broader project also plans school workshops, adoption fairs, spay and neuter initiatives and a charity run.",
+    "details":"UFLA · Department of Applied Computing (DAC) · September 2025 to December 2028 (planned)",
+    "team":"Raissa Barbara Nunes Moraes Andrade, Yasmin das Neves Silva, other UFLA students, Anjos de Resgate and local partners",
+    "repository":"https://github.com/californi/anjos-de-resgate-platform"
   },
   {
     "id":"team-assistant","type":"Technology development","period":"2026","role":"Coordinator",

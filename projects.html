@@ -36,7 +36,7 @@
       <span>Bento <span class="middle">Rafael </span>Siqueira</span>
     </a>
     <button type="button" class="menu-toggle" hidden aria-expanded="false" aria-controls="main-nav"><svg class="icon menu" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="icon cross" aria-hidden="true" focusable="false"><use href="#i-cross"/></svg> Menu</button>
-    <nav id="main-nav" aria-label="Main"><a href="index.html">About</a><a href="publications.html">Publications</a><a href="projects.html" aria-current="page">Projects</a><a href="repositories.html">Code</a><a href="index.html#research">Research</a><a href="cv.html#teaching">Teaching</a><a href="cv.html" class="cv-link" aria-label="Curriculum vitae"><svg class="icon cv" aria-hidden="true" focusable="false"><use href="#i-cv"/></svg>CV</a></nav>
+    <nav id="main-nav" aria-label="Main"><a href="index.html">About</a><a href="publications.html">Publications</a><a href="projects.html" aria-current="page">Projects</a><a href="repositories.html">Code</a><a href="cv.html#teaching">Teaching</a><a href="cv.html" class="cv-link" aria-label="Curriculum vitae"><svg class="icon cv" aria-hidden="true" focusable="false"><use href="#i-cv"/></svg>CV</a></nav>
   </div>
 </header>
 <main id="main" class="wrap">
@@ -48,8 +48,9 @@
       <div>
         <h3>Intelligent services for adaptive systems</h3>
         <p class="project-role">Coordinator · Research</p>
-        <p>When a running system replaces a service, which interactions change and which regression tests should run again? Building on my doctoral work on flexible controllers, we use architectural dependencies to select tests at runtime. The 2027 phase at UFLA will compare centralized, decentralized and hybrid approaches to coordinating adaptation.</p>
+        <p>When an adaptive system replaces a microservice at runtime, which regression tests should run again? We are beginning to investigate whether dependencies between services can guide that choice. Building on the Meta-KZ architecture, we propose a dedicated micro-controller to select tests after each adaptation. We also plan to explore how language models inside micro-controllers could support adaptation decisions. The 2027 phase at UFLA will compare centralized, decentralized and hybrid approaches to coordinating adaptation.</p>
         <p class="funding">UFLA phase PIDAC1-2027 · 9 undergraduates · 4 supervision records</p>
+
         <details><summary>Project details</summary>
           <p lang="pt-BR"><cite>Serviços Inteligentes para Sistemas Adaptativos: Arquitetura e Teste em Tempo de Execução</cite></p>
           <p>With Fabiano Cutigi Ferrari and Rogério de Lemos.</p><p>Related reading</p><ul><li><a href="publications.html#Siqueira2025Performance">An Extended Study of the Performance of Flexible Controllers Composed of Micro-controllers</a> (2025)</li><li><a href="publications.html#Siqueira2023Controllers">Design and Evaluation of Controllers based on Microservices</a> (2023)</li><li><a href="publications.html#Siqueira2021Testing">Testing of adaptive and context-aware systems: approaches and challenges</a> (2021)</li><li><a href="publications.html#Siqueira2020Micro">Micro-controllers: Promoting Structurally Flexible Controllers in Self-Aware Computing Systems</a> (2020)</li></ul>
@@ -63,6 +64,7 @@
         <p class="project-role">Coordinator · Technology development</p>
         <p>We are developing and evaluating a training program for competitive programming at UFLA’s Lavras and São Sebastião do Paraíso campuses in collaboration with the University of Brasília. Submissions to practice contests will let us compare tests that expose defects in accepted programs and study why some test oracles reject valid alternative answers.</p>
         <p class="funding">FAPEMIG · Santos Dumont program · Call 006/2026 · APQ-07143-26 · Awarded in 2026, work plan for 2027–2028</p>
+
         <details><summary>Project details</summary>
           <p lang="pt-BR"><cite>UFLA em Código: Rede Multicampi de Formação em Programação Competitiva</cite></p>
           <p>With Maria Lydia Fioravanti (deputy coordinator), Johnatan Alves de Oliveira, Daniel de Paula Porto, Bianca Lara Nunes and Odair Moreira de Souza.</p>
@@ -74,8 +76,9 @@
       <div>
         <h3>A virtual assistant for coffee growers</h3>
         <p class="project-role">Research team member and BDCTI fellow · Technology development</p>
-        <p>The assistant combines services built on small and large language models (SLMs and LLMs) to help growers and cooperatives make cultivation and crop management decisions. I contribute to the software architecture and to component, integration and regression testing. We study how changing one service affects the advice a grower receives.</p>
+        <p>Several large and small language models (LLMs and SLMs) exchange information to answer questions from coffee growers and cooperatives about cultivation and crop management. I contribute to the software architecture and to component, integration and regression testing. We study how changes in one service affect the information passed to the other models and the answer the user receives.</p>
         <p class="funding">Analysis Tecnologia em Dados Ltda. and UFLA · FAPEMIG Compete Minas, Track I · APQ-06513-25 · PIICT271-2026 · BDCTI fellowship, August 2026 to January 2028 · 3 undergraduates</p>
+
         <details><summary>Project details</summary>
           <p lang="pt-BR"><cite>Assistente Virtual Inteligente para Cafeicultores: Chatterbot com SLMs para Recomendações Personalizadas de Cultivo e Manejo</cite></p>
           <p>With Stefania Aparecida Belute Queiroz (coordinator), Diego Saqui, Diego Bedin Marin and Alysson Alexander Naves Silva.</p>
@@ -85,13 +88,14 @@
     <article id="animal-welfare" class="project">
       <div class="dates">2025–present</div>
       <div>
-        <h3>Animal welfare in São Sebastião do Paraíso</h3>
+        <h3>Anjos de Resgate · Animal welfare in São Sebastião do Paraíso</h3>
         <p class="project-role">Coordinator · Community outreach</p>
-        <p>Software engineering students work with local animal welfare organizations to support responsible adoption, schedule spay and neuter procedures and organize donations. The project also plans school campaigns, adoption fairs and a charity run.</p>
-        <p class="funding">UFLA · São Sebastião do Paraíso · 3 undergraduates</p>
+        <p>I coordinate this UFLA outreach project with Anjos de Resgate, a local animal welfare NGO. Software engineering students develop a web platform for animal profiles, adoption inquiries, campaigns, donations and sponsorships. Volunteers review adoption inquiries and confirm donations manually. The prototype also lets them link a specific need, such as a veterinary visit, to an animal’s profile. The broader project also plans school workshops, adoption fairs, spay and neuter initiatives and a charity run.</p>
+        <p class="funding">UFLA · Department of Applied Computing (DAC) · September 2025 to December 2028 (planned)</p>
+        <p><a href="https://github.com/californi/anjos-de-resgate-platform">Project on GitHub</a></p>
         <details><summary>Project details</summary>
-          <p lang="pt-BR"><cite>Cuidar, Conectar e Conscientizar São Sebastião do Paraíso</cite></p>
-          <p>With Raissa Barbara Nunes Moraes Andrade and Yasmin das Neves Silva.</p>
+          <p lang="pt-BR"><cite>Cuidar, Conectar e Conscientizar – São Sebastião do Paraíso</cite></p>
+          <p>With Raissa Barbara Nunes Moraes Andrade, Yasmin das Neves Silva, other UFLA students, Anjos de Resgate and local partners.</p>
         </details>
       </div>
     </article>
@@ -104,6 +108,7 @@
         <p class="project-role">Coordinator · Technology development</p>
         <p>The project explored how a virtual assistant could help software teams communicate and learn technical concepts. The undergraduate research plan covered requirements, implementation, experimentation and documentation.</p>
         <p class="funding">FAPEMIG · Call 009/2025 · CEX-BIS-00192-25 · Grant 126925020/2025 · 1 undergraduate</p><p class="funding">Code and materials</p><ul><li><a href="repositories.html#arcassist-web-bot">ArcAssist-Web Bot</a> · Prototype</li><li><a href="repositories.html#webarch-eval">ArcAssist-Web architecture evaluation</a> · Evaluation artifact</li></ul>
+
         <details><summary>Project details</summary>
           <p lang="pt-BR"><cite>Assistente Virtual com IA para Comunicação e Aprendizagem Técnica em Equipes de Projetos de Software</cite></p>
           <p>With Vanusa Rodrigues de Oliveira.</p><p>Related reading</p><ul><li><a href="publications.html#Oliveira2026Bot">ArcAssist-Web Bot: A Prototype Instantiation for Evidence-Grounded Architectural Decision Support</a> (2026)</li><li><a href="publications.html#Oliveira2026ArcAssist">ArcAssist-Web: Towards a Logical Reference Architecture for GenAI-Assisted Web Architectural Evolution</a> (2026)</li></ul>
@@ -117,6 +122,7 @@
         <p class="project-role">Coordinator · Community outreach</p>
         <p>This project introduced software engineering to students and residents of São Sebastião do Paraíso. The program included short courses on software testing, web development, DevOps and prompt engineering, along with school workshops and science communication videos.</p>
         <p class="funding">UFLA · 1 undergraduate</p>
+
         <details><summary>Project details</summary>
           <p lang="pt-BR"><cite>Engenharia de Software em Ação: Formação e Divulgação Científica em Tecnologia</cite></p>
           <p>With Johnatan Alves de Oliveira and Sandra Souza Rodrigues.</p>
@@ -130,6 +136,7 @@
         <p class="project-role">Coordinator · Technology development</p>
         <p>Students at UFLA’s Paraíso campus used guided readings and seminars to support collaborative work in applied research, software development and testing. The group concluded its activities in November 2026.</p>
         <p class="funding">UFLA · 20 undergraduates</p>
+
         <details><summary>Project details</summary>
           <p lang="pt-BR"><cite>NEESA Núcleo de Estudos em Engenharia de Software Aplicada</cite></p>
           <p>With Johnatan Alves de Oliveira, Sandra Rodrigues de Souza and Cristiane Aparecida Lana.</p>
@@ -142,6 +149,7 @@
         <h3>Automating mutation testing to evaluate test suites</h3>
         <p class="project-role">Research team member · Research</p>
         <p>We studied how to introduce small code changes, select tests that could detect them and analyze why some mutations survived. This included changes that preserve program behavior. The plan covered industrial and open-source software and reference sets in C, Java and Python.</p>
+
 
         <details><summary>Project details</summary>
           <p lang="pt-BR"><cite>Teste de Software Baseado em Mutação com Alta Eficácia e Baixa Dívida Técnica: Processo Automatizado e Protótipo de Ambiente de Apoio Livres</cite></p>
@@ -156,6 +164,7 @@
         <p class="project-role">Research team member · Research</p>
         <p>We studied how to isolate adaptation control loops through refactoring and how to test whether a new architecture preserved software behavior and performance. The Knowledge Discovery Metamodel (KDM) provided a common representation for reusing refactorings across tools.</p>
 
+
         <details><summary>Project details</summary>
           <p lang="pt-BR"><cite>Uma Abordagem apoiada por Testes para Modernização Arquitetural de Sistemas Adaptativos</cite></p>
           <p>With Valter Vieira de Camargo (coordinator), Ricardo Menotti, Fabiano Cutigi Ferrari, Guilherme Horta Travassos, Mario Piattini Velthuis and Ignacio García Rodríguez de Guzmán.</p><p>Related reading</p><ul><li><a href="publications.html#Siqueira2018Strategy">Experimenting with a Multi-Approach Testing Strategy for Adaptive Systems</a> (2018)</li><li><a href="publications.html#SanMartin2020Drifts">Characterizing Architectural Drifts of Adaptive Systems</a> (2020)</li></ul>
@@ -169,6 +178,7 @@
         <p class="project-role">Team member · Technology development</p>
         <p>Under faculty supervision, I helped plan and evaluate undergraduate learning activities and supported students working on interdisciplinary projects.</p>
         <p class="funding">UNIVESP · 3 postgraduate certificate students, 2 master’s students and 1 doctoral student</p>
+
         <details><summary>Project details</summary>
           <p lang="pt-BR"><cite>Desenvolvimento de novas metodologias de ensino-aprendizagem para a produção de conhecimento, habilidades e competências no século XXI</cite></p>
           <p>With Waldomiro Loyolla (coordinator) and Angelo Luiz Cortelazzo.</p><p>Related reading</p><ul><li><a href="publications.html#Loureiro2016Design">O Design Thinking como suporte a aprendizagem no curso de Engenharia da UNIVESP</a> (2016)</li></ul>
@@ -182,6 +192,7 @@
         <p class="project-role">Team member · Technology development</p>
         <p>I helped prepare teaching materials and supported instruction in natural sciences and mathematics teacher education, production engineering and computer engineering.</p>
         <p class="funding">UNIVESP</p>
+
         <details><summary>Project details</summary>
           <p lang="pt-BR"><cite>Apoio a projetos da UNIVESP</cite></p>
           <p>With Waldomiro Loyolla (coordinator) and Angelo Luiz Cortelazzo.</p>

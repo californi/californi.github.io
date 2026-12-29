@@ -1,6 +1,7 @@
 """Rebuild GitHub Pages from the English profile and curated academic records."""
 from pathlib import Path
 from graph import network, publication_label
+import agenda
 from html import escape as esc
 from collections import Counter
 from itertools import groupby
@@ -215,18 +216,17 @@ def head_assets(graph=False,cv=False):
           '<link rel="icon" type="image/svg+xml" href="assets/mark.svg">',
           '<link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>',
           '<link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>']
-    revisions = {'explore': 33, 'academic': 20}
+    revisions = {'explore': 34, 'academic': 20}
     tags += [f'<link rel="stylesheet" href="assets/{style}.css?v={revisions.get(style, 15)}">' for style in styles]
     if graph:
         tags.append('<link rel="stylesheet" href="assets/graph-mobile.css?v=1" media="screen and (max-width: 640px)">')
-        tags.append('<script defer src="assets/graph.js?v=13"></script>')
+        tags.append('<script defer src="assets/graph.js?v=14"></script>')
     tags.append(f'<script defer src="assets/site.js?v={26 if graph else 24}"></script>')
     return '\n  '.join(tags)
 
 def header(path):
     home=path=='./'
     items=[('About','./'),('Publications','publications.html'),('Projects','projects.html'),('Code','repositories.html'),
-           ('Research','#research' if home else './#research'),
            ('Teaching','#teaching' if home else 'cv.html#teaching'),('CV','cv.html')]
     links=[]
     for label,url in items:
@@ -293,6 +293,7 @@ catalog=f'''  <div class="page-title"><h1>Publications</h1><a href="publications
 {years(pubs)}
   </div>'''
 save('publications.html',page('Publications','All publications by Bento Rafael Siqueira, with a topic map, filters, and BibTeX.','publications.html',catalog))
+
 def project(p):
     extra=''
     if p.get('papers'):
@@ -304,6 +305,7 @@ def project(p):
         links = ''.join(f'<li><a href="repositories.html#{r["id"]}">{esc(r["title"])}</a> · {esc(r["role"])}</li>'
                         for r in project_repositories)
         code = f'<p class="funding">Code and materials</p><ul>{links}</ul>'
+    repository = f'<p><a href="{esc(p["repository"])}">Project on GitHub</a></p>' if p.get('repository') else ''
     details=f'<p class="funding">{esc(p["details"])}</p>' if 'details' in p else ''
     return f'''    <article id="{p["id"]}" class="project">
       <div class="dates">{p["period"]}</div>
@@ -312,6 +314,7 @@ def project(p):
         <p class="project-role">{esc(p["role"])} · {esc(p["type"])}</p>
         <p>{esc(p["description"])}</p>
         {details}{code}
+        {repository}
         <details><summary>Project details</summary>
           <p lang="pt-BR"><cite>{esc(p["original"])}</cite></p>
           <p>With {esc(p["team"])}.</p>{extra}
@@ -363,15 +366,14 @@ def render(name,values):
         template=template.replace('{{'+k+'}}',str(v))
     assert '{{' not in template, name
     return template
-projectlist='\n'.join(f'      <li><a href="projects.html#{p["id"]}">{esc(p["title"])}</a><span>{esc(p["role"])}</span></li>' for p in active)
 latest_year=max(p['year'] for p in pubs)
 latest=sorted((p for p in pubs if p['year']==latest_year),key=lambda p:(p['venue'],p['title']))
 records=''.join(pub(p).replace(' id="',' data-date="'+str(p['year'])+'" id="',1) for p in pubs)
-save('index.html',render('index.html',{'head_assets':head_assets(graph=True),'header':header('./'),'footer':footer(True),
+save('assets/research-agenda.svg',agenda.diagram())
+save('index.html',render('index.html',{'agenda':agenda.section(pubs,projects),'head_assets':head_assets(graph=True),'header':header('./'),'footer':footer(True),
     **{'icon_'+name:icon(name) for name in ('github','orcid','linkedin','cap','mail','expand','cross','arrow')},
-    'adaptation':(root/'assets/adaptive-system.svg').read_text(encoding='utf-8').strip(),
     'graph':topic_plot(True),'records':records,'latest':years(latest, True),'latest_year':latest_year,
-    'selected':years([p for p in pubs if p.get('featured')],True),'current':projectlist,'total':len(pubs),'projects':len(projects)}))
+    'selected':years([p for p in pubs if p.get('featured')],True),'total':len(pubs)}))
 def cv_publication(p):
     lang=' lang="pt-BR"' if p.get('lang') else ''
     title=f'<a href="publications.html#{p["id"]}"{lang}>{esc(p["title"])}</a>'

@@ -18,7 +18,6 @@
 #adaptive-system[data-compact] #as-taps {clip-path:inset(0 76px 0 0)}
 #adaptive-system[data-compact] #as-keep-anchor {display:none}
 #adaptive-system[data-compact] .as-note {font-size:18px}
-#adaptive-system[data-compact] #as-competitive text {font-size:19px}
 #adaptive-system[data-compact] .as-data,#adaptive-system[data-compact] .as-action {font-size:20px}
 #adaptive-system[data-compact] #as-tests {transform:translate(2px,728px)}
 #adaptive-system[data-compact] #as-test-bg {width:770px;height:420px}
@@ -61,13 +60,7 @@
   #diagram-viewport.enlarged-diagram #adaptive-system {min-width:0}
 }
 #research-map details {margin:0;padding-block:.8em;border-top:1px solid var(--line)}
-#research-map #contest-case {margin-top:1em}
 #research-map #control-structures {margin-bottom:1em;border-bottom:1px solid var(--line)}
-#contest-case h4 {margin-top:1em;font-size:16px}
-#contest-case .examples {padding:0;list-style:none}
-#contest-case li {display:grid;grid-template-columns:5.6em 1fr;gap:6px;margin-block:4px}
-#contest-case li strong {color:var(--green)}
-#contest-case li:last-child strong {color:#903b11}
 #research-map details summary {font-size:16px}
 #research-map details p {margin:10px 0 0;max-width:86ch}
 .structures {display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-block:22px 8px}
@@ -279,108 +272,15 @@
 
 #coffee-options {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px 20px;margin:6px 0 10px;font-size:15px}
 #changed-source {font:inherit;color:var(--ink);border:0;border-bottom:1px solid #98b9ae;margin-left:7px;background:white;max-width:100%;cursor:pointer}
-.coffee-actions {display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px}
-.coffee-actions button {font-weight:600;padding:4px 0}
-#graph-problem {background:#fbf8ee;border-left:3px solid #b58c43;padding:16px 22px;font-size:15px;margin-bottom:14px}
-#graph-problem h4 {font:600 22px var(--serif);margin:0 0 7px}
-#graph-problem p {margin:4px 0;max-width:none}
-#records,.judge-controls {display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;margin:12px 0}
-#graph-problem button {font-size:15px}
-#records button,#judge {padding:4px 12px;border:1px solid #a7b9af;background:white;border-radius:5px;text-decoration:none}
-#graph-problem button:disabled {opacity:.45;cursor:default}
-#graph-problem #judge {background:var(--deep);color:white}
-#answer,#judgment {color:var(--deep);font-weight:600}
-#judgment.rejected {color:#903b11}
 #adaptive-system [data-stage],#as-tags {cursor:pointer}
-#adaptive-system .record.marked .as-frame,#adaptive-system.solving .record.picked .as-frame {fill:#fee7ac;stroke:#99601c;stroke-width:2.8}
+#adaptive-system .record.marked .as-frame {fill:#fee7ac;stroke:#99601c;stroke-width:2.8}
 #adaptive-system [data-stage]:is(:hover,:focus-visible)>:first-child {stroke:#99601c;stroke-width:3}
-#adaptive-system[data-step="1"] #as-meta path,#adaptive-system[data-step="2"] #as-meta path,#adaptive-system[data-step="3"] #as-competitive rect,#adaptive-system[data-step="5"] #as-model rect {stroke:#99601c;stroke-width:3}
+#adaptive-system[data-step="1"] #as-meta path,#adaptive-system[data-step="2"] #as-meta path,#adaptive-system[data-step="5"] #as-model rect {stroke:#99601c;stroke-width:3}
 #adaptive-system .bad .as-test-body {fill:#ffdfb7}
-#adaptive-system.solving .record:not(.picked) .as-frame {fill:white;stroke:#719889;stroke-width:1.7}
-#adaptive-system.solving .as-outcome {visibility:hidden}
-#adaptive-system.solving #as-packets {display:none}
-#adaptive-system.solving .record .as-note {display:none}
-#adaptive-system #as-try {font-size:16px;font-weight:600}
 #adaptive-system .as-probe.hot {stroke:#b77c1e}
 #adaptive-system[data-compact] .as-note {font-size:17px}
 @media(max-width:580px){
   #coffee-options {font-size:14px}
-  #records {gap:6px}
-  #records button {padding-inline:7px}
-  #graph-problem {padding:12px}
   #news-example {font-size:13px}
   #news-example b {font-size:13px}
-}
-
-
-/* Keep the three proposals visible while the oracle walks each one. */
-.flow-step.comparing {grid-template-columns:minmax(0,1fr);gap:10px}
-.comparing #news-description {display:flex;align-items:baseline;gap:16px}
-.comparing #news-step {flex-shrink:0}
-.comparing #news-result {display:none}
-#research-map .comparing #news-trace {margin:0;max-width:none}
-.order-error {color:#8c3219;font-weight:550}
-#oracle-runs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
-.order-lane {border-left:1px solid #bfcec7;padding:3px clamp(11px,1.5vw,20px)}
-.order-lane:first-child {padding-left:0;border-left:0}
-.order-lane:last-child {padding-right:0}
-.order-header,.order-writes {display:flex;justify-content:space-between;align-items:baseline}
-.order-header {font-weight:650;color:var(--ink);font-size:16px}
-.order-header span {font-size:14px;font-weight:500;color:var(--muted)}
-.order-lane.checking .order-header span {color:#815116}
-.order-lane.accepted .order-header span {font-weight:700;color:#096345}
-.order-lane.rejected .order-header span {color:#9b311a;font-weight:700}
-.order-lane.rejected .invalid {color:#8d240e;background:#ffe1d4;border-bottom:2px solid #a93718;font-weight:700}
-.order-lane.rejected .late {color:#94351c;border-bottom:2px dashed #a93718}
-.order-writes {margin-top:8px;font-size:clamp(14px,1.29vw,16px);font-weight:550;gap:2px;color:var(--muted)}
-.order-writes span {border-bottom:2px solid transparent;padding-bottom:2px}
-.order-writes .order-arrow {font-weight:400;color:#5e8076}
-.order-writes .current {color:#79400a;background:#fff1cc;border-bottom-color:#ad731a}
-.order-writes .read {color:var(--deep);border-bottom-color:#87b5a2}
-.order-lane.swapping .order-header span {color:#815116}
-.order-lane.swapping .order-writes :is(.invalid,.late) {
-  color:#714313;background:#fff0c8;font-weight:550;border-bottom:2px solid #bd8234;
-}
-.order-lane.exchanging .order-writes :is(.invalid,.late) {position:relative;z-index:1}
-.order-fixed {color:var(--deep);font-weight:600}
-@media (min-width:1101px),(max-width:480px) {
-  .comparing .order-lane .order-writes {margin-top:14px}
-  #oracle-runs {padding-bottom:4px}
-}
-.order-lane.accepted .read {border-color:transparent}
-.order-lane.accepted .read:is(:nth-child(3),:nth-child(5)) {border-color:#268266}
-#adaptive-system .record.written .as-frame {fill:#d6edde;stroke:#217459;stroke-width:2.5}
-#adaptive-system .record.blocked .as-frame {fill:#ffe1d4;stroke:#a13619;stroke-width:4}
-#adaptive-system .record.blocked text,#adaptive-system .record.blocked tspan {fill:#8b2f18}
-#adaptive-system .record.late .as-frame {fill:#fff3e5;stroke:#a13619;stroke-width:3;stroke-dasharray:7 4}
-#adaptive-system[data-step="3"] #as-competitive.rejected rect {fill:#fff1e9;stroke:#ac3d20}
-#adaptive-system #as-competitive.rejected #as-count {fill:#8b2f18;font-weight:700}
-#adaptive-system .record.visiting .as-frame {fill:#ffdf8b;stroke:#774310;stroke-width:4}
-#adaptive-system[data-step="3"] #as-competitive.accepted rect {fill:#dcf2e0;stroke:#237751}
-#adaptive-system #as-competitive.accepted #as-count {fill:#07564e;font-weight:700}
-@media (max-width:1100px) {
-  .flow-step.comparing {grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:14px}
-  .comparing #news-description {display:block}
-  #research-map .comparing #news-trace {margin-top:4px}
-  #oracle-runs {grid-template-columns:1fr;gap:6px;border-left:1px solid #bfcec7;padding-left:16px}
-  .order-lane {display:grid;grid-template-columns:102px 1fr;align-items:center;border:0;padding:0}
-  .order-header {display:grid;line-height:1.3;font-size:15px}
-  .order-writes {font-size:14px;margin:0}
-}
-@media (max-width:885px) {
-  .flow-step.comparing {grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}
-  .order-lane {grid-template-columns:92px 1fr}
-  .order-header span {font-size:13px}
-  #oracle-runs {padding-left:10px}
-}
-@media (max-width:735px) {
-  .flow-step.comparing {gap:8px}
-  #oracle-runs {border:0;padding:0}
-  .order-lane {grid-template-columns:102px 1fr}
-}
-@media (max-width:480px) {
-  .coffee-actions {width:100%;justify-content:space-between;column-gap:12px}
-  .order-lane {display:block;border-top:1px solid var(--line);padding-top:5px}
-  .order-header {display:flex;font-size:14px}
-  .order-writes {font-size:clamp(12px,3.65vw,15px);margin-top:3px}
 }

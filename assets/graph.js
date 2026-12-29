@@ -2,7 +2,7 @@
 
 // Use the SVG's coordinate system for the simulation, including the HTML buttons.
 // The server-rendered layout is both the starting equilibrium and the reset point.
-function enableGraphDrag(map, reset) {
+function enableGraphDrag(map, reset, options = {}) {
   const svg = map.querySelector('svg');
   const {width: W, height: originalH} = svg.viewBox.baseVal;
   const compact = matchMedia('screen and (max-width: 640px)');
@@ -38,7 +38,7 @@ function enableGraphDrag(map, reset) {
 
   // Portrait starting positions on a 300 × 414 grid. Membership still comes
   // from the primary edges, so each publication has one button in both views.
-  const seeds = {
+  const seeds = options.seeds || {
     testing:      [[150,207],[213,187],[164,144],[119,155],[86,213],[106,258],[151,275],[193,260]],
     architecture: [[150,65],[109,75],[134,111],[190,78]],
     adaptive:     [[62,105],[20,105],[22,158],[21,222],[60,259],[69,171],[92,120]],
@@ -247,7 +247,7 @@ function enableGraphDrag(map, reset) {
 
   // Float only the visible diagram, without running the force solver or
   // changing where the visitor placed a node. Text stays still for reading.
-  const motion = document.querySelector('#toggle-motion');
+  const motion = options.motion || document.querySelector('#toggle-motion');
   let visible = false, paused = false, idleFrame = 0, previous = 0, time = 0;
   function offset(p,x,y) {
     p.fx = x;
@@ -286,12 +286,12 @@ function enableGraphDrag(map, reset) {
     }
   }
   const plot = map.closest('.plot');
-  const dialog = document.querySelector('#map-dialog');
-  const expand = document.querySelector('#expand-map');
+  const dialog = options.inline ? null : document.querySelector('#map-dialog');
+  const expand = options.inline ? null : document.querySelector('#expand-map');
   // A deliberate tap should also reveal the selected title on a short screen.
   // Clicks from dragging are suppressed by the map's capturing listener below.
   map.addEventListener('click', e => {
-    if (!compact.matches || !e.target.closest('.paper-node:enabled') ||
+    if (options.inline || !compact.matches || !e.target.closest('.paper-node:enabled') ||
         e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     const title = plot.querySelector('#paper-info .paper-title');
     if (title && title.getBoundingClientRect().bottom > window.innerHeight)
@@ -304,6 +304,7 @@ function enableGraphDrag(map, reset) {
     motion.classList.toggle('paused',paused);
     reset.textContent = compact.matches ? 'Reset' : 'Reset layout';
     reset.setAttribute('aria-label','Reset layout');
+    if (options.inline) return;
     expand.hidden = !compact.matches || dialog.open || !dialog.showModal;
     plot.querySelector('.map-tip').hidden = !compact.matches;
   }
@@ -473,7 +474,7 @@ function enableGraphDrag(map, reset) {
   // and the user's node positions belong to that figure in both presentations.
   let inlineTop;
   function closeMap() {
-    if (!dialog.open) return;
+    if (!dialog?.open) return;
     dialog.close();
     dialog.before(plot);
     controls();
@@ -485,7 +486,7 @@ function enableGraphDrag(map, reset) {
       window.scrollBy({top:delta,behavior:'instant'});
     }
   }
-  expand.addEventListener('click', () => {
+  expand?.addEventListener('click', () => {
     inlineTop = map.getBoundingClientRect().top;
     dialog.append(plot);
     dialog.showModal();
@@ -493,9 +494,9 @@ function enableGraphDrag(map, reset) {
     controls();
     resizeGraph(true);
   });
-  dialog.querySelector('#close-map').addEventListener('click',closeMap);
-  dialog.addEventListener('cancel', e => {e.preventDefault(); closeMap();});
-  dialog.addEventListener('click',e => {
+  dialog?.querySelector('#close-map').addEventListener('click',closeMap);
+  dialog?.addEventListener('cancel', e => {e.preventDefault(); closeMap();});
+  dialog?.addEventListener('click',e => {
     const link = e.target.closest('a');
     if (link && link.hash && link.pathname === location.pathname) closeMap();
   });

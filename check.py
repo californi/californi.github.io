@@ -62,12 +62,70 @@ assert home.elements.count('picture') == 1 and home.elements.count('dialog') == 
 pubpage = pages['publications.html']
 projpage = pages['projects.html']
 cv = pages['cv.html']
+for page in (home, cv):
+    assert 'Graduate Program in Computer Science (PPGCC)' in page.src
+    assert 'undergraduate technology program in Artificial Intelligence' in page.src
+    assert 'Distributed Systems Development (GAC130)' in page.src
+    assert 'data structures, distributed systems and parallel programming' in page.src
+    assert 'Computer Science' in page.src and 'Software Engineering' in page.src
+teaching = cv.src.split('<section id="teaching">', 1)[1].split('<h3>Earlier teaching', 1)[0]
+assert 'Embedded Systems Prototyping (GAC129) · Undergraduate technology program in Artificial Intelligence' in teaching
+assert 'Computer Science' not in teaching and 'Desenvolvimento de Sistemas Distribuídos (GAC130)' in teaching
 assert len(records)==len(re.findall('^@',bib,re.M))==pubpage.src.count('class="paper-title"')
 assert bib.count('{')==bib.count('}')
 assert projpage.elements.count('article')==len(projects)
 assert len([r for r in records if r.get('featured')])==pages['index.html'].src.split('<div id="recent"')[0].count('class="paper-title"')
 assert pages['index.html'].src.split('<div id="recent"')[1].split('</section>')[0].count('class="paper-title"')==sum(p['year']==max(record['year'] for record in records) for p in records)
-assert len([p for p in projects if p['period'].endswith('present')])==pages['index.html'].src.count('<li><a href="projects.html#')
+# Preserve links to the four project records, including older bookmarks.
+assert {'research', 'research-map', 'projects'} <= set(home.ids)
+assert 'assets/research-path.svg' in home.links and 'research-path' in home.ids
+assert not any(path.startswith('assets/research/') for path in home.links)
+import agenda
+items=[r for group in agenda.SOURCES for r in group[3]]
+assert len(items)==len(set(items))==12
+assert set(items)=={r['id'] for r in records if r['year']==2026} - {'Rocha2026Chess'}
+assert len([r for r in records if r['year']==2026])==13
+assert 'Rocha2026Chess' in pubpage.ids
+trail=home.src.split('id="research-path"',1)[1].split('</section>',1)[0]
+for key in items:
+    assert 'href="publications.html#'+key+'"' in trail
+for key,*_ in agenda.APPLICATIONS+agenda.SOURCES:
+    assert trail.count('aria-controls="plan-'+key+'"')==1
+    assert trail.count('href="#plan-'+key+'"')>=1
+    assert trail.count('id="plan-'+key+'"')==1
+# The same study template is used for the four projects and three topics.
+project_ids={row[0] for row in agenda.APPLICATIONS}
+assert trail.count('Proposed study · ')==len(agenda.APPLICATIONS)+len(agenda.SOURCES)
+for key,titles,*_ in agenda.APPLICATIONS+agenda.SOURCES:
+    panel=trail.split('id="plan-'+key+'"',1)[1].split('</article>',1)[0]
+    assert 'Proposed study · '+titles[0]+'</p>' in panel
+    headings=['What to measure']+(['Project'] if key in project_ids else [])+['Related work']
+    assert re.findall(r'<h4>(.*?)</h4>',panel)==headings
+    assert re.search(r'</h3><p>[^<>]+</p><h4>What to measure</h4><p>[^<>]+</p>',panel)
+    assert 'ag-criteria' not in panel
+assert set(agenda.ILLUSTRATIONS)==set(agenda.HUBS)-{'testing'}
+for key,(width,alt) in agenda.ILLUSTRATIONS.items():
+    assert trail.count('data-illustration="'+key+'"')==1
+    assert len(alt)>40
+    assert (root/'assets'/'agenda'/(key+'.webp')).stat().st_size>10000
+    assert (root/'assets'/'agenda'/(key+'-sm.webp')).stat().st_size>10000
+assert set(items)==set(agenda.PAPERS)
+assert trail.count('class="paper-node agenda-paper"')==len(items)
+assert trail.count('class="hub context agenda-hub"')==4
+assert trail.count('class="hub subject agenda-hub"')==3
+assert trail.count('class="hub testing agenda-hub"')==1
+for pid in items:
+    assert trail.count('aria-controls="plan-'+pid+'"')==1
+    assert trail.count('id="plan-'+pid+'"')==1
+assert (root/'assets/research-agenda.svg').read_text().strip()==agenda.diagram()
+assert {p[0] for p in agenda.APPLICATIONS}=={p['id'] for p in projects if 'present' in p['period']}
+for key,*_ in agenda.APPLICATIONS:
+    assert trail.count('href="projects.html#'+key+'"')==1
+profile = home.src.split('<div class="biography"',1)[1].split('</div>',1)[0]
+for anchor, project in [('coffee-farming','coffee'), ('competitive-programming','ufla-em-codigo'),
+                        ('animal-welfare','animal-welfare'), ('intelligent-services','adaptive-services')]:
+    assert f'id="{anchor}" href="projects.html#{project}"' in profile
+assert 'Interactive example' not in projpage.src
 for page in (pages['index.html'],pubpage):
     assert {'reset-layout','toggle-motion','map-hint','expand-map','map-dialog','close-map'}.issubset(page.ids)
     assert 'id="toggle-motion" hidden>Pause motion</button>' in page.src

@@ -7,7 +7,7 @@ The English site follows the academic records reviewed on 27 December 2026. It i
 ## Editing the site
 
 - Update publications in `data/publications.json`. Keep the original title, author order, year, type, pages or article number, and persistent identifier where available. Keep citation IDs stable because the CV, projects and topic map link to them. Use `featured` for the home page. Topic tags describe individual works and can overlap.
-- Both interactive maps start at the same coordinates in `graph.py`. Each publication has one small node. For a new paper, add its ID and position to `PLACEMENT` under one of its topics. The five spokes express the author's research focus. The highlighted connections come from the publication's topic tags. Distance and size do not measure impact.
+- Both publication maps start at the same coordinates in `graph.py`. Each publication has one small node. For a new paper, add its ID and position to `PLACEMENT` under one of its topics. The five spokes express the author's research focus. The highlighted connections come from the publication's topic tags. Distance and size do not measure impact.
 - Drag a topic or paper, or focus it and use the arrow keys to move it. Software Testing stays fixed. `assets/graph.js` animates the connected nodes and keeps the layout in memory for that page only. Reset layout restores the original positions without changing the filters or the selected paper. The nodes float automatically when the map comes into view. The range is smaller with reduced motion enabled. Motion pauses during a drag and when the map is out of view. Readers can pause and resume it on the current page.
 - Update projects in `data/projects.json`. The English headings summarize the work. The original Portuguese title is under Project details. The period of a current project ends in `present`. Optional related reading points to publication IDs.
 - Update the public artifact links in `data/repositories.json`. Each entry ties a publication ID to a reviewed commit and, where applicable, a project ID. Verify distribution scope before adding an entry.
@@ -15,14 +15,13 @@ The English site follows the academic records reviewed on 27 December 2026. It i
 - Run `python3 build.py` and `python3 check.py` with Python 3.10 or newer. Both scripts use only the standard library. Commit the regenerated HTML, BibTeX and sitemap alongside the source changes.
 - Preview with `python3 -m http.server 8000 --bind 127.0.0.1` at [localhost](http://127.0.0.1:8000/).
 
-All references and project descriptions remain available without JavaScript. JavaScript adds a collapsible mobile menu, an image viewer, the interactive topic map, timeline, paper preview and filters, the home page selection, the coffee assistant simulation and programming challenge and the CV print button.
+All references and project descriptions remain available without JavaScript. JavaScript adds a collapsible mobile menu, an image viewer, the interactive topic map, timeline, paper preview and filters, the home page selection, and the CV print button.
 
-## Coffee assistant
-The home page embeds `assets/adaptive-system.svg` during the build. The animation and challenge use `assets/adaptation.js` and `assets/coffee-graph.js`. The browser simulates updates and faults locally. The model in the diagram represents a summary step only. There are no model calls or agricultural recommendations.
+## Research
 
-Step 4 of the global update shows the challenge judge checking three proposals. A and B are valid. C stops on its third write because Decision needs Crop before it can run. Step 5 swaps those last two writes and runs the same judge again. Corrected C matches A. Open [the comparison](http://127.0.0.1:8000/index.html?demo=orders#research-map) from the beginning or [the correction](http://127.0.0.1:8000/index.html?demo=repair#research-map) from the rejection. The full exchange plays automatically, including with reduced motion enabled. “Replay correction” repeats it at the selected playback speed. The other three scenarios retain a single valid order.
+Edit the three themes, project questions and related publication IDs in `agenda.py`. These questions describe proposed studies. The research graph groups 12 selected 2026 publications into three themes. Open circles correspond to the four current projects. Dashed links show potential applications. Node positions are editorial. Desktop and mobile share one graph and reader. See `assets/agenda.js` for the compact layout and `assets/graph.js` for shared motion and keyboard behavior. Run the build to regenerate the English SVG and the home page. The historical diagram is accessible under Background. The seven original illustrations are loaded on demand from `assets/agenda`. Their descriptions and filenames are defined in `agenda.py`. The center and individual publications retain their text-only views.
 
-Run `node check-coffee.cjs` to verify the scenarios, the diagram references and the judge against every ordered subset for the two policies and four observations. No external packages are required.
+The introduction in `templates/index.html` describes the research focus and links to the four full project records. Microservice architecture informs the testing work. Nonprofit information systems, AI for coffee growers and competitive programming are application domains. Keep the links and their IDs stable for existing bookmarks.
 
 ## Visual assets
 

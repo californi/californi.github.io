@@ -7,6 +7,7 @@
 .resume section h2 {font-size:32px; padding-bottom:12px; border-bottom:1px solid var(--line); margin-bottom:18px}
 .resume h3 {font-size:19px; letter-spacing:-.015em; margin:26px 0 14px}
 .resume dl {display:grid; grid-template-columns: 126px minmax(0,1fr); gap:14px 18px; margin-block:16px}
+.resume #experience dl {grid-template-columns: minmax(126px, max-content) minmax(0,1fr)}
 .resume .cv-papers {grid-template-columns: 55px minmax(0,1fr); font-size:15px}
 .resume dt {font-size:14px; font-weight:550; color:var(--muted); padding-top:2px}
 .resume dd {margin:0}

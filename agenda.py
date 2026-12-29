@@ -47,9 +47,9 @@ APPLICATIONS = [
      'Compare how often each approach detects business rule violations, inconsistent records and unauthorized access.',
      ['Goncalves2026Authorization','Goncalves2026SecContext','Awawdeh2026WCAG'])
 ]
-QUESTION=('How can we select and generate tests that reveal faults?', 'Como selecionar e gerar testes que revelem defeitos?')
-DESC=('Work on code analysis, software quality and AI models in 2026 informs the selection and generation of test cases. Four open questions address adaptive services, AI for coffee farming, competitive programming and information systems.',
-      'Análise de código, qualidade de software e modelos de IA informam uma agenda de Teste de Software. Quatro perguntas em aberto tratam de serviços inteligentes, IA na cafeicultura, programação competitiva e sistemas de informação.')
+QUESTION=('How can we automatically generate tests that reveal faults?', 'Como gerar automaticamente testes que revelem defeitos?')
+DESC=('Research on automated test case generation and test selection draws on 2026 work in code analysis, software quality and AI. Applications include intelligent services, AI for coffee farming, competitive programming and information systems.',
+      'A pesquisa em geração automática e seleção de casos de teste parte de trabalhos de 2026 sobre análise de código, qualidade de software e IA. As aplicações incluem serviços inteligentes, IA na cafeicultura, programação competitiva e sistemas de informação.')
 # The desktop map and the downloadable figure use the same positions.
 # Each small dot is a publication, each open circle is an application.
 W,H=660,508
@@ -217,7 +217,7 @@ def section(pubs,projects):
         s=q[0].replace('|',' ')
         questions.append(f'<li><a href="#plan-{k}"><strong>{h(t[0])}</strong> {h(s)}</a></li>')
     entry('testing','Software Engineering · Software Testing',QUESTION[0],
-          '<p>My goal is to compare the faults different tests reveal, the ones they miss and the cost of running them.</p><ul class="ag-questions">'+''.join(questions)+'</ul>')
+          '<p>A system’s code, architecture and behavior can guide which test cases to generate and which to run. The goal is to compare strategies by the faults their tests reveal, the faults they miss and the cost of running the tests.</p><ul class="ag-questions">'+''.join(questions)+'</ul>')
     def study_entry(key,title,question,study,measure,refs):
         body=f'<p>{h(study)}</p><h4>What to measure</h4><p>{h(measure)}</p>'
         if key in proj:

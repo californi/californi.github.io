@@ -19,7 +19,10 @@ def escbib(value):
     return str(value).replace('&', r'\&').replace('%',r'\%').replace('_',r'\_')
 pubs=load('publications')
 projects=load('projects')
-research_keywords=['Software testing', 'Test case selection', 'Test case generation', 'Software quality', 'Adaptive systems']
+research_keywords=['Software testing', 'Automated test case generation', 'Test case selection', 'Software quality', 'Adaptive systems']
+program={'@type':'Organization', 'name':'Graduate Program in Computer Science (PPGCC/UFLA)',
+         'url':'https://sigaa.ufla.br/sigaa/public/programa/apresentacao.jsf?id=1836&lc=en_US'}
+graduate_role=f'Permanent faculty member, <a href="{esc(program["url"])}">{esc(program["name"])}</a>'
 repositories=load('repositories')
 repository_by_paper={r['paper']:r for r in repositories}
 byid={p['id']:p for p in pubs}
@@ -217,7 +220,7 @@ def head_assets(graph=False,cv=False):
           '<link rel="icon" type="image/svg+xml" href="assets/mark.svg">',
           '<link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>',
           '<link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>']
-    revisions = {'explore': 34, 'academic': 20, 'cv': 16}
+    revisions = {'explore': 34, 'graph': 16, 'academic': 20, 'cv': 16}
     tags += [f'<link rel="stylesheet" href="assets/{style}.css?v={revisions.get(style, 15)}">' for style in styles]
     if graph:
         tags.append('<link rel="stylesheet" href="assets/graph-mobile.css?v=1" media="screen and (max-width: 640px)">')
@@ -372,6 +375,7 @@ latest=sorted((p for p in pubs if p['year']==latest_year),key=lambda p:(p['venue
 records=''.join(pub(p).replace(' id="',' data-date="'+str(p['year'])+'" id="',1) for p in pubs)
 save('assets/research-agenda.svg',agenda.diagram())
 save('index.html',render('index.html',{'agenda':agenda.section(pubs,projects),'head_assets':head_assets(graph=True),'header':header('./'),'footer':footer(True),
+    'graduate_role':graduate_role,'program_json':json.dumps(program),
     'subjects':json.dumps(['Software engineering', *research_keywords, 'Code analysis', 'Language models']),
     **{'icon_'+name:icon(name) for name in ('github','orcid','linkedin','cap','mail','expand','cross','arrow')},
     'graph':topic_plot(True),'records':records,'latest':years(latest, True),'latest_year':latest_year,
@@ -391,7 +395,7 @@ def cv_project(p):
 
 cvprojects='\n'.join(map(cv_project,projects))
 cv=render('cv.html',{'cvbib':cvbib,'cvprojects':cvprojects,'total':len(pubs),'projects':len(projects),
-    'keywords':' · '.join(map(esc,research_keywords))})
-save('cv.html',page('Curriculum vitae','Bento Rafael Siqueira’s academic and professional record, teaching, supervision, projects, software and publications.','cv.html',cv,cv=True))
+    'graduate_role':graduate_role,'keywords':' · '.join(map(esc,research_keywords))})
+save('cv.html',page('Curriculum vitae','Bento Rafael Siqueira, permanent faculty member of PPGCC/UFLA. Research on software testing, automated test case generation and test selection.','cv.html',cv,cv=True))
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>https://californi.github.io/'+url+'</loc></url>\n' for url in ('','publications.html','projects.html','repositories.html','cv.html'))+'</urlset>')
 print('Publications',len(pubs),dict(counts),'Projects',len(active),'+',len(finished))

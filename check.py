@@ -63,8 +63,10 @@ assert home.elements.count('picture') == 1 and home.elements.count('dialog') == 
 pubpage = pages['publications.html']
 projpage = pages['projects.html']
 cv = pages['cv.html']
+program_name='Graduate Program in Computer Science (PPGCC/UFLA)'
 for page in (home, cv):
-    assert 'Graduate Program in Computer Science (PPGCC)' in page.src
+    assert page.src.count('>'+program_name+'</a>') == 1
+    assert 'Permanent faculty member, <a href="https://sigaa.ufla.br/' in page.src
     assert 'undergraduate technology program in Artificial Intelligence' in page.src
     assert 'Distributed Systems Development (GAC130)' in page.src
     assert 'data structures, distributed systems and parallel programming' in page.src
@@ -182,8 +184,15 @@ for repository in repositories:
         assert 'projects.html#'+repository['project'] in repository_catalog.links
         assert 'repositories.html#'+rid in projpage.links
 ldjson=re.search(r'application/ld\+json">(.*?)</script>',pages['index.html'].src,re.S)
-assert json.loads(ldjson[1])['@type']=='Person'
+profile=json.loads(ldjson[1])
+assert profile['@type']=='Person'
+assert profile['affiliation']['name']==program_name
+for page in (home,cv):
+    assert escape(profile['affiliation']['url'])+'">'+program_name+'</a>' in page.src
+assert '<a href="#research-path">automated test case generation</a>' in home.src
+assert 'automated test case generation' in cv.src.split('<section id="research">',1)[1].split('</p>',1)[0]
 keywords=cv.src.split('<summary>Research keywords</summary><p>',1)[1].split('</p>',1)[0].split(' · ')
-assert keywords==json.loads(ldjson[1])['knowsAbout'][1:1+len(keywords)]
+assert keywords[:3]==['Software testing','Automated test case generation','Test case selection']
+assert keywords==profile['knowsAbout'][1:1+len(keywords)]
 assert len(ElementTree.parse(root/'sitemap.xml').getroot())==len(pages)
 print('Checked',len(records),'publications and',len(projects),'projects.')

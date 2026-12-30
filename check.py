@@ -70,6 +70,8 @@ affiliation_text = re.sub(r'<[^>]+>', '', affiliation)
 assert affiliation_text.index('Undergraduate teaching in Artificial Intelligence') < affiliation_text.index('Permanent faculty member, ' + program_name)
 assert affiliation_text.lower().count('faculty member') == 1
 assert 'href="https://icet.ufla.br/graduacao/inteligencia-artificial"' in affiliation
+cv_intro = cv.src.split('<p class="contact-links">', 1)[0].split('<h1>Curriculum vitae</h1>', 1)[1]
+assert cv_intro.index('>undergraduate technology program in Artificial Intelligence</a>') < cv_intro.index('Permanent faculty member,')
 for page in (home, cv):
     assert page.src.count('>'+program_name+'</a>') == 1
     assert 'Permanent faculty member, <a href="https://sigaa.ufla.br/' in page.src

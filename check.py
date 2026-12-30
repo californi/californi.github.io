@@ -65,7 +65,9 @@ projpage = pages['projects.html']
 cv = pages['cv.html']
 program_name='Graduate Program in Computer Science (PPGCC/UFLA)'
 affiliation=home.src.split('<p class="affiliation">',1)[1].split('</p>',1)[0]
-assert affiliation.index('Undergraduate Technology Program in Artificial Intelligence') < affiliation.index(program_name)
+affiliation_text = re.sub(r'<[^>]+>', '', affiliation)
+assert affiliation_text.index('Undergraduate teaching in Artificial Intelligence') < affiliation_text.index('Permanent faculty member, ' + program_name)
+assert affiliation_text.lower().count('faculty member') == 1
 assert 'href="https://icet.ufla.br/graduacao/inteligencia-artificial"' in affiliation
 for page in (home, cv):
     assert page.src.count('>'+program_name+'</a>') == 1

@@ -64,7 +64,8 @@ pubpage = pages['publications.html']
 projpage = pages['projects.html']
 cv = pages['cv.html']
 program_name='Graduate Program in Computer Science (PPGCC/UFLA)'
-affiliation=home.src.split('<p class="affiliation">',1)[1].split('</p>',1)[0]
+affiliation=home.src.split('<div class="affiliation">',1)[1].split('</div>',1)[0]
+assert affiliation.count('</p>') == 3 and '<p class="graduate-role">Permanent faculty member,' in affiliation
 affiliation_text = re.sub(r'<[^>]+>', '', affiliation)
 assert affiliation_text.index('Undergraduate teaching in Artificial Intelligence') < affiliation_text.index('Permanent faculty member, ' + program_name)
 assert affiliation_text.lower().count('faculty member') == 1

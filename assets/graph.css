@@ -152,8 +152,9 @@
   .home .biography {line-height:1.48}
   .home #explore[data-view=clusters] figcaption {font-size:12px}
 }
-.home .affiliation .program-role {display:block;margin-top:.5em;text-wrap:balance}
-.home .affiliation .program-role a {white-space:normal}
+.home .affiliation {display:grid;gap:.65em}
+.home .affiliation p {text-wrap:balance}
+.home .affiliation .graduate-role a {display:block;width:fit-content;max-width:100%;text-wrap:balance}
 @media screen and (max-width:1010px) {
   .home .profile-grid {align-items:center;grid-template-columns:minmax(0,60%) 34%;gap:0 6%;padding-block:30px}
   .home .introduction,.home #explore,.home #explore[data-view=clusters] .plot {display:contents}
@@ -161,9 +162,6 @@
   .home .identity h1 {font-size:clamp(40px,6.4vw,59px);margin-top:8px}
   .home .profile-lead {grid-area:2/1/3/-1;margin-bottom:23px}
   .home .affiliation {margin:10px 0 0;font-size:17px}
-  .home .affiliation br {display:none}
-  .home .affiliation br+a:before {content:" · ";color:var(--muted);font-weight:400}
-  .home .affiliation a {white-space:nowrap}
   .home .portrait {grid-area:3/2/4/3;margin:0 auto;width:100%;max-width:270px}
   .home #explore .atlas {grid-area:3/1/4/2}
   .home .portrait:before {left:-23%;width:187%;opacity:.72}
@@ -185,9 +183,6 @@
   .home .field:before {display:none}
   .home .portrait {grid-area:1/2/2/3}
   .home .affiliation {margin-top:16px;font-size:16px}
-  .home .affiliation br {display:initial}
-  .home .affiliation br+a:before {content:none}
-  .home .affiliation a {white-space:normal}
   .home #explore .atlas {grid-area:3/1/4/-1}
   .home #explore[data-view=clusters] figcaption {justify-content:space-between;font-size:12px;gap:4px 9px;margin:12px 0}
   .home #explore .map-controls {gap:12px}
@@ -202,10 +197,6 @@
   .home #explore .network .hub:not(.testing) span {font-size:10px}
   .home #reset-topic {grid-row:3;grid-column:1/-1;justify-self:start}
   .home .introduction .contacts {font-size:13px;gap:11px 9px}
-}
-@media screen and (min-width:641px) and (max-width:847px) {
-  .home .affiliation br {display:initial}
-  .home .affiliation br+a:before {content:none}
 }
 @media screen and (max-width:355px) {
   .home .introduction .contacts {gap:10px 20px}

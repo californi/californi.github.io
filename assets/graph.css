@@ -152,8 +152,8 @@
   .home .biography {line-height:1.48}
   .home #explore[data-view=clusters] figcaption {font-size:12px}
 }
-.home .affiliation .graduate-role {display:block;margin-top:.5em;text-wrap:balance}
-.home .affiliation .graduate-role a {white-space:normal}
+.home .affiliation .program-role {display:block;margin-top:.5em;text-wrap:balance}
+.home .affiliation .program-role a {white-space:normal}
 @media screen and (max-width:1010px) {
   .home .profile-grid {align-items:center;grid-template-columns:minmax(0,60%) 34%;gap:0 6%;padding-block:30px}
   .home .introduction,.home #explore,.home #explore[data-view=clusters] .plot {display:contents}
